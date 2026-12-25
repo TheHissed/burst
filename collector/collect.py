@@ -134,7 +134,7 @@ def indies(today, known):
 def feed(topic, rules, since, known, last):
     """Feeds only reach back a few days, so stories collected earlier are carried over until the next edition."""
     r, out, errors = rules[topic], [], 0
-    yes, no, never = (re.compile(x, re.I) for x in (r["any"], r["none"], rules["never"]))
+    yes, no, never = (re.compile(x.replace("{series}", rules["series"]), re.I) for x in (r["any"], r["none"], rules["never"]))
     also = re.compile(r["also"], re.I) if "also" in r else None  # wanted even though "never" matches
     for label, url in r["feeds"]:
         try:
@@ -179,7 +179,7 @@ def main():
         last = {}
     topics, failed = {}, []
     jobs = {"steam-indies": lambda: indies(now.date(), known)}
-    jobs |= {t: (lambda t=t: feed(t, rules, since, known, (last.get("topics") or {}).get(t, []))) for t in ("nintendo", "playstation", "xbox", "big-releases")}
+    jobs |= {t: (lambda t=t: feed(t, rules, since, known, (last.get("topics") or {}).get(t, []))) for t in ("nintendo", "playstation", "xbox", "big-releases", "updates-dlc")}
     for name, job in jobs.items():
         try:
             topics[name] = job()

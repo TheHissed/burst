@@ -232,7 +232,7 @@
         "PS5",
         "Already on Xbox and PC"
        ],
-       "text": "The racing game set in Japan reaches PlayStation, the same day as its first expansion. Premium Edition buyers start January 21.",
+       "text": "The racing game set in Japan reaches PlayStation. Premium Edition buyers start January 21, the day its first expansion arrives.",
        "links": [
         {
          "label": "Game page",
@@ -552,6 +552,429 @@
         }
        ],
        "url": "https://store.steampowered.com/app/2715540/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "updates-dlc",
+   "name": "Updates and DLC",
+   "color": "#d9c6ff",
+   "unit": [
+    "update",
+    "updates"
+   ],
+   "intro": "Major patches, expansions and new seasons for big games on any platform.",
+   "brief": "Major updates, expansions, story DLC and new seasons for big, well-known games that are already out, on any platform. Three kinds: 1) released in the last 4 weeks; 2) coming in the next 3 months with a date; 3) officially announced in the last 3 weeks for later. Say in plain words what it adds. Put the platforms and the price (or \"Free\") in facts. Official news only: no rumors or leaks. No small bug-fix patches unless the game is huge, no cosmetics, weekly events, sales or new standalone games. Make the first link \"Game page\", the game's or DLC's own store or official page (Steam if it is on PC, otherwise Nintendo, PlayStation, Xbox or the publisher).",
+   "groups": [
+    {
+     "name": "Out now",
+     "items": [
+      {
+       "title": "Pokémon Pokopia: Expansion Pass, Part 2",
+       "date": "2026-12-09",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "Switch 2",
+        "In the $34.99 Expansion Pass"
+       ],
+       "text": "Outfits for Pokémon and a new island. Part 3 has no date yet.",
+       "url": "https://www.nintendo.com/us/store/products/pokemon-pokopia-121593/",
+       "links": [
+        {
+         "label": "Game page",
+         "url": "https://www.nintendo.com/us/store/products/pokemon-pokopia-121593/"
+        },
+        {
+         "label": "Nintendo",
+         "url": "https://www.nintendo.com/us/whatsnew/part-2-of-the-pokemon-pokopia-expansion-pass-paid-dlc-is-out-now-its-time-to-get-fancy/"
+        }
+       ]
+      },
+      {
+       "title": "Grand Theft Auto VI: December 8 patch",
+       "date": "2026-12-08",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "PS5, Xbox",
+        "Free"
+       ],
+       "text": "Fixes three missions that could break, makes autosaves more reliable and corrects wanted levels. No frame rate change.",
+       "url": "https://www.rockstargames.com/VI",
+       "links": [
+        {
+         "label": "Game page",
+         "url": "https://www.rockstargames.com/VI"
+        },
+        {
+         "label": "Patch notes",
+         "url": "https://www.xboxygen.com/en/News-en/377465-gta-6-december-8-2026-update-patch-notes"
+        }
+       ]
+      },
+      {
+       "title": "Helldivers 2: Wings of Annihilation",
+       "date": "2026-12-08",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "PS5, Xbox, PC",
+        "Free update"
+       ],
+       "text": "A new Automaton attack with tougher enemies, and rebuilt Megacities that are easier to drive through. A Dune crossover Warbond came out alongside it.",
+       "url": "https://store.steampowered.com/app/553850/",
+       "links": [
+        {
+         "label": "Game page",
+         "url": "https://store.steampowered.com/app/553850/"
+        },
+        {
+         "label": "Playday",
+         "url": "https://playday.one/2026/12/08/helldivers-2s-wings-of-annihilation-update-and-dune-crossover-live-now/"
+        }
+       ]
+      },
+      {
+       "title": "Minecraft: Deep Freeze",
+       "date": "2026-12-08",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "Java and Bedrock",
+        "Free"
+       ],
+       "text": "Adds ice caves with falling icicles and brittle ice, a frozen zombie called Frostbite, and new building blocks.",
+       "url": "https://www.minecraft.net/en-us/updates/deep-freeze-drop",
+       "links": [
+        {
+         "label": "Game page",
+         "url": "https://www.minecraft.net/en-us/updates/deep-freeze-drop"
+        },
+        {
+         "label": "eXputer",
+         "url": "https://exputer.com/news/games/minecraft-deep-freeze-update-december-8/"
+        }
+       ]
+      },
+      {
+       "title": "Fortnite: Infinite, Season 1",
+       "date": "2026-12-05",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "Free"
+       ],
+       "text": "Replaces numbered chapters. It brings the Barrier Bay map, a storm that can split into several zones, and Infinite Royale, where a win starts a run into further matches.",
+       "url": "https://www.fortnite.com/@epic/battle-royale",
+       "links": [
+        {
+         "label": "Game page",
+         "url": "https://www.fortnite.com/@epic/battle-royale"
+        },
+        {
+         "label": "Epic",
+         "url": "https://www.fortnite.com/news/fortnite-infinite-victory-is-only-the-beginning"
+        },
+        {
+         "label": "Dot Esports",
+         "url": "https://dotesports.com/fortnite/news/fortnite-infinite-season-1-release-date"
+        }
+       ]
+      },
+      {
+       "title": "Marvel's Wolverine: December update",
+       "date": "2026-12-04",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "PS5",
+        "Free"
+       ],
+       "text": "A free update adds a mode where dying restarts the story, four combat trials and a new suit.",
+       "url": "https://www.playstation.com/en-us/games/marvels-wolverine/",
+       "links": [
+        {
+         "label": "Game page",
+         "url": "https://www.playstation.com/en-us/games/marvels-wolverine/"
+        },
+        {
+         "label": "PlayStation Blog",
+         "url": "https://blog.playstation.com/2026/12/04/marvels-wolverine-december-update-out-today-brings-expanded-combat-options-permadeath-mode-and-more/"
+        }
+       ]
+      },
+      {
+       "title": "The Outer Worlds 2: Side Effects Guaranteed",
+       "date": "2026-12-02",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "PS5, Xbox, PC",
+        "$14.99"
+       ],
+       "text": "The first of two story expansions adds a new region and raises the level cap from 30 to 36. A free update lets everyone reset their skills at any time.",
+       "url": "https://store.steampowered.com/app/4465910/",
+       "links": [
+        {
+         "label": "Game page",
+         "url": "https://store.steampowered.com/app/4465910/"
+        },
+        {
+         "label": "RPG Site",
+         "url": "https://www.rpgsite.net/news/21859-the-outer-worlds-2-side-effects-guaranteed-dlc-now-available-alongside-free-update"
+        }
+       ]
+      },
+      {
+       "title": "Call of Duty: Modern Warfare 4, Season 1 Reloaded",
+       "date": "2026-12-02",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "Free"
+       ],
+       "text": "Adds a way to play DMZ without fighting other players, two multiplayer maps and the Specialist perk system.",
+       "url": "https://store.steampowered.com/app/4435490/",
+       "links": [
+        {
+         "label": "Game page",
+         "url": "https://store.steampowered.com/app/4435490/"
+        },
+        {
+         "label": "The Click",
+         "url": "https://www.theclick.gg/modern-warfare-4-season-1-reloaded-patch-notes/"
+        }
+       ]
+      },
+      {
+       "title": "Diablo IV: Season of Tyrael's Gambit",
+       "date": "2026-12-01",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "PlayStation, Xbox, Switch, PC"
+       ],
+       "text": "Two Reapers now attack together, War Plans let you tune activities and rewards, and a new Legendary item type boosts Talisman sets.",
+       "url": "https://store.steampowered.com/app/2344520/",
+       "links": [
+        {
+         "label": "Game page",
+         "url": "https://store.steampowered.com/app/2344520/"
+        },
+        {
+         "label": "RPG Site",
+         "url": "https://www.rpgsite.net/news/21816-diablo-iv-season-of-tyraels-gambit-release-date-early-download-new-features-endgame"
+        }
+       ]
+      },
+      {
+       "title": "Subnautica 2: Tar Trek",
+       "date": "2026-12-01",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "Xbox, PC",
+        "Early Access"
+       ],
+       "text": "A new region, a new story chapter and a climbing FROG body for the Tadpole vehicle.",
+       "url": "https://store.steampowered.com/app/1962700/",
+       "links": [
+        {
+         "label": "Game page",
+         "url": "https://store.steampowered.com/app/1962700/"
+        },
+        {
+         "label": "God is a Geek",
+         "url": "https://godisageek.com/2026/12/subnautica-2-tar-trek-update-frog-chassis/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Coming up",
+     "items": [
+      {
+       "title": "Marvel Rivals: Season 12",
+       "date": "2027-01-08",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "PS5, PS4, Xbox, PC",
+        "Free to play"
+       ],
+       "text": "The Emperor Returns centers on Doctor Doom, who is rebuilding himself while an impostor sits on his throne.",
+       "url": "https://store.steampowered.com/app/2767030/",
+       "links": [
+        {
+         "label": "Game page",
+         "url": "https://store.steampowered.com/app/2767030/"
+        },
+        {
+         "label": "Gematsu",
+         "url": "https://www.gematsu.com/2026/12/marvel-rivals-season-12-update-launches-january-8-2027"
+        }
+       ]
+      },
+      {
+       "title": "Forza Horizon 6: Racers Paradise",
+       "date": "2027-01-21",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "Xbox, PC, PS5"
+       ],
+       "text": "The first expansion heads to Okinawa, with ten new cars and Sung Kang voicing the final rival. Included in the Premium Edition, and everyone gets a free update.",
+       "url": "https://store.steampowered.com/app/4439240/",
+       "links": [
+        {
+         "label": "Game page",
+         "url": "https://store.steampowered.com/app/4439240/"
+        },
+        {
+         "label": "Forza",
+         "url": "https://forza.net/en-AU/news/forza-horizon-6-racers-paradise"
+        }
+       ]
+      },
+      {
+       "title": "World of Warcraft: Eclipse",
+       "date": "2027-02-16",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "PC",
+        "Date could change"
+       ],
+       "text": "The last big patch for the Midnight expansion was pushed back from late January. It brings a new zone, raid and dungeon.",
+       "url": "https://worldofwarcraft.blizzard.com/en-us/",
+       "links": [
+        {
+         "label": "Game page",
+         "url": "https://worldofwarcraft.blizzard.com/en-us/"
+        },
+        {
+         "label": "Blizzard Watch",
+         "url": "https://blizzardwatch.com/2026/12/02/world-of-warcraft-midnight-patch-12-2-release-date/"
+        },
+        {
+         "label": "Massively OP",
+         "url": "https://massivelyop.com/2026/12/15/world-of-warcraft-slams-on-the-brakes-for-its-next-patch-delaying-it-by-several-weeks/"
+        }
+       ]
+      },
+      {
+       "title": "Final Fantasy XIV: Evercold",
+       "date": "2027-02-23",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "PlayStation, Xbox, Switch 2, PC"
+       ],
+       "text": "The next full expansion adds a crossbow job called Zephyr, new regions and a raid series tied to Final Fantasy VII Remake. Early access starts February 19.",
+       "url": "https://store.steampowered.com/app/4634220/",
+       "links": [
+        {
+         "label": "Game page",
+         "url": "https://store.steampowered.com/app/4634220/"
+        },
+        {
+         "label": "Gematsu",
+         "url": "https://www.gematsu.com/2026/10/final-fantasy-xiv-evercold-expansion-delayed-to-february-23-2027"
+        }
+       ]
+      },
+      {
+       "title": "Resident Evil Requiem: Echoes of Spencer",
+       "date": "2027-03-19",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "PS5, Xbox, Switch 2, PC"
+       ],
+       "text": "A story expansion set before the main game. A young Hound Wolf soldier hunts for Umbrella's founder in the ruins of Raccoon City.",
+       "url": "https://store.steampowered.com/app/5857750/",
+       "links": [
+        {
+         "label": "Game page",
+         "url": "https://store.steampowered.com/app/5857750/"
+        },
+        {
+         "label": "Gematsu",
+         "url": "https://www.gematsu.com/2026/12/resident-evil-requiem-dlc-echoes-of-spencer-announced"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Newly announced",
+     "items": [
+      {
+       "title": "Hollow Knight: Silksong, Steelslayer",
+       "date": "2026-12-23",
+       "added": "2026-12-25",
+       "facts": [
+        "Out in 2027",
+        "Free"
+       ],
+       "text": "The second free expansion brings new bosses, tools and music, led by the assassin Sharpe.",
+       "url": "https://store.steampowered.com/app/1030300/",
+       "links": [
+        {
+         "label": "Game page",
+         "url": "https://store.steampowered.com/app/1030300/"
+        },
+        {
+         "label": "Gematsu",
+         "url": "https://gematsu.com/2026/12/hollow-knight-silksong-free-expansion-steelslayer-announced"
+        }
+       ]
+      },
+      {
+       "title": "007 First Light: Crown of Aleph",
+       "date": "2026-12-10",
+       "added": "2026-12-25",
+       "facts": [
+        "Out in Feb 2027",
+        "PS5, Xbox, PC"
+       ],
+       "text": "Bond's first mission as a 00 agent, with Lenny Kravitz and Doja Cat. More missions follow during 2027.",
+       "url": "https://store.steampowered.com/app/5796940/",
+       "links": [
+        {
+         "label": "Game page",
+         "url": "https://store.steampowered.com/app/5796940/"
+        },
+        {
+         "label": "Gematsu",
+         "url": "https://www.gematsu.com/2026/12/007-first-light-00-mission-crown-of-aleph-announced"
+        }
+       ]
+      },
+      {
+       "title": "Monster Hunter Wilds: Ascendance",
+       "date": "2026-12-10",
+       "added": "2026-12-25",
+       "facts": [
+        "Out in 2027",
+        "PS5, Xbox, Switch 2, PC"
+       ],
+       "text": "The large expansion had a surprise open beta, which ended December 14. Switch 2 gets its own beta later. It adds Master Rank and more elder dragons.",
+       "url": "https://store.steampowered.com/app/4829700/",
+       "links": [
+        {
+         "label": "Game page",
+         "url": "https://store.steampowered.com/app/4829700/"
+        },
+        {
+         "label": "Gematsu",
+         "url": "https://gematsu.com/2026/12/monster-hunter-wilds-expansion-ascendance-open-beta-test-now-available-for-ps5-xbox-series-and-pc"
+        }
+       ]
       }
      ]
     }

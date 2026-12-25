@@ -138,7 +138,7 @@ function measure(){
 function sizes(){
   // Bubble area follows the number of stories, down to a size that still fits its name.
   const n=B.map(b=>b.big0||Math.max(items(b.t).length,.5)),sum=n.reduce((a,x)=>a+x,0);
-  const cap=Math.min(S.w*(tank==='find'?B.length>5?.25:.3:.3),S.h*.28,180),min=Math.min(50,cap);
+  const cap=Math.min(S.w*(tank==='find'?B.length>5?.25:.3:.3),S.h*.28,180),min=Math.min(B.length>6?44:50,cap);
   const k=Math.min(Math.sqrt(S.w*S.h*(tank==='find'?.43:.3)/Math.PI/sum),cap/Math.sqrt(Math.max(...n)));
   B.forEach((b,i)=>{
     b.r=Math.max(min,k*Math.sqrt(n[i]));

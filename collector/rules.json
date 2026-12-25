@@ -48,9 +48,24 @@
         "https://www.gematsu.com/feed"
       ]
     ],
-    "any": "^(?=.*\\b(grand theft auto|gta|zelda|mario|metroid|kirby|pok[eé]mon|duskbloods|elden ring|armored core|witcher|cyberpunk|bioshock|fable|forza|halo|gears of war|call of duty|battlefield|assassin.s creed|far cry|resident evil|monster hunter|street fighter|tekken|mortal kombat|injustice|final fantasy|kingdom hearts|dragon quest|persona|yakuza|stranger than heaven|metro 2039|tomb raider|spyro|crash bandicoot|god of war|wolverine|spider-man|batman|star wars|knights of the old republic|mass effect|dragon age|elder scrolls|fallout|starfield|diablo|overwatch|doom|silent hill|metal gear|death stranding|until dawn|ananta|wo long|nioh|exodus|lords of the fallen|path of exile|baldur.s gate|divinity|borderlands|hitman|007|sonic|rayman|splinter cell|warhammer|civilization|horizon|the last of us|intergalactic|clockwork revolution|od knock|hogwarts|silksong|hollow knight|minecraft|sims)\\b)(?=.*\\b(release date|release window|launch(es|ing)?|releas(es|ed|ing)|delay(ed|s)?|postponed|announce[ds]?|reveal(s|ed)?|confirm(s|ed)?|out now|coming (to|in|on)|sequel|officially|gone gold|goes gold|metacritic|reviews? (are in|round-?up|scores?)|first reviews)\\b)",
-    "none": "\\b(movie|film|tv|season|series 2|netflix|board game|figure|soundtrack|dlc|update|patch|sales|sold|lawsuit|layoffs?|union|hack\\w*|character trailer|collab\\w*)\\b",
+    "any": "^(?=.*\\b({series})\\b)(?=.*\\b(release date|release window|launch(es|ing)?|releas(es|ed|ing)|delay(ed|s)?|postponed|announce[ds]?|reveal(s|ed)?|confirm(s|ed)?|out now|coming (to|in|on)|sequel|officially|gone gold|goes gold|metacritic|reviews? (are in|round-?up|scores?)|first reviews)\\b)",
+    "none": "\\b(movie|film|tv|season|series 2|netflix|board game|figure|soundtrack|dlc|expansion|update|patch|sales|sold|lawsuit|layoffs?|union|hack\\w*|character trailer|collab\\w*)\\b",
     "also": "\\b(metacritic|reviews? (are in|round-?up|scores?)|first reviews)\\b"
   },
+  "updates-dlc": {
+    "feeds": [
+      [
+        "VGC",
+        "https://www.videogameschronicle.com/category/news/feed/"
+      ],
+      [
+        "Gematsu",
+        "https://www.gematsu.com/feed"
+      ]
+    ],
+    "any": "^(?=.*\\b({series}|fortnite|roblox|helldivers|marvel rivals|apex legends|valorant|destiny|warframe|world of warcraft|arc raiders|no man.s sky|genshin|rocket league|rainbow six|sea of thieves|subnautica|outer worlds|stardew|palworld|terraria|animal crossing|splatoon|gran turismo|modern warfare|warzone)\\b)(?=.*\\b(dlc|expansions?|season (\\d+|one|two|three|four|pass)|new season|(major|free|big|biggest|title|content|new|next|december|january|february|march|april) update|update \\d|patch|crossover|new (mission|chapter|raid|mode|map)s?)\\b)",
+    "none": "\\b(movie|film|tv|netflix|board game|figure|soundtrack|sales|sold|lawsuit|layoffs?|union|hack\\w*|character trailer|costume|cosmetics?|skins?|outfits?|release date for|season (1|2|3|one|two|three) trailer)\\b"
+  },
+  "series": "grand theft auto|gta|zelda|mario|metroid|kirby|pok[eé]mon|duskbloods|elden ring|armored core|witcher|cyberpunk|bioshock|fable|forza|halo|gears of war|call of duty|battlefield|assassin.s creed|far cry|resident evil|monster hunter|street fighter|tekken|mortal kombat|injustice|final fantasy|kingdom hearts|dragon quest|persona|yakuza|stranger than heaven|metro 2039|tomb raider|spyro|crash bandicoot|god of war|wolverine|spider-man|batman|star wars|knights of the old republic|mass effect|dragon age|elder scrolls|fallout|starfield|diablo|overwatch|doom|silent hill|metal gear|death stranding|until dawn|ananta|wo long|nioh|exodus|lords of the fallen|path of exile|baldur.s gate|divinity|borderlands|hitman|007|sonic|rayman|splinter cell|warhammer|civilization|horizon|the last of us|intergalactic|clockwork revolution|od knock|hogwarts|silksong|hollow knight|minecraft|sims",
   "never": "\\b(review|reviews|poll|quiz|guide|how to|deals?|sale|discount|off\\b.*\\$|best|ranked|every|feature|opinion|talking point|soapbox|charts?|giveaway|round-?up|random|rumou?rs?|leaks?|leaked|allegedly|reportedly|insider|tier list|anniversary|remember|gallery|interview|goty|game of the year|wallpaper|codes?|walkthrough|preview|hands on|hands-on|poll|where to buy|fan-made|fan|mod|mods|competition|store|stocking|gift|wrap up|wrapped|video|bargain)\\b"
 }
