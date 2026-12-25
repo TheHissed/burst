@@ -32,10 +32,17 @@ h1,h2,h3,p,ul{margin:0;padding:0}
 #ask:focus{outline:0}
 #ask p{position:absolute;opacity:0}
 #stage{flex:1;position:relative}
+#seek{display:flex;gap:8px;margin:6px var(--gr) 8px var(--gl);touch-action:auto}
+#seek[hidden]{display:none}
+#seek input{flex:1;height:52px;border:3px solid #ff5a5f;border-radius:99px;padding:0 20px;background:#fff;color:var(--ink);font:600 18px/1 Figtree,system-ui,sans-serif;appearance:none;-webkit-appearance:none;-webkit-user-select:text;user-select:text}
+#seek input::placeholder{color:#59628f;opacity:1}
+#seek input::-webkit-search-cancel-button{display:none}
+#seek button{height:52px;padding:2px 20px 0;border:0;border-radius:99px;background:#d81f34;color:#fff;font-size:18px;font-weight:700;cursor:pointer}
 #film{position:fixed;inset:0;width:100%;height:100%}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 .label{position:absolute;left:0;top:0;border:0;padding:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer;display:grid;place-content:center;text-align:center;font:inherit;-webkit-tap-highlight-color:transparent;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;will-change:transform}
 .label.held{cursor:grabbing;z-index:1}
+#swap{z-index:2}
 .label b,.label span{font-size:12px;line-height:1;opacity:0;overflow:hidden} /* read aloud; the visible name is painted on the film */
 .label:focus-visible{outline-color:#fff}
 .label.gone{visibility:hidden}
@@ -58,6 +65,7 @@ h1,h2,h3,p,ul{margin:0;padding:0}
 #told:empty{min-height:0}
 .top{position:sticky;top:calc(var(--t) + 10px);z-index:2}
 #read h1{font-size:clamp(40px,12vw,60px);line-height:.98;margin:22px 0 8px;font-weight:800}
+#read h1.long{font-size:clamp(28px,8vw,40px);line-height:1.06}
 #read h2{font-size:26px;line-height:1.1;font-weight:800;margin:40px 0 4px}
 .note{font-size:15px}
 #read ul{list-style:none}
@@ -89,6 +97,7 @@ h3 a{text-decoration-thickness:2px;text-underline-offset:4px}
 <canvas id="film" aria-hidden="true"></canvas>
 <main id="home">
   <h1 class="aloud">Burst</h1>
+  <form id="seek" role="search" hidden><input id="what" type="search" enterkeyhint="search" placeholder="Search for any news" aria-label="Search for any news" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="80"><button>Search</button></form>
   <nav id="stage" aria-label="Topics"></nav>
   <button id="can" aria-label="Bubble can. Shows when the news was last updated."></button>
   <p id="foot" role="status"></p>
@@ -107,7 +116,7 @@ const hex=(s,d)=>/^#[0-9a-f]{6}$/i.test(s)?s:d;
 const PALETTE=['#ffd84a','#ff7d6b','#bfe6ff','#ff9fd6','#ffb56b','#d9c6ff'];
 // Outline of each bubble: [lobes, depth] pairs. Topics take them in turn.
 const SHAPES=[[[2,.045],[3,.03]],[[2,.13],[3,.025]],[[3,.075],[2,.03]],[[2,.09],[3,.055],[4,.02]],[[4,.04],[2,.06]],[[5,.03],[2,.07]]];
-let news=null,B=[],drops=[],popping=null,open=null,clock=null,ask=null,pull=null,ai=null,talk=null,busy=false,edition=null,msg=null,W=0,H=0,S={x:0,y:0,w:1,h:1},last=0,raf=0,pushed=false;
+let news=null,B=[],drops=[],popping=null,open=null,clock=null,ask=null,pull=null,ai=null,talk=null,busy=false,tank='news',swapper=null,seeking=0,edition=null,msg=null,W=0,H=0,S={x:0,y:0,w:1,h:1},last=0,raf=0,pushed=false;
 
 const day=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d)};
 const fmt=(d,o)=>new Intl.DateTimeFormat('en-US',o).format(d);
@@ -126,8 +135,8 @@ function measure(){
 }
 function sizes(){
   // Bubble area follows the number of stories, down to a size that still fits its name.
-  const n=B.map(b=>Math.max(items(b.t).length,.5)),sum=n.reduce((a,x)=>a+x,0);
-  const cap=Math.min(S.w*.37,S.h*.32,210),min=Math.min(66,cap);
+  const n=B.map(b=>b.big0||Math.max(items(b.t).length,.5)),sum=n.reduce((a,x)=>a+x,0);
+  const cap=Math.min(S.w*(tank==='find'?B.length>5?.25:.3:.37),S.h*.32,210),min=Math.min(66,cap);
   const k=Math.min(Math.sqrt(S.w*S.h*.43/Math.PI/sum),cap/Math.sqrt(Math.max(...n)));
   B.forEach((b,i)=>{
     b.r=Math.max(min,k*Math.sqrt(n[i]));
@@ -139,20 +148,40 @@ function sizes(){
 /* ---------- names ----------
    Letters are laid out once in the resting bubble, then each is carried and bent by the skin. */
 const FACE=['800 100px "Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif','600 100px Figtree,system-ui,sans-serif'];
-const wide=(txt,k)=>{c.font=FACE[k];return c.measureText(txt).width/100};
+const known=new Map(),wide=(txt,k)=>{const id=k+txt;if(!known.has(id)){c.font=FACE[k];known.set(id,c.measureText(txt).width/100);if(known.size>6000)known.clear()}return known.get(id)??c.measureText(txt).width/100};
+function wraps(words){ // a headline over 2 to 6 lines, short at the top and bottom like the bubble
+  const out=[],all=words.join(' ').length;
+  for(let n=2;n<=6;n++){
+    const share=Array.from({length:n},(_,i)=>Math.sqrt(1-((i+.5)*2/n-1)**2*.8)),sum=share.reduce((a,x)=>a+x,0),L=[];let i=0,used=0,goal=0;
+    for(let l=0;l<n&&i<words.length;l++){
+      goal+=all*share[l]/sum;let line=words[i++];used+=line.length+1;
+      while(i<words.length&&(l===n-1||used+words[i].length/2<goal)){line+=' '+words[i];used+=words[i++].length+1}
+      L.push(line);
+    }
+    out.push(L);
+  }
+  return out;
+}
 function letter(b){
+  if(b.full){ // shorten a headline until its letters are large enough to read
+    const w=b.full.split(/\s+/).flatMap(x=>x.length>15?x.match(/.{1,12}/gu).map((y,i,a)=>i<a.length-1&&/[a-z]$/i.test(y)?y+'-':y):x);let n=w.length;
+    do{b.name=w.slice(0,n).join(' ').replace(/[\s,;:–—-]+$/,'')+(n<w.length?'…':'');fitLetters(b)}while(b.big<13.5&&--n>2);
+  }else fitLetters(b);
+}
+function fitLetters(b){
   // Try the name on one line or two, and keep the layout that allows the largest letters.
   const words=b.name.split(' ');
-  const names=[[b.name],...words.slice(1).map((_,i)=>[words.slice(0,i+1).join(' '),words.slice(i+1).join(' ')])];
+  const names=b.full?[[b.name],...wraps(words)]:[[b.name],...words.slice(1).map((_,i)=>[words.slice(0,i+1).join(' '),words.slice(i+1).join(' ')])];
   const room=b.r*.84*(1-b.shape.reduce((a,[,d])=>a+d,0));let best=null;
   for(const n of names)for(const u of b.subs)for(let z=Math.min(60,b.r*.42);z>=9;z-=.5){
-    const y2=clamp(z*.52,Math.min(12,z),17),gap=u.length?z*.2:0,H=n.length*z*.98+gap+u.length*y2*1.2;let y=-H/2,ok=true;
+    const y2=clamp(z*(b.full?.8:.52),Math.min(b.full?11:12,z),17),gap=u.length?z*.2:0,H=n.length*z*.98+gap+u.length*y2*1.2;let y=-H/2,ok=true;
     const L=[...n.map(t=>[t,0,z,z*.98]),...u.map(t=>[t,1,y2,y2*1.2])].map(([t,k,f,h],i)=>{
       if(i===n.length)y+=gap;const m=y+h/2,w=wide(t,k)*f;y+=h;
       if(Math.hypot(w/2,Math.abs(m)+f*.34)>room)ok=false;return{t,k,f,m,w};
     });
-    if(ok||z<=9){if(!best||z>best.z)best={z,L};break}
+    if(ok||z<9.5){if(!best||z>best.z)best={z,L};break}
   }
+  b.big=best.z;
   b.ink=best.L.flatMap(l=>[...l.t].map((ch,i,all)=>{
     const x0=wide(all.slice(0,i).join(''),l.k)*l.f,w=wide(all.slice(0,i+1).join(''),l.k)*l.f-x0;
     return{ch,k:l.k,f:l.f/b.r,x:(x0+w/2-l.w/2)/b.r,y:l.m/b.r,w:w/b.r};
@@ -208,13 +237,17 @@ function placeClock(){
   b.y=clamp(ok?b.top+at.y*(S.h-b.top):0,b.top+b.r,S.h-b.r);
   if(b.name)letter(b);
 }
+function placeSwap(){
+  const b=swapper;if(!b)return;
+  b.r=clamp(W*.088,32,40);b.el.style.width=b.el.style.height=b.r*2+'px';b.x=S.w-b.r-8;b.y=S.h-b.r+2;letter(b);
+}
 function place(){
   const ord=[...B].sort((a,b)=>b.r-a.r);
   ord.forEach((b,i)=>{
     let best=null;
     for(let k=0;k<400;k++){
       const x=b.r+Math.random()*Math.max(1,S.w-2*b.r),y=b.r+Math.random()*Math.max(1,S.h-2*b.r);
-      let gap=1e9;for(const o of[clock,...ord.slice(0,i)])gap=Math.min(gap,Math.hypot(o.x-x,o.y-y)-o.r-b.r);
+      let gap=1e9;for(const o of[clock,...(swapper?[swapper]:[]),...ord.slice(0,i)])gap=Math.min(gap,Math.hypot(o.x-x,o.y-y)-o.r-b.r);
       const score=Math.min(gap,24)-(i?0:Math.abs(x-S.w*.42)*.1);
       if(!best||score>best.s)best={s:score,x,y};
     }
@@ -229,8 +262,8 @@ function place(){
    share a flat wall, the air inside bulges the rest outward, and the skin ripples on release. */
 const N=48,ANG=Float64Array.from({length:N},(_,i)=>i/N*TAU),H1=1/240;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const all=()=>[...B,...(clock?[clock]:[]),...(msg?[msg]:[])];
-const lively=()=>wind||can.queue.length||can.cur||all().some(b=>b.hold||Math.hypot(b.vx,b.vy)>6||b.stir>.03||Math.hypot(b.ox,b.oy)>.4);
+const all=()=>[...B,...(clock?[clock]:[]),...(swapper?[swapper]:[]),...(msg?[msg]:[])];
+const lively=()=>wind||can.move||can.queue.length||can.cur||all().some(b=>b.hold||Math.hypot(b.vx,b.vy)>6||b.stir>.03||Math.hypot(b.ox,b.oy)>.4);
 const size=b=>b.r*(b.s||1);
 function rest(b,a,t){let q=1;b.shape.forEach(([n,d],j)=>q+=d*Math.cos(n*(a-b.p)-t*(.00035+.0002*j)*(j%2?-1:1)));return q}
 function skin(b,t){for(let i=0;i<N;i++)b.q[i]=rest(b,ANG[i],t)}
@@ -277,7 +310,7 @@ function step(h,settle){
 let wind=null;
 const gale=()=>wind?wind.g:0;
 function gust(){
-  const old=all().filter(b=>b!==clock&&!b.gone&&!b.blow);if(!old.length||calm.matches)return;
+  const old=all().filter(b=>b!==clock&&b!==swapper&&!b.gone&&!b.blow);if(!old.length||calm.matches)return;
   for(const b of old){b.hold=null;b.fixed=false;b.lift=0}
   wind={t:0,g:0,old,lines:[],next:0,n:0};
 }
@@ -386,7 +419,7 @@ function holdable(b){
   const lift=()=>{if(!b.hold||b.hold.on)return;b.hold.on=carried=true;el.classList.add('held');wake()};
   const aim=e=>{b.hold.x=e.clientX-S.x+b.hold.dx;b.hold.y=e.clientY-S.y+b.hold.dy};
   el.addEventListener('pointerdown',e=>{
-    if(e.button||b.hold||popping||open||ask)return;
+    if(e.button||b.hold||popping||open||ask||can.move)return;
     carried=false;el.setPointerCapture(e.pointerId);
     b.hold={id:e.pointerId,on:false,sx:e.clientX,sy:e.clientY,dx:b.x-(e.clientX-S.x),dy:b.y-(e.clientY-S.y)};aim(e);
     timer=setTimeout(lift,280);
@@ -444,7 +477,7 @@ function bubble(k,b,r,t){
   k.lineWidth=r*.085;k.lineJoin='round';shine(k,b,r,3.45,4.25);
   shine(k,b,r,4.48,4.53);
   k.strokeStyle='rgba(255,255,255,.55)';k.lineWidth=r*.045;shine(k,b,r,.5,1.15);
-  write(k,b,r);
+  write(k,b,r);b.icon?.(k,r);
 }
 const fizz=Array.from({length:14},(_,i)=>({x:Math.random(),y:Math.random(),r:3+Math.random()*9,s:.012+Math.random()*.02,p:i}));
 function draw(t){
@@ -509,7 +542,7 @@ addEventListener('pagehide',()=>music.pause());
 
 /* ---------- the burst ---------- */
 function pop(b,x,y){
-  if(popping||open)return;
+  if(popping||open||can.move)return;
   burst(b,S.x+b.x,S.y+b.y,x,y,()=>show(b,calm.matches));
   if(calm.matches)return;
   for(const o of B)if(o!==b){const dx=o.x-b.x,dy=o.y-b.y,d=Math.hypot(dx,dy)||1;o.vx+=dx/d*80;o.vy+=dy/d*80;const t=Math.atan2(dy,dx);for(let i=0;i<N;i++)o.w[i]-=1.6*Math.max(0,-Math.cos(ANG[i]-t))**2}
@@ -562,8 +595,8 @@ function wake(){if(!raf)raf=requestAnimationFrame(frame)}
    Its open top fills the bottom of the screen, with a ring fitted tightly around the rim. While a
    search runs a light circles the ring and the soap froths; afterwards the wind blows the new
    bubbles up out of the soap inside the ring. */
-const can={queue:[],cur:null,glow:0,puffs:[],drip:0};
-const canAt=()=>{const q=$('can').getBoundingClientRect(),E=Math.min(W*.1,58),rim=q.top+E+6;return{x:W/2,R:W/2-6,E,rim,soap:rim+E*.2}};
+const can={queue:[],cur:null,glow:0,puffs:[],drip:0,y:0,move:null,look:'news'};
+const canAt=()=>{const q=$('can').getBoundingClientRect(),E=Math.min(W*.1,58),rim=q.top+E+6+(can.y||0);return{x:W/2,R:W/2-6,E,rim,soap:rim+E*.2}};
 const SINK=.2; // how much of its radius a growing bubble keeps under the soap
 function soapLine(k,b){ // hides the part that is still under the soap
   const{soap,E,R}=canAt(),a=b.r*b.blow.s*.62;
@@ -571,9 +604,10 @@ function soapLine(k,b){ // hides the part that is still under the soap
 }
 function puff(n,x,y,spread){for(let i=0;i<n;i++)can.puffs.push({x:x+(Math.random()-.5)*spread,y,r:2+Math.random()*5,vx:(Math.random()-.5)*40,vy:-30-Math.random()*60,l:1})}
 function canStep(dt,t){
-  const working=gathering(),now=can.cur,busyBlowing=now||can.queue.length,still=calm.matches;
+  const working=gathering()||seeking,now=can.cur,busyBlowing=now||can.queue.length,still=calm.matches;
   windStep(dt);
   can.glow+=((working||busyBlowing?1:0)-can.glow)*(still?1:1-Math.exp(-5*dt));
+  if(can.move)moveCan(dt);
   const{x:cx,R,E,soap}=canAt();
   if(working&&!busyBlowing&&!still&&(can.drip-=dt)<0){can.drip=.11;puff(1,cx,soap+(Math.random()-.5)*E*.9,R*1.4)}
   if(msg&&!msg.blow&&!msg.gone){const e=still?1:1-Math.exp(-4*dt);msg.x+=(S.w/2-msg.x)*e;msg.y+=(S.h-msg.r-2-msg.y)*e}
@@ -588,7 +622,7 @@ function canStep(dt,t){
   const b=can.cur,q=b.blow;q.t+=dt;
   const life=calm.matches?0:.5+b.r*.0028,f=life?Math.min(1,q.t/life):1;
   q.s=Math.max(.02,Math.sin(f*Math.PI/2)**1.15);
-  const side=Math.min(b.r+4,S.w/2);b.x=clamp(b.tx??S.w/2,side,S.w-side)+Math.sin(t*.012)*3*(1-f);b.y=soap-S.y-b.r*q.s*(1-SINK);
+  const side=Math.min(b.r+4,S.w/2);b.x=clamp(b.tx??S.w/2,side,Math.max(S.w/2,S.w-side-(swapper?swapper.r*1.3:0)))+Math.sin(t*.012)*3*(1-f);b.y=soap-S.y-b.r*q.s*(1-SINK);
   if(f<1&&Math.random()<.3)b.w[Math.random()*N|0]+=1.2;
   if(f<1)return;
   // It lets go of the soap and drifts off.
@@ -622,18 +656,23 @@ function blowAll(){ // topics come out of the can, biggest first
   for(const b of B){b.tx=b.x;b.ty=b.y;b.gone=true;b.el.classList.add('gone')}
 }
 const SUDS=Array.from({length:16},(_,i)=>({a:i*2.4,d:.72+(i*37%23)/100,r:3+i*7%6}));
+const TINS={ // tin, label, inside, soap, ring
+  news:[['#ff8cc4','#ff4f9f','#bf2473'],['#fff0a8','#ffd84a','#dba21a'],['#7d1450','#d23a86'],['#d3f6ff','#8fe3ff','#59bdf2'],['#0b7f96','#4fe6dc']],
+  find:[['#ff8a80','#e4283b','#970f22'],['#ff6b66','#e11d33','#a30f22'],['#5c0614','#b01a2d'],['#fff0ee','#ffb9b6','#f58089'],['#8c0f20','#ffd9d2']]
+};
 function drawCan(k,t){
+  const[tin,tag,inside,soapy,ring]=TINS[can.look],three=g=>g.forEach((s,i)=>h.addColorStop([0,.4,1][i],s));
   const{x,R,E,rim,soap}=canAt(),O=R+7,oval=(y,rx,ry)=>{k.beginPath();k.ellipse(x,y,rx,ry,0,0,TAU)};
   k.save();
-  // outside: a pink tin with a yellow label running off the screen
-  let h=k.createLinearGradient(x-R,0,x+R,0);h.addColorStop(0,'#ff8cc4');h.addColorStop(.4,'#ff4f9f');h.addColorStop(1,'#bf2473');
+  // outside: a tin with a label running off the screen
+  let h=k.createLinearGradient(x-R,0,x+R,0);three(tin);
   k.fillStyle=h;k.beginPath();k.moveTo(x-O,rim);k.lineTo(x-O,H+9);k.lineTo(x+O,H+9);k.lineTo(x+O,rim);k.ellipse(x,rim,O,E,0,0,Math.PI);k.fill();
-  h=k.createLinearGradient(x-R,0,x+R,0);h.addColorStop(0,'#fff0a8');h.addColorStop(.4,'#ffd84a');h.addColorStop(1,'#dba21a');
+  h=k.createLinearGradient(x-R,0,x+R,0);three(tag);
   k.fillStyle=h;k.beginPath();k.moveTo(x-O,rim+17);k.lineTo(x-O,H+9);k.lineTo(x+O,H+9);k.lineTo(x+O,rim+17);k.ellipse(x,rim+17,O,E,0,0,Math.PI);k.fill();
   // inside: far wall, then the soap
-  h=k.createLinearGradient(0,rim-E,0,rim+E);h.addColorStop(0,'#7d1450');h.addColorStop(1,'#d23a86');k.fillStyle=h;oval(rim,R,E);k.fill();
+  h=k.createLinearGradient(0,rim-E,0,rim+E);h.addColorStop(0,inside[0]);h.addColorStop(1,inside[1]);k.fillStyle=h;oval(rim,R,E);k.fill();
   oval(rim,R,E);k.clip();
-  h=k.createLinearGradient(x-R,0,x+R,0);h.addColorStop(0,'#d3f6ff');h.addColorStop(.45,'#8fe3ff');h.addColorStop(1,'#59bdf2');
+  h=k.createLinearGradient(x-R,0,x+R,0);three(soapy);
   k.fillStyle=h;oval(soap+E*.06,R*.96,E*.84);k.fill();
   k.strokeStyle='rgba(255,255,255,.7)';k.lineWidth=2;oval(soap+E*.06,R*.96,E*.84);k.stroke();
   k.lineWidth=1.3;
@@ -643,8 +682,8 @@ function drawCan(k,t){
   if(b?.blow)for(let i=0;i<3;i++){const f=(t*.0009+i/3)%1,a=b.r*b.blow.s*.62+f*40;k.strokeStyle=`rgba(255,255,255,${(1-f)*.9})`;k.lineWidth=2;k.beginPath();k.ellipse(S.x+b.x,soap,a,a*E/R,0,0,TAU);k.stroke()}
   k.restore();
   // the ring, tight around the rim
-  k.lineWidth=12;k.strokeStyle='#0b7f96';oval(rim+1.5,R,E);k.stroke();
-  k.lineWidth=9;k.strokeStyle='#4fe6dc';oval(rim,R,E);k.stroke();
+  k.lineWidth=12;k.strokeStyle=ring[0];oval(rim+1.5,R,E);k.stroke();
+  k.lineWidth=9;k.strokeStyle=ring[1];oval(rim,R,E);k.stroke();
   k.lineCap='round';k.lineWidth=2.5;k.strokeStyle='rgba(255,255,255,.9)';
   k.beginPath();k.ellipse(x,rim-1.5,R,E,0,1.75,2.6);k.stroke();k.beginPath();k.ellipse(x,rim-1.5,R,E,0,4.9,5.4);k.stroke();
   if(can.glow>.02){ // a light runs round it while it works
@@ -656,16 +695,139 @@ function drawCan(k,t){
   k.globalAlpha=1;
 }
 $('can').addEventListener('click',()=>{
-  if(!news||popping||ask||can.cur||can.queue.length)return;
+  if(!news||popping||ask||can.move)return;
+  if(tank==='find')return $('what').focus();
+  if(can.cur||can.queue.length)return;
   if(gathering())return say('Still searching',[['keep Burst open'],['keep Burst','open']]);
   const x=extra?.base===news.updated?extra.at:news.updated,d=new Date(x);
   say('Updated',[[(iso(d)===iso(new Date())?'today':fmt(d,{month:'short',day:'numeric'})),clock12(x)]]);
 });
 
+/* ---------- the red tank ----------
+   Swapping pops every bubble and drops the can off the bottom of the screen, and the other one
+   rises in its place. The red one searches for whatever you type: news from Bing's news feed, read
+   through rss2json because Bing doesn't let web pages read it directly, plus Wikipedia. */
+function arrows(k,r){ // two arrows chasing each other, above the word Swap
+  k.save();k.translate(0,-r*.27);k.strokeStyle=k.fillStyle='#0a1650';k.lineWidth=r*.09;k.lineCap='round';
+  for(const d of[1,-1]){
+    const y=-d*r*.13,x=d*r*.34;k.beginPath();k.moveTo(-x,y);k.lineTo(x*.6,y);k.stroke();
+    k.beginPath();k.moveTo(x*1.15,y);k.lineTo(x*.45,y-r*.14);k.lineTo(x*.45,y+r*.14);k.fill();
+  }
+  k.restore();
+}
+function swapFace(){
+  const find=tank==='find';
+  swapper.tint=find?YELLOW:'#ff6f73';swapper.el.setAttribute('aria-label',find?'Swap to the news tank':'Swap to the search tank');
+  $('can').setAttribute('aria-label',find?'Red bubble can. Tap to type a search.':'Bubble can. Shows when the news was last updated.');
+  stage.setAttribute('aria-label',find?'Search results':'Topics');
+}
+function swap(){
+  if(!news||popping||open||ask||can.move)return;
+  tank=tank==='news'?'find':'news';seeking=0;$('what').blur();
+  for(let i=0;i<N;i++)swapper.w[i]+=1.3*Math.cos(2*ANG[i]);
+  can.queue=[];can.cur=null;
+  const live=all().filter(b=>b!==clock&&b!==swapper&&!b.gone).sort((a,b)=>b.y-a.y);
+  for(const b of live){b.hold=null;b.blow=null}
+  live.forEach((b,i)=>setTimeout(()=>splash(b),i*70)); // from the can upward
+  can.move={wait:live.length*.07+.12,t:0};wake();
+}
+function moveCan(dt){
+  const m=can.move,deep=H-S.y-S.h+60,calmly=calm.matches;
+  if((m.wait-=dt)>0)return;
+  const was=m.t;m.t+=dt/(calmly?.01:.42);
+  if(was<1&&m.t>=1){ // out of sight: change cans
+    B.forEach(b=>b.el.remove());B=[];can.look=tank;can.puffs=[];
+    $('seek').hidden=tank!=='find';$('what').value='';measure();placeClock();placeSwap();swapFace();
+  }
+  const f=m.t<1?m.t:Math.max(0,2-m.t);can.y=calmly?0:deep*f*f; // speeds up on the way down, slows on the way up
+  if(m.t<2)return;
+  can.move=null;can.y=0;
+  if(tank==='news'){build(withExtra(edition));blowAll()}
+}
+const near=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(Boolean);
+async function reads(u){const r=await fetch(u,{signal:AbortSignal.timeout?.(12000)});if(!r.ok)throw r.status;return r.json()}
+async function newsFor(q){
+  const feed='https://www.bing.com/news/search?format=rss&setlang=en-US&cc=US&q='+encodeURIComponent(q);
+  const d=await reads('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed));
+  if(d.status!=='ok')throw 0;
+  const seen=new Set(),out=[];
+  for(const i of d.items||[]){
+    let url;try{const l=new URL(i.link);url=new URL(l.searchParams.get('url')||l)}catch{continue}
+    if(!/^https?:$/.test(url.protocol))continue;url.protocol='https:';
+    const plainText=x=>new DOMParser().parseFromString(String(x||''),'text/html').body.textContent.replace(/\s+/g,' ').trim(),title=plainText(i.title),key=near(title).slice(0,7).join(' ');
+    if(!title||seen.has(key))continue;seen.add(key);
+    const from=url.hostname.replace(/^(www|m)\./,'');
+    out.push({title,date:/^\d{4}-\d\d-\d\d/.test(i.pubDate)?i.pubDate.slice(0,10):'',text:plainText(i.description),from,url:url.href});
+  }
+  // Old stories go when there are enough from the past year.
+  const late=out.filter(i=>i.date&&Date.now()-day(i.date)<366*864e5);
+  return gatherSame(late.length>=4?late:out,near(q)).slice(0,7);
+}
+const DULL=new Set('a an the of to in on for and or is are was be with at by from as its it this that new game games says how why what you your'.split(' '));
+function gatherSame(list,asked){ // several sites on one story become one bubble with a link to each
+  const out=[];
+  for(const i of list){
+    const key=new Set(near(i.title).filter(w=>w.length>1&&!DULL.has(w)&&!asked.includes(w)));
+    const twin=out.find(o=>{
+      const alike=o.keys.some(k=>{const same=[...key].filter(w=>k.has(w)).length,part=same/Math.min(key.size,k.size);return same>=3&&part>=.4||same===2&&part>=.5});
+      return alike&&(!i.date||!o.date||Math.abs(day(i.date)-day(o.date))<5*864e5);
+    });
+    if(twin){twin.keys.push(key);if(twin.links.length<4&&!twin.links.some(l=>l.label===i.from))twin.links.push({label:i.from,url:i.url})}
+    else out.push({...i,keys:[key],links:[{label:i.from,url:i.url}]});
+  }
+  return out;
+}
+function headline(title,q){ // "Hollow Knight: Silksong gets..." needs no "Hollow Knight" when that is what you typed
+  const m=title.match(/^['"‘“]?([^:]{2,40}): (.+)$/),w=near(q);
+  if(m&&/^['"‘“]/.test(title))m[2]=m[2].replace(/['"’”](?=[\s,.]|$)/,''); // its closing quote mark
+  return m&&near(m[1]).every(x=>w.includes(x))&&m[2].split(' ').length>2?m[2][0].toUpperCase()+m[2].slice(1):title;
+}
+async function wikiFor(q){
+  const d=await reads('https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=1&prop=extracts|info&exintro=1&explaintext=1&exsentences=3&inprop=url&format=json&origin=*&gsrsearch='+encodeURIComponent(q));
+  const p=Object.values(d.query?.pages||{})[0];if(!p?.extract)return[];
+  const has=near(p.title+' '+p.extract),first=near(p.title).map(w=>w[0]).join('');
+  if(!near(q).some(w=>w.length>2&&(has.includes(w)||first.includes(w))))return[];
+  return[{title:p.title,date:'',text:p.extract.trim(),from:'Wikipedia',links:[{label:'Read on Wikipedia',url:p.fullurl}]}];
+}
+async function seek(q){
+  const me=seeking=Date.now();wake();
+  if(msg)splash(msg);
+  const[a,b]=await Promise.allSettled([newsFor(q),wikiFor(q)]);
+  const ready=()=>{
+    if(seeking!==me||tank!=='find')return; // swapped away, or searched again
+    if(open||popping||ask||can.move||all().some(b=>b.hold))return setTimeout(ready,300);
+    seeking=0;
+    const list=[...(a.value||[]),...(b.value||[])];
+    if(!list.length){
+      if(a.status==='rejected')return a.reason===429?say('Too many searches',[['wait a minute'],['wait a','minute']],9000):say('Search failed',[['try again soon'],['try again','soon']],9000);
+      for(const o of B)splash(o);
+      return say('Nothing found',[['try other words'],['try other','words']],9000);
+    }
+    results(list,q);
+    $('foot').textContent=`${list.length} results for ${q}`+(a.status==='rejected'?'. The news search didn’t answer.':'');
+  };
+  ready();
+}
+function results(list,q){
+  gust();B.forEach(b=>b.el.remove());if(msg){msg.el.remove();msg=null}can.queue=[];can.cur=null;
+  B=list.map((i,n)=>{
+    const sub=[i.date?short(i.date):'',i.from].filter(Boolean),t={id:'find-'+n,name:i.title,long:true,groups:[{items:[{bare:true,title:i.title,date:i.date,facts:i.links.length>1?[i.links.length+' sites']:[i.from],text:i.text,links:i.links}]}]};
+    const b=make({t,p:n*1.9+.6,shape:SHAPES[n%SHAPES.length],tint:PALETTE[n%PALETTE.length],full:headline(i.title,q),name:i.title,subs:[[sub[0]]],big0:1.5-n*.07});
+    b.el.id='topic-'+t.id;b.el.setAttribute('aria-label',[i.title,...sub].join(', '));holdable(b);stage.append(b.el);return b;
+  });
+  sizes();place();blowAll();draw(last);wake();
+}
+$('seek').addEventListener('submit',e=>{
+  e.preventDefault();const q=$('what').value.trim();
+  if(!q)return $('what').focus();
+  if(can.move||can.cur||can.queue.length)return;
+  $('what').blur();seek(q);
+});
+
 /* ---------- pull down for settings ---------- */
 const FAR=110; // how far to pull before letting go counts
 home.addEventListener('pointerdown',e=>{
-  if(e.button||!news||open||popping||ask||pull||e.target.closest('.label,#can')||can.cur||can.queue.length||e.clientY>H*.45)return;
+  if(e.button||!news||open||popping||ask||pull||can.move||e.target.closest('.label,#can,#seek')||can.cur||can.queue.length||e.clientY>H*.45)return;
   pull={id:e.pointerId,y:e.clientY};home.setPointerCapture(e.pointerId);
 });
 home.addEventListener('pointermove',e=>{
@@ -760,7 +922,7 @@ function withExtra(n){
   return{...n,topics:n.topics.map(t=>{const more=extra.items[t.id]||[];return more.length?{...t,groups:[{name:'Just in',note:site?'Collected automatically. The next full update checks these properly.':'Found by a quick web search. The next full update checks these properly.',items:more},...t.groups]}:t})};
 }
 function finish(...words){ // wind from the can takes the old bubbles and blows out the fresh set, then says how it went
-  if(open||popping||ask||can.cur||all().some(b=>b.hold))return setTimeout(()=>finish(...words),400);
+  if(open||popping||ask||can.move||can.cur||all().some(b=>b.hold))return setTimeout(()=>finish(...words),400);
   build(withExtra(edition),true);if(words.length)say(...words);
 }
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -899,10 +1061,10 @@ setInterval(()=>{if(!document.hidden&&news&&!open&&!busy&&gathering())load()},45
 const PLAY='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2.6v12.8c0 .9 1 1.5 1.8 1l10.6-6.4c.8-.5.8-1.5 0-2L4.800 1.600C4 1.100 3 1.700 3 2.600z" fill="#0a1650"/></svg>';
 const BACK='<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg>';
 function item(i){
-  const when=i.trailer?(day(i.date)>new Date()?'Due ':'Out ')+short(i.date):short(i.date);
+  const when=!i.date?'':i.trailer?(day(i.date)>new Date()?'Due ':'Out ')+short(i.date):short(i.date);
   const name=i.url?`<a href="${safe(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>`:esc(i.title);
-  return`<li><h3>${name}${fresh(i)?'<span class="new">New</span>':''}</h3>
-  <p class="facts">${[when,...(i.facts||[])].map(x=>`<span>${esc(x)}</span>`).join('')}</p>
+  return`<li>${i.bare?'':`<h3>${name}${fresh(i)?'<span class="new">New</span>':''}</h3>`}
+  <p class="facts">${[when,...(i.facts||[])].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</p>
   <p>${esc(i.text)}</p>
   ${i.record?`<p class="record"><strong>Source:</strong> ${esc(i.record)}.</p>`:''}
   ${i.trailer?`<a class="trailer" href="${safe(i.trailer)}" target="_blank" rel="noopener" aria-label="Trailer for ${esc(i.title)}, on Steam">${i.image?`<img alt="" loading="lazy" src="${safe(i.image)}">`:''}<i>${PLAY}</i><span>Trailer on Steam</span></a>`:''}
@@ -912,7 +1074,7 @@ const SPIN='<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-wi
 const indies=t=>t.id==='steam-indies';
 function fill(t){
   read.innerHTML=`<div class="in">${indies(t)?`<div class="tools"><select id="genre" aria-label="Genre"></select><button id="hunt"></button></div>`:''}<button class="back top" id="back1">${BACK}Bubbles</button>
-  <h1>${esc(t.name)}</h1>${indies(t)?'<p id="told" role="status"></p>':''}
+  <h1${t.long?' class="long"':''}>${esc(t.name)}</h1>${indies(t)?'<p id="told" role="status"></p>':''}
   <div id="list"></div></div>`;
   $('back1').addEventListener('click',back);
   if(indies(t)){
@@ -931,7 +1093,7 @@ function tools(){
 }
 function list(){
   const t=open.t,g=indies(t)?genre:'',groups=t.groups.map(x=>({...x,items:x.items.filter(i=>!g||i.genres?.includes(g))})).filter(x=>x.items.length);
-  $('list').innerHTML=(groups.map(x=>`<section><h2>${esc(x.name)}</h2>${x.note?`<p class="note">${esc(x.note)}</p>`:''}<ul>${x.items.map(item).join('')}</ul></section>`).join('')||(g?`<h2>No ${lower(g)} games yet</h2><p>Tap Refresh to search for new ones.</p>`:'<h2>Nothing new right now</h2>'))
+  $('list').innerHTML=(groups.map(x=>`<section>${x.name?`<h2>${esc(x.name)}</h2>`:''}${x.note?`<p class="note">${esc(x.note)}</p>`:''}<ul>${x.items.map(item).join('')}</ul></section>`).join('')||(g?`<h2>No ${lower(g)} games yet</h2><p>Tap Refresh to search for new ones.</p>`:'<h2>Nothing new right now</h2>'))
   +(t.outro?`<p class="outro">${esc(t.outro)}</p>`:'');
   read.querySelectorAll('.trailer img').forEach(m=>{
     const ok=()=>m.naturalWidth&&m.parentNode.classList.add('art');
@@ -981,7 +1143,8 @@ function tally(b){
   b.subs=nf?[[`${n}, ${nf} new`],[n,nf+' new']]:[[n]];
 }
 function build(n,blown){
-  news=n;if(blown)gust();
+  news=n;if(tank!=='news')return; // it shows when you swap back
+  if(blown)gust();
   B.forEach(b=>b.el.remove());if(msg){msg.el.remove();msg=null}can.queue=[];can.cur=null;
   B=n.topics.map((t,i)=>{
     const b=make({t,p:i*1.9+.6,shape:SHAPES[i%SHAPES.length],tint:hex(t.color,PALETTE[i%PALETTE.length]),name:t.name}),el=b.el;
@@ -992,22 +1155,26 @@ function build(n,blown){
   });
   if(!clock){clock=make({fixed:true,p:2.2,shape:[[2,.035],[3,.02]]},'div');clock.el.id='clock';clock.el.setAttribute('role','img');holdable(clock);stage.append(clock.el)}
   $('foot').textContent='Updated '+stamp(extra?.base===n.updated?extra.at:n.updated);
-  measure();placeClock();setClock();sizes();place();if(blown)blowAll();draw(last);wake();route();
+  if(!swapper&&site){
+    swapper=make({fixed:true,p:.4,shape:[[2,.03],[3,.02]],icon:arrows,name:' ',subs:[['Swap']]});
+    swapper.el.id='swap';swapper.el.addEventListener('click',swap);stage.append(swapper.el);swapFace();
+  }
+  measure();placeClock();placeSwap();setClock();sizes();place();if(blown)blowAll();draw(last);wake();route();
 }
 async function load(){
   let n=null;
   try{const r=await fetch('news.json',{cache:'no-cache'});if(r.ok)n=await r.json()}catch{}
   if(n){try{localStorage.setItem('burst-news',JSON.stringify(n))}catch{}}
   else if(!news){try{n=JSON.parse(localStorage.getItem('burst-news'))}catch{}}
-  if(n){if(n.updated!==edition?.updated&&!busy&&!can.cur&&!can.queue.length&&!open&&!popping&&!ask&&!all().some(b=>b.hold)){document.querySelector('.err')?.remove();edition=n;const asked=recall('burst-asked'),fresh=asked&&asked<Date.parse(n.updated);if(fresh)keep('burst-asked',0);build(withExtra(n),fresh);if(fresh)say('New edition',[[]])}}
+  if(n){if(n.updated!==edition?.updated&&!busy&&!can.cur&&!can.queue.length&&!open&&!popping&&!ask&&!can.move&&!all().some(b=>b.hold)){document.querySelector('.err')?.remove();edition=n;const asked=recall('burst-asked'),fresh=asked&&asked<Date.parse(n.updated);if(fresh)keep('burst-asked',0);build(withExtra(n),fresh);if(fresh)say('New edition',[[]])}}
   else if(!news){stage.innerHTML='<p class="err">The news didn’t load. Check your connection, then open Burst again.</p>';}
 }
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(e.key!=='Escape'||e.target.tagName==='SELECT')return;if(ask?.stage==='open')shut();else if(open)back()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){last=0;wake();load()}});
-const watch=new ResizeObserver(()=>{if(!news)return;const w=S.w,h=S.h;measure();if(w!==S.w||h!==S.h){placeClock();sizes();B.forEach(b=>{b.x*=S.w/w;b.y*=S.h/h});for(let i=0;i<100;i++)push(1/30,true)}draw(last);wake()});
+const watch=new ResizeObserver(()=>{if(!news||!clock)return;const w=S.w,h=S.h;measure();if(w!==S.w||h!==S.h){placeClock();placeSwap();sizes();B.forEach(b=>{b.x*=S.w/w;b.y*=S.h/h});for(let i=0;i<100;i++)push(1/30,true)}draw(last);wake()});
 watch.observe(stage);
-Promise.all(FACE.map(x=>document.fonts?.load(x))).catch(()=>{}).then(()=>{if(news){sizes();clock.name='';setClock();draw(last)}});
+Promise.all(FACE.map(x=>document.fonts?.load(x))).catch(()=>{}).then(()=>{if(news){known.clear();sizes();if(swapper)letter(swapper);clock.name='';setClock();draw(last)}});
 load();
 if('serviceWorker'in navigator&&site)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
