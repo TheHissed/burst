@@ -135,6 +135,7 @@ def feed(topic, rules, since, known, last):
     """Feeds only reach back a few days, so stories collected earlier are carried over until the next edition."""
     r, out, errors = rules[topic], [], 0
     yes, no, never = (re.compile(x, re.I) for x in (r["any"], r["none"], rules["never"]))
+    also = re.compile(r["also"], re.I) if "also" in r else None  # wanted even though "never" matches
     for label, url in r["feeds"]:
         try:
             entries = ET.fromstring(get(url)).findall("./channel/item")
@@ -147,7 +148,7 @@ def feed(topic, rules, since, known, last):
             title, link = clean(e.findtext("title"), 120), (e.findtext("link") or "").strip().split("?")[0]
             when = parsedate_to_datetime(e.findtext("pubDate"))
             text = clean(re.sub(r"<p>The post .*", "", e.findtext("description") or "", flags=re.S), 240)
-            fits = yes.search(title) and not no.search(title) and not never.search(title)
+            fits = yes.search(title) and not no.search(title) and (not never.search(title) or also and also.search(title))
             if os.environ.get("SHOW"):
                 print(f"  {'+' if fits else '-'} {when:%m-%d %H:%M} {title}")
             if fits and text and when > since and link.startswith("https://") and link not in known:
@@ -178,7 +179,7 @@ def main():
         last = {}
     topics, failed = {}, []
     jobs = {"steam-indies": lambda: indies(now.date(), known)}
-    jobs |= {t: (lambda t=t: feed(t, rules, since, known, (last.get("topics") or {}).get(t, []))) for t in ("nintendo", "playstation", "xbox")}
+    jobs |= {t: (lambda t=t: feed(t, rules, since, known, (last.get("topics") or {}).get(t, []))) for t in ("nintendo", "playstation", "xbox", "big-releases")}
     for name, job in jobs.items():
         try:
             topics[name] = job()

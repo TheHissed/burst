@@ -3,6 +3,446 @@
  "firstEdition": "2026-12-25",
  "topics": [
   {
+   "id": "big-releases",
+   "name": "Big releases",
+   "color": "#ffb56b",
+   "unit": [
+    "game",
+    "games"
+   ],
+   "intro": "Major games on any platform: what is coming, what was just announced, and how the newest ones reviewed.",
+   "brief": "Major, high-profile video games on any platform (big publishers, well-known series, or games most of the press covers). Three kinds: 1) coming out in the next 3 months; 2) officially announced, or given a release date or a delay, in the last 3 weeks; 3) released in the last 8 weeks, with how critics scored them. Put the platforms in facts. For a released game, give its Metacritic score and one sentence on what critics praise and criticize, and link the Metacritic page. Official news only: no rumors or leaks. No small indie games, DLC, sales or hardware.",
+   "groups": [
+    {
+     "name": "Out now, with reviews",
+     "items": [
+      {
+       "title": "Path of Exile 2",
+       "date": "2026-12-11",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "PS5, Xbox, PC",
+        "Free to play"
+       ],
+       "text": "The dark action RPG left Early Access with version 1.0.",
+       "review": {
+        "score": null,
+        "text": "Too few reviews of the full version for a Metacritic score yet. IGN France gave it 90. Critics like the combat and character building, less so the endgame grind."
+       },
+       "links": [
+        {
+         "label": "Metacritic",
+         "url": "https://www.metacritic.com/game/path-of-exile-2/"
+        },
+        {
+         "label": "GamingBolt review",
+         "url": "https://gamingbolt.com/path-of-exile-2-1-0-review-keeping-its-promises"
+        }
+       ]
+      },
+      {
+       "title": "Professor Layton and the New World of Steam",
+       "date": "2026-12-10",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "Switch, Switch 2, PS5, PC"
+       ],
+       "text": "The puzzle series returns with a new mystery.",
+       "review": {
+        "score": 73,
+        "text": "Praised for its puzzles, art and music. The story is called weak. Only 9 reviews so far."
+       },
+       "links": [
+        {
+         "label": "Metacritic",
+         "url": "https://www.metacritic.com/game/professor-layton-and-the-new-world-of-steam/"
+        }
+       ]
+      },
+      {
+       "title": "Warhammer 40,000: Dawn of War IV",
+       "date": "2026-12-03",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "PC"
+       ],
+       "text": "The large-scale strategy series is back.",
+       "review": {
+        "score": 84,
+        "text": "Praised for its scale and distinct factions. Some critics report slowdowns and an uneven campaign."
+       },
+       "links": [
+        {
+         "label": "Metacritic",
+         "url": "https://www.metacritic.com/game/warhammer-40000-dawn-of-war-iv/"
+        }
+       ]
+      },
+      {
+       "title": "Rayman Legends Retold",
+       "date": "2026-12-03",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "PS5, Xbox, Switch 2, PC"
+       ],
+       "text": "A remake of the 2013 platformer with new levels. An enhanced Rayman Origins is included.",
+       "review": {
+        "score": 82,
+        "text": "Praised for its level design and smooth controls. Some boss fights drag. The score is for PS5; Switch 2 has 85."
+       },
+       "links": [
+        {
+         "label": "Metacritic",
+         "url": "https://www.metacritic.com/game/rayman-legends-retold/"
+        }
+       ]
+      },
+      {
+       "title": "Grand Theft Auto VI",
+       "date": "2026-11-19",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "PS5, Xbox"
+       ],
+       "text": "Rockstar's return to Vice City.",
+       "review": {
+        "score": 98,
+        "text": "Praised for its open world, story and characters. Complaints are the 30 fps cap and awkward aiming. Players are cooler, at 6.3 out of 10."
+       },
+       "links": [
+        {
+         "label": "Metacritic",
+         "url": "https://www.metacritic.com/game/grand-theft-auto-vi/"
+        }
+       ]
+      },
+      {
+       "title": "The Legend of Zelda: Ocarina of Time",
+       "date": "2026-11-05",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "Switch 2"
+       ],
+       "text": "A full remake of the 1998 classic.",
+       "review": {
+        "score": 95,
+        "text": "Praised for its looks and for staying true to the original. Some call it very safe, and Master Quest is missing."
+       },
+       "links": [
+        {
+         "label": "Metacritic",
+         "url": "https://www.metacritic.com/game/the-legend-of-zelda-ocarina-of-time-2026/"
+        },
+        {
+         "label": "Review round-up",
+         "url": "https://www.nintendolife.com/news/2026/11/round-up-the-reviews-are-in-for-the-legend-of-zelda-ocarina-of-time-on-switch-2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Coming up",
+     "items": [
+      {
+       "title": "Stranger Than Heaven",
+       "date": "2027-01-15",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "PS5, Xbox, PC"
+       ],
+       "text": "An action-adventure from the studio behind Yakuza. Snoop Dogg is in the cast, and Tupac Shakur appears as a character. On Game Pass at launch.",
+       "links": [
+        {
+         "label": "Gematsu",
+         "url": "https://www.gematsu.com/2026/06/stranger-than-heaven-launches-january-15-2027"
+        }
+       ]
+      },
+      {
+       "title": "Ananta",
+       "date": "2027-01-15",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "PS5, PC, mobile",
+        "Free to play"
+       ],
+       "text": "An open-world city RPG with martial arts combat, where you play an influencer building a following.",
+       "links": [
+        {
+         "label": "RPG Site",
+         "url": "https://www.rpgsite.net/news/21186-ananta-launches-on-january-15-2027-for-ps5-pc-mobile"
+        }
+       ]
+      },
+      {
+       "title": "Forza Horizon 6 on PS5",
+       "date": "2027-01-26",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "PS5",
+        "Already on Xbox and PC"
+       ],
+       "text": "The racing game set in Japan reaches PlayStation, the same day as its first expansion. Premium Edition buyers start January 21.",
+       "links": [
+        {
+         "label": "Gematsu",
+         "url": "https://www.gematsu.com/2026/10/forza-horizon-6-for-ps5-launches-january-26-2027-alongside-first-expansion"
+        }
+       ]
+      },
+      {
+       "title": "Metroid Ravenous",
+       "date": "2027-01-28",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "Switch 2",
+        "$59.99"
+       ],
+       "text": "A new 2D adventure for Samus. Nintendo shows more in a Direct on January 7 at 9 a.m. Eastern.",
+       "links": [
+        {
+         "label": "Nintendo",
+         "url": "https://www.nintendo.com/us/whatsnew/tune-in-to-the-metroid-ravenous-direct-on-jan-7-at-6am-pt/"
+        }
+       ]
+      },
+      {
+       "title": "Until Dawn 2",
+       "date": "2027-01-28",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "PS5"
+       ],
+       "text": "The horror sequel is finished and ready for launch.",
+       "links": [
+        {
+         "label": "PlayStation Blog",
+         "url": "https://blog.playstation.com/2026/09/03/until-dawn-2-launches-january-28/"
+        },
+        {
+         "label": "Push Square",
+         "url": "https://www.pushsquare.com/news/2026/12/until-dawn-2-has-gone-gold-meaning-its-ready-for-prime-time-on-ps5-next-month"
+        }
+       ]
+      },
+      {
+       "title": "Metro 2039",
+       "date": "2027-02-04",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "PS5, Xbox, PC"
+       ],
+       "text": "A survival shooter that returns to the tunnels under a ruined Moscow, now run by a regime preparing for war.",
+       "links": [
+        {
+         "label": "Gematsu",
+         "url": "https://www.gematsu.com/2026/09/metro-2039-launches-february-4-2027"
+        }
+       ]
+      },
+      {
+       "title": "Tomb Raider: Legacy of Atlantis",
+       "date": "2027-02-12",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "PS5, Xbox, Switch 2, PC",
+        "$59.99"
+       ],
+       "text": "A full remake of the 1996 original. The Deluxe Edition opens 48 hours early if pre-ordered.",
+       "links": [
+        {
+         "label": "PlayStation Blog",
+         "url": "https://blog.playstation.com/2026/06/02/tomb-raider-legacy-of-atlantis-launches-feb-12-2027-on-ps5/"
+        },
+        {
+         "label": "VGC",
+         "url": "https://www.videogameschronicle.com/news/tomb-raider-legacy-of-atlantis-has-been-delayed-to-2027/"
+        }
+       ]
+      },
+      {
+       "title": "Persona 4 Revival",
+       "date": "2027-02-18",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "PS5, Xbox, PC"
+       ],
+       "text": "A remake of the small-town murder mystery RPG with new visuals. On Game Pass at launch.",
+       "links": [
+        {
+         "label": "Gematsu",
+         "url": "https://www.gematsu.com/2026/06/persona-4-revival-launches-february-18-2027"
+        }
+       ]
+      },
+      {
+       "title": "Fable",
+       "date": "2027-02-23",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "Xbox, PS5, PC"
+       ],
+       "text": "The fantasy RPG series returns after being moved from fall 2026. A stranger has turned the hero's village to stone.",
+       "links": [
+        {
+         "label": "GamesRadar",
+         "url": "https://www.gamesradar.com/games/rpg/fable-release-date-finally-confirmed-by-xbox-after-the-rpgs-recent-delay-now-set-for-february-2027/"
+        }
+       ]
+      },
+      {
+       "title": "Kirby and the World Beyond",
+       "date": "2027-03-04",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "Switch 2"
+       ],
+       "text": "Kirby sets out to save Planet Popstar from Star Energy thieves. Kirby-themed Joy-Con 2 arrive the same day.",
+       "links": [
+        {
+         "label": "Gematsu",
+         "url": "https://www.gematsu.com/2026/12/kirby-and-the-world-beyond-launches-march-4-2027"
+        }
+       ]
+      },
+      {
+       "title": "The Duskbloods",
+       "date": "2027-03-18",
+       "added": "2026-12-25",
+       "release": true,
+       "facts": [
+        "Switch 2",
+        "$69.99"
+       ],
+       "text": "FromSoftware's online action game for up to eight players.",
+       "links": [
+        {
+         "label": "Nintendo",
+         "url": "https://www.nintendo.com/us/whatsnew/fromsoftwares-the-duskbloods-launch-date-announced-at-the-game-awards-2026-coming-exclusively-for-nintendo-switch-2-on-march-18-2027/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Newly announced",
+     "items": [
+      {
+       "title": "Spyro: A Realm Beyond",
+       "date": "2026-12-10",
+       "added": "2026-12-25",
+       "facts": [
+        "Out Apr 2, 2027",
+        "PS5, Xbox, Switch 2, PC"
+       ],
+       "text": "The first all-new Spyro in 18 years showed gameplay and got its date. On Game Pass at launch.",
+       "links": [
+        {
+         "label": "VGC",
+         "url": "https://www.videogameschronicle.com/news/spyro-a-realm-beyond-gameplay-shown-for-the-first-time-as-release-date-also-confirmed/"
+        }
+       ]
+      },
+      {
+       "title": "Injustice 3",
+       "date": "2026-12-10",
+       "added": "2026-12-25",
+       "facts": [
+        "Out Apr 27, 2027",
+        "PC and consoles"
+       ],
+       "text": "The DC fighting series returns after about ten years, with newcomers such as Beast Boy, Static and Constantine.",
+       "links": [
+        {
+         "label": "VGC",
+         "url": "https://www.videogameschronicle.com/news/injustice-3-has-been-officially-confirmed-with-an-april-2027-release-date/"
+        }
+       ]
+      },
+      {
+       "title": "Armored Core: Prisoner's Vigil",
+       "date": "2026-12-10",
+       "added": "2026-12-25",
+       "facts": [
+        "Out in 2027",
+        "PS5, Xbox, PC"
+       ],
+       "text": "FromSoftware's next mech game, with no exact date yet.",
+       "links": [
+        {
+         "label": "VGC",
+         "url": "https://www.videogameschronicle.com/news/fromsoftware-reveals-its-next-game-armored-core-prisoners-vigil/"
+        }
+       ]
+      },
+      {
+       "title": "The Witcher 4",
+       "date": "2026-12-10",
+       "added": "2026-12-25",
+       "facts": [
+        "Out in 2028"
+       ],
+       "text": "A new trailer gives the first look at Geralt, who isn't the lead this time, and confirms Lady Gaga as one of the main villains.",
+       "links": [
+        {
+         "label": "VGC",
+         "url": "https://www.videogameschronicle.com/news/the-witcher-4-gets-a-trailer-featuring-geralt-and-confirming-that-lady-gaga-stars-in-it/"
+        }
+       ]
+      },
+      {
+       "title": "BioShock: Memento Mori",
+       "date": "2026-12-10",
+       "added": "2026-12-25",
+       "facts": [
+        "No date yet"
+       ],
+       "text": "The fourth BioShock is set in a brand-new city. A remake of the first game comes before it, in early 2028.",
+       "links": [
+        {
+         "label": "VGC",
+         "url": "https://www.videogameschronicle.com/news/bioshock-menento-mori-finally-revealed-at-the-game-awards/"
+        }
+       ]
+      },
+      {
+       "title": "Star Wars: Knights of the Old Republic remake",
+       "date": "2026-12-10",
+       "added": "2026-12-25",
+       "facts": [
+        "No official date",
+        "PS5, Xbox, Switch 2"
+       ],
+       "text": "The remake announced in 2021 resurfaced with a trailer. VGC says the 2027 date going around came from a store listing, not the trailer.",
+       "links": [
+        {
+         "label": "VGC",
+         "url": "https://www.videogameschronicle.com/news/star-wars-knights-of-the-old-republic-remake-trailer-confirms-2027-release-xbox-game-pass-on-day-one/"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "steam-indies",
    "name": "Indies",
    "color": "#ffd84a",

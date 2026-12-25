@@ -79,6 +79,8 @@ h3 a{text-decoration-thickness:2px;text-underline-offset:4px}
 .facts{font-size:15px;font-weight:600;margin:4px 0 6px}
 .facts span:not(:last-child)::after{content:"·";margin:0 7px}
 .record{font-size:15px;margin-top:6px}
+.record:has(.score){display:flex;gap:12px;align-items:center}
+.score{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 20px "Baloo 2",system-ui,sans-serif;border:2px solid currentColor}
 .links{display:flex;flex-wrap:wrap;gap:0 20px;font-weight:700}
 .links a{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
 .trailer{position:relative;display:flex;align-items:center;gap:12px;margin-top:12px;min-height:60px;padding:8px 18px 8px 8px;border-radius:30px;background:var(--ink);color:#fff!important;text-decoration:none;font-weight:700;overflow:hidden;width:fit-content;max-width:100%}
@@ -136,8 +138,8 @@ function measure(){
 function sizes(){
   // Bubble area follows the number of stories, down to a size that still fits its name.
   const n=B.map(b=>b.big0||Math.max(items(b.t).length,.5)),sum=n.reduce((a,x)=>a+x,0);
-  const cap=Math.min(S.w*(tank==='find'?B.length>5?.25:.3:.37),S.h*.32,210),min=Math.min(66,cap);
-  const k=Math.min(Math.sqrt(S.w*S.h*.43/Math.PI/sum),cap/Math.sqrt(Math.max(...n)));
+  const cap=Math.min(S.w*(tank==='find'?B.length>5?.25:.3:.3),S.h*.28,180),min=Math.min(50,cap);
+  const k=Math.min(Math.sqrt(S.w*S.h*(tank==='find'?.43:.3)/Math.PI/sum),cap/Math.sqrt(Math.max(...n)));
   B.forEach((b,i)=>{
     b.r=Math.max(min,k*Math.sqrt(n[i]));
     const s=b.el.style,d=b.r*2;s.width=s.height=d+'px';
@@ -1061,11 +1063,12 @@ setInterval(()=>{if(!document.hidden&&news&&!open&&!busy&&gathering())load()},45
 const PLAY='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2.6v12.8c0 .9 1 1.5 1.8 1l10.6-6.4c.8-.5.8-1.5 0-2L4.800 1.600C4 1.100 3 1.700 3 2.600z" fill="#0a1650"/></svg>';
 const BACK='<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg>';
 function item(i){
-  const when=!i.date?'':i.trailer?(day(i.date)>new Date()?'Due ':'Out ')+short(i.date):short(i.date);
+  const when=!i.date?'':i.trailer||i.release?(day(i.date)>new Date()?'Due ':'Out ')+short(i.date):short(i.date);
   const name=i.url?`<a href="${safe(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>`:esc(i.title);
   return`<li>${i.bare?'':`<h3>${name}${fresh(i)?'<span class="new">New</span>':''}</h3>`}
   <p class="facts">${[when,...(i.facts||[])].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</p>
   <p>${esc(i.text)}</p>
+  ${i.review?`<p class="record">${i.review.score?`<b class="score" aria-label="${esc(i.review.score)} out of 100 on Metacritic">${esc(i.review.score)}</b>`:''}<span><strong>${i.review.score?"Metacritic":"Reviews"}:</strong> ${esc(i.review.text)}</span></p>`:''}
   ${i.record?`<p class="record"><strong>Source:</strong> ${esc(i.record)}.</p>`:''}
   ${i.trailer?`<a class="trailer" href="${safe(i.trailer)}" target="_blank" rel="noopener" aria-label="Trailer for ${esc(i.title)}, on Steam">${i.image?`<img alt="" loading="lazy" src="${safe(i.image)}">`:''}<i>${PLAY}</i><span>Trailer on Steam</span></a>`:''}
   ${i.links?.length?`<p class="links">${i.links.map(l=>`<a href="${safe(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</p>`:''}</li>`;
