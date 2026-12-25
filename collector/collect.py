@@ -131,7 +131,8 @@ def indies(today, known):
 
 
 # ---------- news feeds ----------
-def feed(topic, rules, since, known):
+def feed(topic, rules, since, known, last):
+    """Feeds only reach back a few days, so stories collected earlier are carried over until the next edition."""
     r, out, errors = rules[topic], [], 0
     yes, no, never = (re.compile(x, re.I) for x in (r["any"], r["none"], rules["never"]))
     for label, url in r["feeds"]:
@@ -156,7 +157,9 @@ def feed(topic, rules, since, known):
         print(f"{topic}: {label}: {len(entries)} stories, {kept} kept")
     if errors == len(r["feeds"]):
         raise RuntimeError("every feed failed")
-    return sorted(out, key=lambda i: i.pop("at"), reverse=True)[:12]
+    have = {i["links"][0]["url"] for i in out} | known
+    out += [i for i in last if i["links"][0]["url"] not in have and dt.datetime.fromisoformat(i["at"]) > since]
+    return sorted(out, key=lambda i: dt.datetime.fromisoformat(i["at"]), reverse=True)[:12]
 
 
 def main():
@@ -175,7 +178,7 @@ def main():
         last = {}
     topics, failed = {}, []
     jobs = {"steam-indies": lambda: indies(now.date(), known)}
-    jobs |= {t: (lambda t=t: feed(t, rules, since, known)) for t in ("nintendo", "playstation", "xbox")}
+    jobs |= {t: (lambda t=t: feed(t, rules, since, known, (last.get("topics") or {}).get(t, []))) for t in ("nintendo", "playstation", "xbox")}
     for name, job in jobs.items():
         try:
             topics[name] = job()

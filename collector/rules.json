@@ -1,17 +1,40 @@
 {
   "nintendo": {
-    "feeds": [["Nintendo Life", "https://www.nintendolife.com/feeds/latest"]],
-    "any": "\\b(switch 2|joy-con|nintendo direct|nintendo (announce|reveal|confirm)\\w*|amiibo|duskbloods|metroid|zelda|mario|pok[eé]mon|pokopia|splatoon|kirby|donkey kong|animal crossing|fire emblem|xenoblade|pikmin|smash bros|star fox|yoshi)\\b",
-    "none": "\\b(ps5|ps4|xbox|pc|movie|film|lego|mobile)\\b"
+    "feeds": [
+      [
+        "Nintendo Life",
+        "https://www.nintendolife.com/feeds/latest"
+      ]
+    ],
+    "any": "\\b(switch (2 )?(console|bundle|hardware|price|exclusive|system|firmware|dock|controller|online)s?|(system|firmware) update|only on switch 2|joy-con|nintendo direct|nintendo (announce|reveal|confirm)\\w*|amiibo|duskbloods|metroid|zelda|mario|pok[eé]mon|pokopia|splatoon|kirby|donkey kong|animal crossing|fire emblem|xenoblade|pikmin|smash bros|star fox|yoshi)\\b",
+    "none": "\\b(ps5|ps4|xbox|pc|movie|film|lego|mobile|icons|influenced)\\b"
   },
   "playstation": {
-    "feeds": [["PlayStation Blog", "https://blog.playstation.com/feed/"], ["Push Square", "https://www.pushsquare.com/feeds/latest"]],
+    "feeds": [
+      [
+        "PlayStation Blog",
+        "https://blog.playstation.com/feed/"
+      ],
+      [
+        "Push Square",
+        "https://www.pushsquare.com/feeds/latest"
+      ]
+    ],
     "any": "\\b(ps6|ps5 pro|ps5 (console|hardware|update|firmware|exclusive)s?|system software|dualsense|playstation portal|ps portal|playstation vr2|psvr2|flexstrike|pulse (elevate|elite|explore)|god of war laufey|wolverine|until dawn 2|ghost of yotei|saros|astro bot|naughty dog|intergalactic|insomniac|sucker punch|housemarque|santa monica studio)\\b",
     "none": "\\b(pc|ps4|xbox|switch|mobile|movie|film|tv show|season|x-men)\\b"
   },
   "xbox": {
-    "feeds": [["Xbox Wire", "https://news.xbox.com/en-us/feed/"], ["Pure Xbox", "https://www.purexbox.com/feeds/latest"]],
-    "any": "\\b(game pass|project helix|next-gen xbox|xbox (console|controller|series|update|exclusive|studio|ceo|boss|layoff|price|cloud)\\w*|rog xbox|xbox ally|clockwork revolution|od knock|microsoft gaming|acqui\\w+|asha sharma)\\b",
+    "feeds": [
+      [
+        "Xbox Wire",
+        "https://news.xbox.com/en-us/feed/"
+      ],
+      [
+        "Pure Xbox",
+        "https://www.purexbox.com/feeds/latest"
+      ]
+    ],
+    "any": "\\b(game pass|project helix|next-gen xbox|xbox (console|controller|series|update|exclusive|studio|ceo|boss|layoff|price|cloud)\\w*|console updates?|elite series 3|rog xbox|xbox ally|clockwork revolution|od knock|microsoft gaming|acqui\\w+|asha sharma)\\b",
     "none": "\\b(ps5|playstation|switch|movie|film|now available|out now|coming to xbox|next week on xbox|podcast)\\b"
   },
   "never": "\\b(review|reviews|poll|quiz|guide|how to|deals?|sale|discount|off\\b.*\\$|best|ranked|every|feature|opinion|talking point|soapbox|charts?|giveaway|round-?up|random|rumou?rs?|leaks?|leaked|allegedly|reportedly|insider|tier list|anniversary|remember|gallery|interview|goty|game of the year|wallpaper|codes?|walkthrough|preview|hands on|hands-on|poll|where to buy|fan-made|fan|mod|mods|competition|store|stocking|gift|wrap up|wrapped|video|bargain)\\b"
