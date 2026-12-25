@@ -1,0 +1,886 @@
+{
+ "updated": "2026-12-25T15:44:37Z",
+ "firstEdition": "2026-12-25",
+ "topics": [
+  {
+   "id": "steam-indies",
+   "name": "Indies",
+   "color": "#ffd84a",
+   "unit": [
+    "game",
+    "games"
+   ],
+   "intro": "Well-reviewed games from about the past week, and notable ones due by January 8.",
+   "groups": [
+    {
+     "name": "Out now, with great reviews",
+     "items": [
+      {
+       "title": "OneShot: The Pancake Episode",
+       "url": "https://store.steampowered.com/app/5628110/",
+       "date": "2026-12-22",
+       "added": "2026-12-25",
+       "facts": [
+        "Free",
+        "Overwhelmingly Positive, 99% of 691 reviews"
+       ],
+       "text": "A short, interactive cooking lesson set in a cosy café version of the OneShot world.",
+       "trailer": "https://store.steampowered.com/app/5628110/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5628110/9f3c60a73b4036f3bf7cb53bfbe8cd8a8cc05f38/header.jpg?t=1797964274",
+       "genres": [
+        "Adventure",
+        "Cozy",
+        "Simulation",
+        "Story-rich"
+       ]
+      },
+      {
+       "title": "Fakutori",
+       "url": "https://store.steampowered.com/app/1459800/",
+       "date": "2026-12-16",
+       "added": "2026-12-25",
+       "facts": [
+        "$11.99",
+        "Very Positive, 98% of 194 reviews"
+       ],
+       "text": "A cosy automation game where you combine elements to discover over 100 new ones.",
+       "trailer": "https://store.steampowered.com/app/1459800/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1459800/3a1453dd76373b162be19af64150865c3c7dfc27/header_alt_assets_1.jpg?t=1797596147",
+       "genres": [
+        "Cozy",
+        "Idle",
+        "Simulation",
+        "Strategy"
+       ]
+      },
+      {
+       "title": "Gamble Taker",
+       "url": "https://store.steampowered.com/app/5709890/",
+       "date": "2026-12-18",
+       "added": "2026-12-25",
+       "facts": [
+        "$5.59",
+        "Very Positive, 96% of 53 reviews"
+       ],
+       "text": "Collect a billion casino chips by upgrading tools and drones, solo or with up to 8 players.",
+       "trailer": "https://store.steampowered.com/app/5709890/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5709890/31a79a5836078f6d04a9069ff42437805c671462/header.jpg?t=1798160770",
+       "genres": [
+        "Co-op",
+        "Cozy",
+        "Idle",
+        "Simulation"
+       ]
+      },
+      {
+       "title": "Todo Crew",
+       "url": "https://store.steampowered.com/app/5641690/",
+       "date": "2026-12-17",
+       "added": "2026-12-25",
+       "facts": [
+        "Free",
+        "Very Positive, 93% of 132 reviews"
+       ],
+       "text": "Build a whole skyscraper, from foundations to paint, alone or in 4-player co-op.",
+       "trailer": "https://store.steampowered.com/app/5641690/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5641690/63e887c3083f88f1a2d912d9555fe0b8fc6f9916/header.jpg?t=1797573125",
+       "genres": [
+        "Co-op",
+        "Cozy",
+        "Simulation"
+       ]
+      },
+      {
+       "title": "Drain The Pool!",
+       "url": "https://store.steampowered.com/app/5770790/",
+       "date": "2026-12-24",
+       "added": "2026-12-25",
+       "facts": [
+        "$2.99",
+        "Very Positive, 91% of 57 reviews"
+       ],
+       "text": "Empty your grandpa's enormous pool, starting with a spoon, and find what's at the bottom.",
+       "trailer": "https://store.steampowered.com/app/5770790/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5770790/6e44bc314e201e25f98efbc96c86002af23f61f7/header.jpg?t=1798113666",
+       "genres": [
+        "Cozy",
+        "Idle",
+        "Simulation"
+       ]
+      },
+      {
+       "title": "The Backrooms : Threshold",
+       "url": "https://store.steampowered.com/app/4935330/",
+       "date": "2026-12-18",
+       "added": "2026-12-25",
+       "facts": [
+        "$14.99",
+        "Early Access",
+        "Very Positive, 88% of 204 reviews"
+       ],
+       "text": "Co-op horror for 1 to 4 players, investigating anomalies in ever-changing rooms.",
+       "trailer": "https://store.steampowered.com/app/4935330/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4935330/210182c756a0ba4e3dd66540b5bd385accfe7734/header.jpg?t=1798008010",
+       "genres": [
+        "Adventure",
+        "Co-op",
+        "Horror",
+        "Survival"
+       ]
+      },
+      {
+       "title": "Cinder Vigil",
+       "url": "https://store.steampowered.com/app/5659500/",
+       "date": "2026-12-22",
+       "added": "2026-12-25",
+       "facts": [
+        "$4.49",
+        "Very Positive, 87% of 377 reviews"
+       ],
+       "text": "A dark-fantasy pixel action RPG with seven classes and twenty bosses, solo or up to 4 players.",
+       "trailer": "https://store.steampowered.com/app/5659500/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5659500/0e80db1a9a02669648bd62d5d899b7e87ede4881/header.jpg?t=1798163593",
+       "genres": [
+        "Action",
+        "RPG"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Just left Early Access",
+     "note": "Their ratings include older reviews.",
+     "items": [
+      {
+       "title": "Queen of treasure isle",
+       "url": "https://store.steampowered.com/app/3382070/",
+       "date": "2026-12-24",
+       "added": "2026-12-25",
+       "facts": [
+        "$9.00",
+        "Very Positive, 95% of 113 reviews"
+       ],
+       "text": "Hunt for treasure on an island guarded by queens in a bomb-throwing exploration platformer.",
+       "trailer": "https://store.steampowered.com/app/3382070/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3382070/header.jpg?t=1798114154",
+       "genres": [
+        "Action",
+        "Adventure",
+        "Metroidvania",
+        "Platformer"
+       ]
+      },
+      {
+       "title": "DUNGEON ARTIFACT",
+       "url": "https://store.steampowered.com/app/2144220/",
+       "date": "2026-12-23",
+       "added": "2026-12-25",
+       "facts": [
+        "$7.99",
+        "Very Positive, 95% of 154 reviews"
+       ],
+       "text": "A deck-building roguelike with over 400 cards to combine.",
+       "trailer": "https://store.steampowered.com/app/2144220/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2144220/header.jpg?t=1798043491",
+       "genres": [
+        "Deckbuilder",
+        "Roguelike",
+        "RPG",
+        "Strategy"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Coming soon",
+     "note": "Dates can still slip.",
+     "items": [
+      {
+       "title": "Lumi: A Cat in the Mist",
+       "url": "https://store.steampowered.com/app/5288740/",
+       "date": "2026-12-25",
+       "added": "2026-12-25",
+       "facts": [],
+       "text": "Sneak and solve puzzles as a cat whose village is lost in mist and full of ghosts.",
+       "trailer": "https://store.steampowered.com/app/5288740/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5288740/d3a7bf672debb52966702a773d1bafe830567f5b/header.jpg?t=1795798833",
+       "genres": [
+        "Adventure",
+        "Platformer",
+        "Puzzle",
+        "Story-rich"
+       ]
+      },
+      {
+       "title": "Papa's Paleteria Deluxe",
+       "url": "https://store.steampowered.com/app/5529380/",
+       "date": "2027-01-05",
+       "added": "2026-12-25",
+       "facts": [],
+       "text": "Make and decorate ice pops for Papa Louie's customers.",
+       "trailer": "https://store.steampowered.com/app/5529380/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5529380/99af8166e382a744b5230a481f2cb6acd7f4d865/header.jpg?t=1797828418",
+       "genres": [
+        "Action",
+        "Simulation",
+        "Strategy"
+       ]
+      },
+      {
+       "title": "Emberville",
+       "url": "https://store.steampowered.com/app/2295170/",
+       "date": "2027-01-07",
+       "added": "2026-12-25",
+       "facts": [
+        "Early Access"
+       ],
+       "text": "An action RPG about exploring a vast magical dungeon and rebuilding a ruined town. It's the most wishlisted game in this section.",
+       "trailer": "https://store.steampowered.com/app/2295170/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2295170/99852482000e8eb5b7b75c52bf5f70406c6f6e5f/header.jpg?t=1795649607",
+       "genres": [
+        "Action",
+        "Adventure",
+        "RPG",
+        "Story-rich"
+       ]
+      },
+      {
+       "title": "The Kingsward",
+       "url": "https://store.steampowered.com/app/4421670/",
+       "date": "2027-01-07",
+       "added": "2026-12-25",
+       "facts": [
+        "Early Access",
+        "Mature content"
+       ],
+       "text": "An open-world RPG with flexible classes and satirical humour.",
+       "trailer": "https://store.steampowered.com/app/4421670/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4421670/c8d5f20baae451008813dae34e40f5bac6cb9ae0/header.jpg?t=1797600764",
+       "genres": [
+        "Action",
+        "Adventure",
+        "RPG"
+       ]
+      },
+      {
+       "title": "Can We Cook?",
+       "url": "https://store.steampowered.com/app/5586390/",
+       "date": "2027-01-07",
+       "added": "2026-12-25",
+       "facts": [],
+       "text": "Co-op restaurant chaos for 2 to 3 players: one can't see, one can't hear, one can't speak.",
+       "trailer": "https://store.steampowered.com/app/5586390/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5586390/b82ee59b40c76418eb1a3f2f1569acd87976daff/header.jpg?t=1797850242",
+       "genres": [
+        "Co-op",
+        "Puzzle",
+        "Simulation"
+       ]
+      },
+      {
+       "title": "EATER OF WORLDS",
+       "url": "https://store.steampowered.com/app/5557960/",
+       "date": "2027-01-08",
+       "added": "2026-12-25",
+       "facts": [],
+       "text": "Dig away an entire world, from shovel to giant machines, with up to 8 players.",
+       "trailer": "https://store.steampowered.com/app/5557960/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5557960/baa5fbfef75bc13cffa16e53c93c46ecd1083136/header.jpg?t=1797540636",
+       "genres": [
+        "Co-op",
+        "Idle",
+        "Simulation"
+       ]
+      }
+     ]
+    }
+   ],
+   "brief": "Indie games on Steam that either come out within the next 2 weeks, or came out within about the last week and have Very Positive or Overwhelmingly Positive reviews. Each needs its store.steampowered.com/app/ page. \"date\" is the release date. Put price, rating and review count in \"facts\" only if a source states them."
+  },
+  {
+   "id": "nintendo",
+   "name": "Nintendo",
+   "color": "#ff7d6b",
+   "unit": [
+    "story",
+    "stories"
+   ],
+   "intro": "Nintendo's own hardware and exclusive games, from the last three weeks.",
+   "groups": [
+    {
+     "name": "Hardware",
+     "items": [
+      {
+       "title": "The Duskbloods Limited Edition Switch 2",
+       "date": "2026-12-11",
+       "added": "2026-12-25",
+       "facts": [
+        "Out Mar 18, 2027 (Japanese notice)",
+        "$519.99"
+       ],
+       "text": "A console with blood-red Joy-Con 2 controllers and a red-patterned dock. The game is sold separately.",
+       "links": [
+        {
+         "label": "Nintendo",
+         "url": "https://www.nintendo.com/us/whatsnew/fromsoftwares-the-duskbloods-launch-date-announced-at-the-game-awards-2026-coming-exclusively-for-nintendo-switch-2-on-march-18-2027/"
+        },
+        {
+         "label": "Japanese release notice",
+         "url": "https://www.nintendo.co.jp/corporate/release/en/2026/261211.html"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Games",
+     "items": [
+      {
+       "title": "The Duskbloods",
+       "date": "2026-12-11",
+       "added": "2026-12-25",
+       "facts": [
+        "Out Mar 18, 2027",
+        "$69.99"
+       ],
+       "text": "FromSoftware's online action game for up to eight players has a launch date, only on Switch 2.",
+       "links": [
+        {
+         "label": "Nintendo",
+         "url": "https://www.nintendo.com/us/whatsnew/fromsoftwares-the-duskbloods-launch-date-announced-at-the-game-awards-2026-coming-exclusively-for-nintendo-switch-2-on-march-18-2027/"
+        }
+       ]
+      },
+      {
+       "title": "Metroid Ravenous",
+       "date": "2026-12-15",
+       "added": "2026-12-25",
+       "facts": [
+        "Out Jan 28, 2027",
+        "$59.99"
+       ],
+       "text": "A 15-minute Direct about the game airs January 7 at 9 a.m. Eastern (6 a.m. Pacific), three weeks before launch on Switch 2.",
+       "links": [
+        {
+         "label": "Nintendo",
+         "url": "https://www.nintendo.com/us/whatsnew/tune-in-to-the-metroid-ravenous-direct-on-jan-7-at-6am-pt/"
+        }
+       ]
+      },
+      {
+       "title": "Pokémon Pokopia DLC, Part 2",
+       "date": "2026-12-09",
+       "added": "2026-12-25",
+       "facts": [
+        "Out now",
+        "In the $34.99 Expansion Pass"
+       ],
+       "text": "Outfits for Pokémon and a new island. Part 3 has no date yet.",
+       "links": [
+        {
+         "label": "Nintendo",
+         "url": "https://www.nintendo.com/us/whatsnew/part-2-of-the-pokemon-pokopia-expansion-pass-paid-dlc-is-out-now-its-time-to-get-fancy/"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "brief": "Important Nintendo announcements from the last 3 weeks: Nintendo's own hardware, and games that can be played only on Nintendo systems, including exclusives made by other studios. Leave out multiplatform games, movies, company news, sales and in-game events. Prefer Nintendo's own pages as sources."
+  },
+  {
+   "id": "playstation",
+   "name": "PlayStation",
+   "color": "#bfe6ff",
+   "unit": [
+    "story",
+    "stories"
+   ],
+   "intro": "Hardware, and games you can play only on PS5, from the last three weeks.",
+   "groups": [
+    {
+     "name": "Hardware",
+     "items": [
+      {
+       "title": "PS6 is in no hurry",
+       "date": "2026-12-17",
+       "added": "2026-12-25",
+       "facts": [],
+       "text": "Sony's CEO said PS5 has sold 100 million units and that Sony doesn't need to push a move to a new generation yet. No date or price was given.",
+       "links": [
+        {
+         "label": "Push Square",
+         "url": "https://www.pushsquare.com/news/2026/12/we-dont-need-to-push-a-generational-transition-ps6-in-2027-looking-unlikely-as-sony-ceo-speaks"
+        }
+       ]
+      },
+      {
+       "title": "FlexStrike fight stick pre-orders canceled",
+       "date": "2026-12-18",
+       "added": "2026-12-25",
+       "facts": [],
+       "text": "Sony is canceling pre-orders for its delayed PS5 arcade-style controller. There is no new release date.",
+       "links": [
+        {
+         "label": "PlayStation LifeStyle",
+         "url": "https://www.playstationlifestyle.net/2026/12/18/playstation-cancels-ps5-accessory-preorders-after-delay"
+        }
+       ]
+      },
+      {
+       "title": "PlayStation Portal with 128GB storage",
+       "date": "2026-12-10",
+       "added": "2026-12-25",
+       "facts": [
+        "Japan only"
+       ],
+       "text": "A new version of the handheld, sold only in Japan.",
+       "links": [
+        {
+         "label": "Push Square",
+         "url": "https://www.pushsquare.com/news/2026/12/sony-puts-128gb-of-storage-into-new-japanese-ps-portal"
+        }
+       ]
+      },
+      {
+       "title": "Gran Turismo Limited Edition DualSense",
+       "date": "2026-12-10",
+       "added": "2026-12-25",
+       "facts": [
+        "$84.99"
+       ],
+       "text": "An anniversary PS5 controller in limited quantities.",
+       "links": [
+        {
+         "label": "Screen Rant",
+         "url": "https://screenrant.com/playstation-hardware-new-controller-december-10/"
+        }
+       ]
+      },
+      {
+       "title": "Refurbished PS5",
+       "date": "2026-12-04",
+       "added": "2026-12-25",
+       "facts": [
+        "$499 without a disc drive",
+        "$549 with one"
+       ],
+       "text": "Sony is selling refurbished consoles in the US. Shipping was estimated for December 18.",
+       "links": [
+        {
+         "label": "Push Square",
+         "url": "https://www.pushsquare.com/news/2026/12/ps5-stock-is-so-scarce-sonys-now-taking-pre-orders-for-refurbished-units"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Upcoming exclusives",
+     "items": [
+      {
+       "title": "Until Dawn 2",
+       "date": "2026-12-17",
+       "added": "2026-12-25",
+       "facts": [
+        "Out Jan 28, 2027",
+        "$49.99"
+       ],
+       "text": "Development is finished on this choice-based horror game.",
+       "links": [
+        {
+         "label": "Push Square",
+         "url": "https://www.pushsquare.com/news/2026/12/until-dawn-2-has-gone-gold-meaning-its-ready-for-prime-time-on-ps5-next-month"
+        },
+        {
+         "label": "Game page",
+         "url": "https://www.playstation.com/en-us/games/until-dawn-2/"
+        }
+       ]
+      },
+      {
+       "title": "God of War Laufey",
+       "date": "2026-12-10",
+       "added": "2026-12-25",
+       "facts": [
+        "Out May 20, 2027",
+        "$69.99"
+       ],
+       "text": "A new story trailer shows Faye's magic and a bow called the Serpent Bow.",
+       "links": [
+        {
+         "label": "PlayStation Blog",
+         "url": "https://blog.playstation.com/2026/12/10/god-of-war-laufeys-new-story-trailer-showcases-fayes-deadly-magic/"
+        },
+        {
+         "label": "Game page",
+         "url": "https://www.playstation.com/en-us/games/god-of-war-laufey/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Updates to exclusives",
+     "items": [
+      {
+       "title": "Marvel's Wolverine",
+       "date": "2026-12-04",
+       "added": "2026-12-25",
+       "facts": [
+        "Free update"
+       ],
+       "text": "A free update adds a mode where dying restarts the story, four combat trials and a new suit.",
+       "links": [
+        {
+         "label": "PlayStation Blog",
+         "url": "https://blog.playstation.com/2026/12/04/marvels-wolverine-december-update-out-today-brings-expanded-combat-options-permadeath-mode-and-more/"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "brief": "PlayStation news from the last 3 weeks: hardware, and announcements or updates for games that can be played ONLY on PS5. Leave out any game that is also on PC, PS4, mobile, Xbox or Nintendo. Prefer PlayStation Blog and Push Square as sources."
+  },
+  {
+   "id": "xbox",
+   "name": "Xbox",
+   "color": "#8fe36a",
+   "unit": [
+    "story",
+    "stories"
+   ],
+   "intro": "Xbox hardware, upcoming exclusives, Game Pass changes and big company decisions, from about the last three weeks.",
+   "brief": "Xbox news from the last 3 weeks, in four parts: hardware (consoles, controllers, major console features); upcoming games that are on Xbox and on no other console; changes to Game Pass (prices, plans, what is included, notable games joining or leaving); and big decisions about the company (studios bought, sold or closed, leadership, strategy, exclusivity). A game also on PC still counts, but put \"Xbox and PC\" in \"facts\". Leave out games that are also on PlayStation or Nintendo, sales, weekly release lists, patch notes and rumors. If a decision is reported but not official, say so. Prefer Xbox Wire and Pure Xbox as sources.",
+   "groups": [
+    {
+     "name": "Hardware",
+     "items": [
+      {
+       "title": "Xbox Nano Controller",
+       "date": "2026-12-18",
+       "added": "2026-12-25",
+       "facts": [
+        "Out now",
+        "$49.99"
+       ],
+       "text": "Xbox's smallest controller has every button of the full-size one. Its designer has now shared how it was made, starting with a home 3D printer.",
+       "links": [
+        {
+         "label": "Xbox Wire",
+         "url": "https://news.xbox.com/en-us/2026/12/18/xbox-nano-controller-making-of/"
+        },
+        {
+         "label": "Price and details",
+         "url": "https://news.xbox.com/en-us/2026/10/14/xbox-nano-controller/"
+        }
+       ]
+      },
+      {
+       "title": "Doctor Doom Xbox Series X",
+       "date": "2026-12-10",
+       "added": "2026-12-25",
+       "facts": [
+        "Not for sale",
+        "Entries close Dec 31"
+       ],
+       "text": "A one-of-a-kind “Doombox” console for Avengers: Doomsday, given away in an Instagram sweepstakes. A matching Nacon controller is on sale for $159.99.",
+       "links": [
+        {
+         "label": "Xbox Wire",
+         "url": "https://news.xbox.com/en-us/2026/12/10/xbox-avengers-doomsday-doombox-controller/"
+        }
+       ]
+      },
+      {
+       "title": "New console features in testing",
+       "date": "2026-12-09",
+       "added": "2026-12-25",
+       "facts": [
+        "Xbox Insiders first"
+       ],
+       "text": "Testers can make their own moving Home screen backgrounds and choose what the achievement tracker shows. There is no public date yet.",
+       "links": [
+        {
+         "label": "Xbox Wire",
+         "url": "https://news.xbox.com/en-us/2026/12/09/xbox-insiders-february-2027-console-features-2/"
+        },
+        {
+         "label": "Pure Xbox",
+         "url": "https://www.purexbox.com/news/2026/12/four-new-console-features-begin-rolling-out-today-for-xbox-insiders-december-9"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Upcoming exclusives",
+     "items": [
+      {
+       "title": "OD Knock",
+       "date": "2026-12-17",
+       "added": "2026-12-25",
+       "facts": [
+        "No date yet",
+        "Only announced for Xbox so far"
+       ],
+       "text": "Hideo Kojima says his horror game, published by Xbox, is moving into its refining stage.",
+       "links": [
+        {
+         "label": "Pure Xbox",
+         "url": "https://www.purexbox.com/news/2026/12/itll-make-people-afraid-of-the-sound-of-knocking-hideo-kojima-says-od-is-entering-polishing-phase"
+        }
+       ]
+      },
+      {
+       "title": "Clockwork Revolution",
+       "date": "2026-12-11",
+       "added": "2026-12-25",
+       "facts": [
+        "Due 2027",
+        "Xbox and PC"
+       ],
+       "text": "InXile's steampunk role-playing game is the only console exclusive among the four Xbox-published games announced for 2027. It will be on Game Pass.",
+       "links": [
+        {
+         "label": "Pure Xbox",
+         "url": "https://www.purexbox.com/news/2026/12/four-xbox-published-games-have-been-announced-to-date-for-2027"
+        },
+        {
+         "label": "VGC",
+         "url": "https://www.videogameschronicle.com/news/clockwork-revolution-is-confirmed-to-be-an-xbox-console-exclusive-but-still-has-no-release-date/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Game Pass",
+     "items": [
+      {
+       "title": "Eight games leave on December 31",
+       "date": "2026-12-20",
+       "added": "2026-12-25",
+       "facts": [],
+       "text": "Arkheron, Brews & Bastards, Final Fantasy, House Flipper, Legend of Mana, Nickelodeon All-Star Brawl 2, Trials of Mana and Visions of Mana.",
+       "links": [
+        {
+         "label": "Pure Xbox",
+         "url": "https://www.purexbox.com/news/2026/12/reminder-eight-games-disappear-from-xbox-game-pass-at-the-end-of-the-year"
+        }
+       ]
+      },
+      {
+       "title": "Bethesda expansions added",
+       "date": "2026-12-17",
+       "added": "2026-12-25",
+       "facts": [
+        "Ultimate and Premium",
+        "Some on PC and Essential"
+       ],
+       "text": "Add-ons for Starfield, DOOM Eternal, Wolfenstein II, Prey, The Evil Within and RAGE are now included.",
+       "links": [
+        {
+         "label": "Xbox Wire",
+         "url": "https://news.xbox.com/en-us/2026/12/17/bethesda-dlc-xbox-game-pass/"
+        }
+       ]
+      },
+      {
+       "title": "Six games confirmed for January",
+       "date": "2026-12-12",
+       "added": "2026-12-25",
+       "facts": [],
+       "text": "Armatus (Jan 7), Nubby's Number Factory (Jan 14), Stranger Than Heaven (Jan 15), Frostrail on PC (Jan 21), and Tropico 7 and Witchbrook (Jan 28).",
+       "links": [
+        {
+         "label": "Pure Xbox",
+         "url": "https://www.purexbox.com/news/2026/12/six-games-are-confirmed-for-xbox-game-pass-in-january-2027-so-far"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Company decisions",
+     "items": [
+      {
+       "title": "Halo movie and Warcraft series",
+       "date": "2026-12-18",
+       "added": "2026-12-25",
+       "facts": [
+        "No dates yet"
+       ],
+       "text": "Xbox expanded its deal with Skydance to make the first Halo feature film and a Warcraft TV series.",
+       "links": [
+        {
+         "label": "Xbox Wire",
+         "url": "https://news.xbox.com/en-us/2026/12/18/expanding-the-worlds-of-halo-and-warcraft-with-skydance/"
+        }
+       ]
+      },
+      {
+       "title": "New studio bought to make the next Halo",
+       "date": "2026-12-03",
+       "added": "2026-12-25",
+       "facts": [],
+       "text": "Methodical Games, whose team has worked on Halo, Titanfall and Call of Duty, joins Activision and will focus on Halo.",
+       "links": [
+        {
+         "label": "Activision",
+         "url": "https://blog.activision.com/activision/2026/methodical-games-joins-activision-to-lead-development-of-the-next-halo"
+        },
+        {
+         "label": "Pure Xbox",
+         "url": "https://www.purexbox.com/news/2026/12/xbox-officially-acquires-new-studio-to-develop-the-next-halo-game"
+        }
+       ]
+      },
+      {
+       "title": "Arkane Lyon sale said to be close",
+       "date": "2026-12-02",
+       "added": "2026-12-25",
+       "facts": [
+        "Reported, not official"
+       ],
+       "text": "The Verge reports that Xbox is near a deal to sell the studio making Marvel's Blade, now aimed at 2028. It could still fall through, and nothing official is expected before the end of December.",
+       "links": [
+        {
+         "label": "Pure Xbox",
+         "url": "https://www.purexbox.com/news/2026/12/report-xbox-close-to-finalising-deal-over-arkane-studios-marvels-blade-pushed-to-2028"
+        },
+        {
+         "label": "Gamereactor",
+         "url": "https://www.gamereactor.eu/xbox-arkane-lyon-sale-deal-blade-2028/"
+        }
+       ]
+      },
+      {
+       "title": "Easier for developers to make Xbox games",
+       "date": "2026-12-02",
+       "added": "2026-12-25",
+       "facts": [],
+       "text": "Xbox dropped the up-front approval step for new game ideas. Small studios in its indie program can now use a regular Xbox as a development kit.",
+       "links": [
+        {
+         "label": "Xbox Wire",
+         "url": "https://news.xbox.com/en-us/2026/12/02/making-easier-build-and-ship-games-xbox/"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leaks",
+   "name": "Rumors and leaks",
+   "color": "#ff9fd6",
+   "unit": [
+    "leak",
+    "leaks"
+   ],
+   "intro": "Credible reports only. None of these is confirmed by the publisher.",
+   "groups": [
+    {
+     "name": "Reporters citing sources",
+     "items": [
+      {
+       "title": "The Elder Scrolls VI",
+       "date": "2026-12-03",
+       "added": "2026-12-25",
+       "facts": [],
+       "text": "Jason Schreier wrote on Discord that Xbox “wishes” it could make 2028. Outlets read that as 2029, but he did not give that date.",
+       "links": [
+        {
+         "label": "Wccftech",
+         "url": "https://wccftech.com/jason-schreier-the-elder-scrolls-vi-sentinel-2028/"
+        },
+        {
+         "label": "Notebookcheck",
+         "url": "https://www.notebookcheck.net/Leaked-Elder-Scrolls-6-Sentinel-release-date-projects-it-as-Project-Helix-launch-title.1485450.0.html"
+        }
+       ],
+       "record": "Jason Schreier, Bloomberg reporter"
+      },
+      {
+       "title": "Assassin's Creed",
+       "date": "2026-11-30",
+       "added": "2026-12-25",
+       "facts": [],
+       "text": "An unannounced remake, reportedly of the 2007 original, was cancelled. Assassin's Creed Hexe isn't expected before 2028.",
+       "links": [
+        {
+         "label": "GameRant",
+         "url": "https://gamerant.com/assassins-creed-remake-canceled-rumor/"
+        },
+        {
+         "label": "Insider Gaming on Hexe",
+         "url": "https://insider-gaming.com/assassins-creed-rome-game/"
+        }
+       ],
+       "record": "Tom Henderson, Insider Gaming"
+      },
+      {
+       "title": "Valorant extraction shooter",
+       "date": "2026-12-12",
+       "added": "2026-12-25",
+       "facts": [],
+       "text": "“Project T” has one main map, factions and quests. It was last known to be playtested in February and is moving slowly. Riot had the leaked posts taken down.",
+       "links": [
+        {
+         "label": "Insider Gaming",
+         "url": "https://insider-gaming.com/valorant-extraction-shooter-leaks-exclusive/"
+        }
+       ],
+       "record": "Insider Gaming"
+      }
+     ]
+    },
+    {
+     "name": "One leaker with past hits",
+     "items": [
+      {
+       "title": "Resident Evil Zero remake",
+       "date": "2026-12-14",
+       "added": "2026-12-25",
+       "facts": [],
+       "text": "Capcom reportedly rebooted it after outsourced work didn't fit together. Expected mid to late 2028.",
+       "links": [
+        {
+         "label": "Beebom",
+         "url": "https://beebom.com/resident-evil-zero-remake-reportedly-delayed/"
+        },
+        {
+         "label": "Screen Rant",
+         "url": "https://screenrant.com/resident-evil-0-remake-leak/"
+        }
+       ],
+       "record": "Dusk Golem, whose Code Veronica report proved right"
+      },
+      {
+       "title": "New Batman from Rocksteady",
+       "date": "2026-12-14",
+       "added": "2026-12-25",
+       "facts": [],
+       "text": "It reportedly stars Bruce Wayne and targets late 2028, though the leaker thinks 2029 is likelier.",
+       "links": [
+        {
+         "label": "Wccftech",
+         "url": "https://wccftech.com/rocksteady-batman-arkham-roger-craig-smith-late-2028-2029-rumor/"
+        },
+        {
+         "label": "GamingBible",
+         "url": "https://www.gamingbible.com/news/batman-arkham-new-game-leak-rocksteady-single-player-2028-launch-477199-20261207"
+        }
+       ],
+       "record": "“Zay”, right about LEGO Batman. That is the only past hit found, so give this less weight"
+      }
+     ]
+    }
+   ],
+   "brief": "Credible new rumors and leaks about any high-profile games, on any platform, from the last 3 weeks. Search broadly across big upcoming games rather than checking the same titles each time, and never report that a game has no news. Keep only reports from established journalists or outlets with sources, or from one leaker with a record of being right. No speculation, no guesses from job ads or patents, no anonymous posts, nothing since disproved. \"record\" must name the source and their past hits."
+  }
+ ]
+}
