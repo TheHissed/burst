@@ -50,6 +50,7 @@ h1,h2,h3,p,ul{margin:0;padding:0}
 #read{position:fixed;inset:0;z-index:3;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--tint);color:var(--ink);visibility:hidden}
 #read.open{visibility:visible}
 #read .in{max-width:760px;margin:auto;padding:calc(var(--t) + 12px) var(--gr) calc(var(--b) + 40px) var(--gl)}
+#read:has(#gear) .in{padding-bottom:calc(var(--b) + 110px)}
 .back{min-height:44px;padding:4px 20px 2px 14px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-size:18px;font-weight:700;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
 .back svg{width:18px;height:18px}
 .tools{float:right;display:grid;gap:8px;width:min(46%,190px);margin-left:12px}
@@ -61,17 +62,28 @@ h1,h2,h3,p,ul{margin:0;padding:0}
 .tools button[aria-disabled=true] svg{animation:spin 1.1s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.tools button svg{animation:none!important}}
-#mine{clear:both;margin:20px 0 6px;padding:18px;border-radius:26px;background:color-mix(in srgb,#fff 45%,var(--tint));box-shadow:inset 0 0 0 2px var(--ink)}
+.tools{position:relative}
+.tools #dice{position:absolute;right:calc(100% + 8px);top:0;width:46px;min-height:46px;height:46px;padding:0;border-radius:50%}
+.tools #dice svg{width:22px;height:22px;animation:none!important}
+.tools:has(#dice){width:min(39%,190px)}
+.tools:has(#dice) select{padding:2px 28px 0 13px;background-position:right 9px center}
+#gear{position:fixed;z-index:3;right:var(--gr);bottom:calc(var(--b) + 18px);width:72px;height:72px;padding:0;border:2px solid #fff;border-radius:50%;color:var(--ink);cursor:pointer;display:grid;place-content:center;justify-items:center;gap:1px;font:700 13px/1 "Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif;background:radial-gradient(ellipse 26% 13% at 34% 20%,#fff 60%,transparent 75%),radial-gradient(circle at 40% 35%,#eaf8ff 0 30%,#a9dcff 72%,#ff9fd6 88%,#8ff0e4);box-shadow:0 6px 18px #0a165040;animation:wobble 5s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+#gear svg{width:28px;height:28px}
+#gear[aria-expanded=true]{visibility:hidden}
+@keyframes wobble{0%,100%{border-radius:50%;transform:none}33%{border-radius:47% 53% 52% 48%/52% 48% 53% 47%;transform:translateY(-3px)}66%{border-radius:53% 47% 48% 52%/48% 52% 47% 53%;transform:translateY(2px)}}
+@media(prefers-reduced-motion:reduce){#gear{animation:none}}
+#mine{position:fixed;inset:0;z-index:4;background:#0a165099}
+#mine[hidden]{display:none}
+#mine .sheet{position:absolute;left:var(--gl);right:var(--gr);top:calc(var(--t) + 76px);max-width:480px;margin:auto;padding:20px 20px 22px;border-radius:30px;background:#e4f5ff;box-shadow:inset 0 0 0 3px #fff,0 12px 40px #0a165066}
+#mine .sheet>div{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+#read #mine h2{margin:0;font-size:26px}
+#mine #done{padding:2px 16px 0}
+#mine #state:not(:empty){margin-top:8px}
 #mine label{display:block;font:700 19px/1.2 "Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif}
 #mine form{display:flex;gap:8px;margin:8px 0 6px}
 #mine input{flex:1;min-width:0;height:46px;padding:0 16px;border:2px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);font:500 16px Figtree,system-ui,sans-serif}
 #mine button{min-height:44px;padding:2px 18px 0;border:2px solid var(--ink);border-radius:99px;background:var(--ink);color:#fff;font:700 16px/1.2 "Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif;cursor:pointer}
 #mine p{font-size:15px}
-#mine .likes{margin-top:14px}
-#mine .pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
-#mine .pills button{background:#fff;color:var(--ink);text-align:left}
-#mine #dice{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;min-height:50px;font-size:18px}
-#dice svg{width:20px;height:20px}
 .why{font-size:15px;font-weight:600;margin-top:6px}
 #list{scroll-margin-top:calc(var(--t) + 64px)}
 #told{font-weight:600;min-height:1.5em}
@@ -1092,24 +1104,25 @@ function item(i){
 const SPIN='<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 9a6 6 0 1 1-1.900-4.400M15 1.800v3.600h-3.600"/></svg>';
 const indies=t=>t.id==='steam-indies';
 const DICE='<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4.500" fill="none" stroke="currentColor" stroke-width="2.400"/><g fill="currentColor"><circle cx="6.800" cy="6.800" r="1.600"/><circle cx="13.200" cy="13.200" r="1.600"/><circle cx="10" cy="10" r="1.600"/></g></svg>';
+const GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg>';
 function fill(t){
   const steam=indies(t);
-  read.innerHTML=`<div class="in">${steam?`<div class="tools"><select id="genre" aria-label="Genre"></select><button id="hunt"></button></div>`:''}<button class="back top" id="back1">${BACK}Bubbles</button>
-  <h1${t.long?' class="long"':''}>${esc(t.name)}</h1>${steam&&site?'<div id="mine"></div>':''}${steam?'<p id="told" role="status"></p>':''}
-  <div id="list"></div></div>`;
+  read.innerHTML=`<div class="in">${steam?`<div class="tools">${site?`<button id="dice" aria-label="Random new games">${DICE}</button>`:''}<select id="genre" aria-label="Genre"></select><button id="hunt"></button></div>`:''}<button class="back top" id="back1">${BACK}Bubbles</button>
+  <h1${t.long?' class="long"':''}>${esc(t.name)}</h1>${steam?'<p id="told" role="status"></p>':''}
+  <div id="list"></div></div>${steam&&site?`<button id="gear" aria-label="Steam settings" aria-expanded="false" aria-controls="mine">${GEAR}Settings</button><div id="mine" role="dialog" aria-modal="true" aria-labelledby="mine-h" hidden></div>`:''}`;
   $('back1').addEventListener('click',back);
   if(steam){
     if(!hunting)told='';genre='';view='';shown=[];
     $('genre').addEventListener('change',e=>{genre=e.target.value;view='';if(!hunting)told='';tools();site&&genre?genreList():list()});
     $('hunt').addEventListener('click',hunt);tools();
-    if(site){mine();if(taste())shelf().then(list).catch(()=>{})}
+    if(site){$('dice').addEventListener('click',roll);$('gear').addEventListener('click',()=>panel(true));mine();if(taste())shelf().then(list).catch(()=>{})}
   }
   list();
 }
 function tools(){
   if(!$('hunt'))return;
   const all=items(open.t),n=g=>all.filter(i=>i.genres?.includes(g)).length;
-  $('genre').innerHTML=['',...GENRES].map(g=>`<option value="${g}"${g===genre?' selected':''}>${g?site?g:`${g} (${n(g)})`:site?'Recommended':'All genres'}</option>`).join('');
+  $('genre').innerHTML=['',...GENRES].map(g=>`<option value="${g}"${g===genre?' selected':''}>${g?site?g:`${g} (${n(g)})`:site?'For you':'All genres'}</option>`).join('');
   $('hunt').innerHTML=SPIN+(hunting?'Searching':'Refresh');$('hunt').setAttribute('aria-disabled',hunting);
   $('told').textContent=told;
 }
@@ -1128,14 +1141,13 @@ function list(){
 }
 
 /* ---------- the reader's own Steam ----------
-   Profile, favorites and the address of the reader's own helper (/helper, which reads public Steam
+   The profile and the address of the reader's own helper (/helper, which reads public Steam
    profiles) stay on this device. The address is pasted into the profile box once. steam-new.json (new games) and steam-games.json (tags of
    well-known games) come from the collecting job, and all matching happens here. */
-let view='',shown=[],stock=null,atlas=null,me={helper:'',profile:'',likes:[],lib:null,...recall('burst-steam')};
+let view='',shown=[],stock=null,atlas=null,me={helper:'',profile:'',lib:null,...recall('burst-steam')};delete me.likes;
 const ownLib=()=>me.lib?.games?.length||me.lib?.wishlist?.length;
-const taste=()=>me.likes.length||ownLib();
+const taste=()=>ownLib();
 const fetchJson=async f=>{const r=await fetch(f);if(!r.ok)throw{code:'no_connection'};return r.json()};
-const simple=x=>x.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 async function loadAtlas(){
   if(atlas)return atlas;
   const{games}=await fetchJson('steam-games.json'),df={};
@@ -1152,12 +1164,11 @@ const vec=tags=>new Map(tags.map((t,n)=>[t,atlas.rare(t)/(1+n*.12)]));
 const alike=(a,b)=>{let x=0;for(const[t,v]of a)x+=v*(b.get(t)||0);const len=m=>Math.sqrt([...m.values()].reduce((q,v)=>q+v*v,0));return x/(len(a)*len(b)||1)};
 function profile(){ // what the reader plays, as weighted games and one blend of their tags
   const w=new Map(),add=(id,n,wish)=>{const g=atlas.by.get(+id);if(g){const o=w.get(g.id);w.set(g.id,{g,n:(o?.n||0)+n,wish:o?o.wish&&wish:wish})}};
-  me.likes.forEach(id=>add(id,4));
   me.lib?.games?.forEach(([id,hours,recent])=>hours+recent>0&&add(id,Math.min(5,Math.log2(1+hours)*.6)+Math.min(3,Math.log2(1+recent))));
   me.lib?.wishlist?.forEach(id=>add(id,1,true));
   const all=[...w.values()].map(x=>({...x,v:vec(x.g.tags)})),sum=new Map();
   for(const x of all)for(const[t,v]of x.v)sum.set(t,(sum.get(t)||0)+v*x.n);
-  return{all,sum,owned:new Set([...(me.lib?.games||[]).map(g=>+g[0]),...me.likes])};
+  return{all,sum,owned:new Set((me.lib?.games||[]).map(g=>+g[0]))};
 }
 const PLAIN=new Set(['Singleplayer','Multiplayer','Indie','Casual','Action','Adventure','2D','3D','Pixel Graphics','Colorful','Funny','Cute','Controller','First-Person','Third Person','Early Access','Free to Play','Atmospheric']); // true of too many games to be a reason
 function match(tags,p){
@@ -1180,7 +1191,7 @@ function forYou(groups){ // the edition, led by the closest matches and sorted b
   for(const i of groups.flatMap(x=>x.items)){const g=by.get(appId(i.url));all.set(appId(i.url),{i,...(g?match(g.tags,p):{score:0,why:''})})}
   for(const g of stock.games){const a=ageOf(g);if(g.indie&&!all.has(+g.id)&&(a<0?a>=-14:a<=8&&great(g))){const m=match(g.tags,p);all.set(+g.id,{i:card(g),...m})}}
   const best=[...all].filter(([id,m])=>!p.owned.has(id)&&m.score>.05).sort((a,b)=>b[1].score-a[1].score).slice(0,8),ids=new Set(best.map(b=>b[0]));
-  return[{name:'Picked for you',note:me.lib?.games?.length?'From what you play on Steam.':'From the games you added.',items:best.map(([,m])=>({...m.i,why:m.why}))},
+  return[{name:'Picked for you',note:me.lib.games?.length?'From what you play on Steam.':'From your Steam wishlist.',items:best.map(([,m])=>({...m.i,why:m.why}))},
     ...groups.map(x=>({...x,items:x.items.filter(i=>!ids.has(appId(i.url))&&!p.owned.has(appId(i.url))).sort((a,b)=>all.get(appId(b.url)).score-all.get(appId(a.url)).score)}))].filter(x=>x.items.length);
 }
 let turn={};
@@ -1213,29 +1224,20 @@ const profileName=x=>{x=x.trim();const m=x.match(/steamcommunity\.com\/(?:id|pro
 let status='';
 function mine(){
   const lib=me.lib;
-  $('mine').innerHTML=`<label for="who">Your Steam profile</label><form id="link"><input id="who" value="${esc(me.profile)}" placeholder="Profile link or ID" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="200"><button>${me.profile?'Update':'Use'}</button></form><p id="state" role="status"></p>
-  <div class="likes"><label for="add">Games you play</label><form id="more"><input id="add" placeholder="Type a game to add it" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" maxlength="60"></form><div class="pills" id="hits"></div><div class="pills" id="likes"></div></div>
-  <button id="dice">${DICE}Random new games</button>`;
-  $('state').textContent=status||(lib?`${lib.name?lib.name+': ':''}${lib.games?.length||0} games and ${lib.wishlist?.length||0} wishlisted read ${short(iso(new Date(lib.at)))}.`:'');
+  $('mine').innerHTML=`<div class="sheet"><div><h2 id="mine-h">Steam settings</h2><button id="done">Done</button></div><label for="who">Your Steam profile</label><form id="link"><input id="who" value="${esc(me.profile)}" placeholder="Profile link or ID" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="200"><button>${me.profile?'Update':'Use'}</button></form><p id="state" role="status"></p></div>`;
+  $('state').textContent=status||(lib?`${lib.name?lib.name+': ':''}${lib.games?.length||0} games and ${lib.wishlist?.length||0} wishlisted read ${short(iso(new Date(lib.at)))}.`:'Recommendations will follow what you play.');
   $('link').addEventListener('submit',e=>{e.preventDefault();$('who').blur();connect($('who').value)});
-  $('more').addEventListener('submit',e=>{e.preventDefault();$('hits').firstElementChild?.click()});
-  $('add').addEventListener('focus',()=>loadAtlas().catch(()=>{}));
-  $('add').addEventListener('input',async e=>{
-    const q=simple(e.target.value);if(q.length<2)return $('hits').textContent='';
-    try{await loadAtlas()}catch{return $('hits').textContent='No connection'}
-    if(!$('add')||simple($('add').value)!==q)return;
-    const hits=[];for(const g of atlas.by.values()){const n=g.key??=simple(g.name),r=n===q?0:n.startsWith(q)?1:(' '+n).includes(' '+q)?2:0/0;if(r>=0&&!me.likes.includes(g.id))hits.push([r,g])}
-    hits.sort((a,b)=>a[0]-b[0]); // best sellers come first within each kind of match
-    $('hits').innerHTML=hits.slice(0,5).map(([,g])=>`<button type="button" data-id="${g.id}">+ ${esc(g.name)}</button>`).join('')||'<p>No match. Try fewer letters.</p>';
-  });
-  $('hits').addEventListener('click',e=>{const id=+e.target.dataset?.id;if(id){me.likes=[...me.likes,id].slice(-30);saveMe();$('add').value='';$('hits').textContent='';likes();retaste()}});
-  $('likes').addEventListener('click',e=>{const id=+e.target.dataset?.id;if(id){me.likes=me.likes.filter(x=>x!==id);saveMe();likes();retaste()}});
-  $('dice').addEventListener('click',roll);likes();
+  $('done').addEventListener('click',()=>panel(false));
+  $('mine').onclick=e=>{if(e.target===$('mine'))panel(false)};
 }
-async function likes(){
-  if(!me.likes.length)return $('likes')&&($('likes').textContent='');
-  try{await loadAtlas()}catch{return}
-  if($('likes'))$('likes').innerHTML=me.likes.map(id=>atlas.by.get(id)).filter(Boolean).map(g=>`<button type="button" data-id="${g.id}" aria-label="Remove ${esc(g.name)}">${esc(g.name)} ×</button>`).join('');
+let swell=null;
+function panel(on){ // the settings bubble swells into its panel, and shrinks back
+  const m=$('mine'),g=$('gear');if(!m||m.hidden===!on)return;
+  const b=g.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2,a=`circle(${b.width/2}px at ${x}px ${y}px)`,z=`circle(${Math.hypot(Math.max(x,W-x),Math.max(y,H-y))+20}px at ${x}px ${y}px)`;
+  const end=()=>{swell=null;if(!on){m.hidden=true;g.setAttribute('aria-expanded',false);g.focus({preventScroll:true})}};
+  swell?.cancel();m.hidden=false;read.querySelector('.in').inert=on;g.setAttribute('aria-expanded',true);
+  if(on)$('done').focus({preventScroll:true});
+  swell=m.animate(calm.matches?[{opacity:on?0:1},{opacity:on?1:0}]:[{clipPath:on?a:z},{clipPath:on?z:a}],{duration:calm.matches?120:on?360:240,easing:'cubic-bezier(.2,.7,.2,1)'});swell.onfinish=end;
 }
 function retaste(){if(genre)genreList();else if(!view)(taste()?shelf():Promise.resolve()).then(list).catch(()=>{})}
 async function connect(text){
@@ -1246,7 +1248,7 @@ async function connect(text){
   if(!name)return tell('That doesn’t look like a Steam profile. Paste its link, or the ID at the end of it.');
   if(name!==me.profile)me.lib=null;
   me.profile=name;saveMe();
-  if(!me.helper)return tell('Saved on this device. To read it, paste your helper’s address here once (it ends in workers.dev), or add a few games you play below.');
+  if(!me.helper)return tell('Saved on this device. To read it, paste your helper’s address here once (it ends in workers.dev).');
   tell('Reading your profile.');
   try{
     const r=await fetch(`${me.helper}?profile=${encodeURIComponent(name)}`),d=await r.json().catch(()=>({}));
@@ -1328,7 +1330,7 @@ async function load(){
   else if(!news){stage.innerHTML='<p class="err">The news didn’t load. Check your connection, then open Burst again.</p>';}
 }
 addEventListener('hashchange',route);
-addEventListener('keydown',e=>{if(e.key!=='Escape'||e.target.tagName==='SELECT')return;if(ask?.stage==='open')shut();else if(open)back()});
+addEventListener('keydown',e=>{if(e.key!=='Escape'||e.target.tagName==='SELECT')return;if(ask?.stage==='open')shut();else if(open&&$('mine')?.hidden===false)panel(false);else if(open)back()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){last=0;wake();load()}});
 const watch=new ResizeObserver(()=>{if(!news||!clock)return;const w=S.w,h=S.h;measure();if(w!==S.w||h!==S.h){placeClock();placeSwap();sizes();B.forEach(b=>{b.x*=S.w/w;b.y*=S.h/h});for(let i=0;i<100;i++)push(1/30,true)}draw(last);wake()});
 watch.observe(stage);
