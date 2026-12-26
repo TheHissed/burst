@@ -53,7 +53,7 @@ def get(url, tries=3):
         except Exception as e:
             if n == tries - 1:
                 raise RuntimeError(f"{url}: {e}") from e
-            time.sleep(4 * (n + 1))
+            time.sleep(70 * (n + 1) if getattr(e, "code", 0) == 429 else 4 * (n + 1))
 
 
 def clean(text, limit):
@@ -71,13 +71,13 @@ def rows(start, dated=True, **query):
     q = {"query": "", "start": start, "count": 100, "category1": 998, "infinite": 1, "cc": "us", "l": "english", **query}
     for wait in (15, 45, 0):
         try:
-            body = json.loads(get(f"{STORE}/search/results/?{urllib.parse.urlencode(q)}"))["results_html"]
+            body = json.loads(get(f"{STORE}/search/results/?{urllib.parse.urlencode(q)}", 4))["results_html"]
             break
         except ValueError:  # Steam sometimes answers with a web page instead when asked quickly
             if not wait:
                 raise
             time.sleep(wait)
-    time.sleep(.6)
+    time.sleep(2.5)  # faster than this and Steam turns the job away
     out = []
     for a in re.findall(r"<a href=\"https://store\.steampowered\.com/app/.*?</a>", body, re.S):
         def find(pattern):
@@ -269,12 +269,12 @@ def main():
             old = live(name)
         except Exception:
             old = {}
+        old = old or json.loads((SITE / name).read_text())  # the copy in the repository is only a starting point
         try:
             old = make(old)
         except Exception as e:
             print(f"::warning::{name} failed: {e}")
-        if old:
-            (SITE / name).write_text(json.dumps(old, ensure_ascii=False, separators=(",", ":")))
+        (SITE / name).write_text(json.dumps(old, ensure_ascii=False, separators=(",", ":")))
     if len(failed) == len(jobs):
         sys.exit("nothing could be collected")
 
