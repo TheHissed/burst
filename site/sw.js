@@ -1,5 +1,5 @@
 // Keeps Burst opening offline: the network is tried first, the last good copy is the fallback.
-const CACHE='burst-v3',SHELL=['./','news.json','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','music.mp3'];
+const CACHE='burst-v4',SHELL=['./','news.json','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','music.mp3'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{

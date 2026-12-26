@@ -1,0 +1,7 @@
+{
+  "name": "burst-steam",
+  "private": true,
+  "scripts": { "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "^4.0.0" },
+  "cloudflare": { "bindings": { "STEAM_API_KEY": { "description": "Your key from [steamcommunity.com/dev/apikey](https://steamcommunity.com/dev/apikey). It is stored as a secret." } } }
+}

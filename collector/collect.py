@@ -67,9 +67,17 @@ def clean(text, limit):
 
 
 # ---------- Steam ----------
-def rows(start, **query):
+def rows(start, dated=True, **query):
     q = {"query": "", "start": start, "count": 100, "category1": 998, "infinite": 1, "cc": "us", "l": "english", **query}
-    body = json.loads(get(f"{STORE}/search/results/?{urllib.parse.urlencode(q)}"))["results_html"]
+    for wait in (15, 45, 0):
+        try:
+            body = json.loads(get(f"{STORE}/search/results/?{urllib.parse.urlencode(q)}"))["results_html"]
+            break
+        except ValueError:  # Steam sometimes answers with a web page instead when asked quickly
+            if not wait:
+                raise
+            time.sleep(wait)
+    time.sleep(.6)
     out = []
     for a in re.findall(r"<a href=\"https://store\.steampowered\.com/app/.*?</a>", body, re.S):
         def find(pattern):
@@ -78,8 +86,15 @@ def rows(start, **query):
         try:
             date = dt.datetime.strptime(find(r"search_released[^>]*>\s*(.*?)\s*<"), "%b %d, %Y").date()
         except ValueError:
+            date = None
+        if dated and not date:
             continue  # "Coming soon", "Q1 2027" and the like
-        out.append({"id": find(r'data-ds-appid="(\d+)"'), "date": date,
+        rating = re.match(r"([A-Z][\w ]+?)<br>(\d+)% of the ([\d,]+)", find(r'data-tooltip-html="(.*?)"'))
+        cents = find(r'data-price-final="(\d+)"')
+        out.append({"id": find(r'data-ds-appid="(\d+)"'), "date": date, "name": find(r'class="title">(.*?)<'),
+                    "tags": json.loads(find(r'data-ds-tagids="(\[.*?\])"') or "[]"), "warnings": set(json.loads(find(r'data-ds-descids="(\[.*?\])"') or "[]")),
+                    "price": "" if not cents else "Free" if cents == "0" else f"${int(cents) / 100:.2f}",
+                    "rating": [rating[1], int(rating[2]), int(rating[3].replace(",", ""))] if rating else None,
                     "review": re.match(r"((?:Very|Overwhelmingly) Positive)<br>(\d+)% of the ([\d,]+)", find(r'data-tooltip-html="(.*?)"'))})
     return out
 
@@ -128,6 +143,64 @@ def indies(today, known):
     print(f"Steam: {len(picks)} out with great reviews, {len(soon)} due soon")
     found = [g for r in [*out_now, *soon.values()] if f"{STORE}/app/{r['id']}/" not in known for g in [game(r)] if g]
     return found
+
+
+def new_games(today, last):
+    """Every game Steam released in the last 3 weeks, plus the most wishlisted indies due within 2.
+    The app builds genre lists, random picks and recommendations from this, on the reader's own device."""
+    pool, indie = {}, set()
+    for tags in ({}, {"tags": INDIE}):  # everything, then again to learn which are tagged Indie
+        for start in range(0, 5000, 100):
+            page = rows(start, sort_by="Released_DESC", **tags)
+            for r in page:
+                if 0 <= (today - r["date"]).days <= 21:
+                    pool.setdefault(r["id"], r)
+                    if tags:
+                        indie.add(r["id"])
+            if not page or min(r["date"] for r in page) < today - dt.timedelta(days=21):
+                break
+    for tag in TAG_IDS.values():
+        for r in rows(0, tags=f"{INDIE},{tag}", filter="popularwishlist"):
+            if 0 <= (r["date"] - today).days <= 14:
+                pool.setdefault(r["id"], r)
+                indie.add(r["id"])
+    names = {t["tagid"]: t["name"] for t in json.loads(get(f"{STORE}/tagdata/populartags/english"))}
+    ids = {n: i for i, n in names.items()}
+    adult_tags = {ids[n] for n in ("Sexual Content", "Nudity", "NSFW", "Hentai") if n in ids}
+    pool = {i: r for i, r in pool.items() if not r["warnings"] & {3, 4} and not adult_tags & set(r["tags"])}
+    # Descriptions come one game at a time and Steam limits them, so each run adds some and keeps the earlier ones.
+    details = {g["id"]: g["about"] for g in last.get("games", []) if g.get("about") is not None}
+    wanted = sorted((r for i, r in pool.items() if i not in details), key=lambda r: (r["date"] <= today and not r["review"], today - r["date"]))
+    for r in wanted[:170]:
+        try:
+            d = json.loads(get(f"{STORE}/api/appdetails?appids={r['id']}&cc=us&l=english", 1))[r["id"]]
+        except Exception as e:
+            print(f"::warning::Steam descriptions stopped early: {e}")
+            break
+        time.sleep(1.6)
+        d = d.get("data") or {}
+        blocked = d.get("type", "game") != "game" or {3, 4} & set((d.get("content_descriptors") or {}).get("ids") or [])
+        details[r["id"]] = [] if blocked else [clean(d.get("short_description"), 260), d.get("header_image", "")]
+    games = [{"id": i, "name": r["name"], "date": r["date"].isoformat(), "price": r["price"], "tags": r["tags"], "indie": i in indie,
+              "rating": r["rating"], "about": details.get(i)} for i, r in pool.items() if details.get(i) != []]
+    # Keep blocked ones on the list too, unnamed, so later runs don't look them up again.
+    games += [{"id": i, "about": []} for i in pool if details.get(i) == []]
+    print(f"Steam: {len(games)} new or due, {sum(1 for g in games if g['about'])} described")
+    return {"tags": names, "genres": {g: [ids[n] for n in ns if n in ids] for g, ns in GENRES.items()}, "games": games}
+
+
+def catalog(last, now):
+    """Names and tags of Steam's best sellers, so the app can tell what kind of games someone plays."""
+    if last.get("at") and now - dt.datetime.fromisoformat(last["at"]) < dt.timedelta(days=3):
+        return last
+    games = {}
+    for start in range(0, 8000, 100):
+        page = rows(start, dated=False, filter="topsellers")
+        if not page:
+            break
+        games |= {r["id"]: [int(r["id"]), r["name"], r["tags"]] for r in page if not r["warnings"] & {3, 4}}
+    print(f"Steam: {len(games)} best sellers")
+    return {"at": now.isoformat(), "games": list(games.values())}
 
 
 # ---------- news feeds ----------
@@ -189,6 +262,19 @@ def main():
             topics[name] = (last.get("topics") or {}).get(name, [])
     (SITE / "finds.json").write_text(json.dumps({"checked": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "failed": failed, "topics": topics}, ensure_ascii=False, indent=1))
     print({k: len(v) for k, v in topics.items()}, "failed:", failed)
+    def live(name):
+        return json.loads(get(os.environ["LIVE"] + name, 1)) if os.environ.get("LIVE") else {}
+    for name, make in (("steam-new.json", lambda old: new_games(now.date(), old)), ("steam-games.json", lambda old: catalog(old, now))):
+        try:
+            old = live(name)
+        except Exception:
+            old = {}
+        try:
+            old = make(old)
+        except Exception as e:
+            print(f"::warning::{name} failed: {e}")
+        if old:
+            (SITE / name).write_text(json.dumps(old, ensure_ascii=False, separators=(",", ":")))
     if len(failed) == len(jobs):
         sys.exit("nothing could be collected")
 
