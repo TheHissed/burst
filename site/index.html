@@ -1216,7 +1216,7 @@ function mine(){
   $('mine').innerHTML=`<label for="who">Your Steam profile</label><form id="link"><input id="who" value="${esc(me.profile)}" placeholder="Profile link or ID" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="200"><button>${me.profile?'Update':'Use'}</button></form><p id="state" role="status"></p>
   <div class="likes"><label for="add">Games you play</label><form id="more"><input id="add" placeholder="Type a game to add it" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" maxlength="60"></form><div class="pills" id="hits"></div><div class="pills" id="likes"></div></div>
   <button id="dice">${DICE}Random new games</button>`;
-  $('state').textContent=status||(lib?`${lib.name?lib.name+': ':''}${lib.games?.length||0} played games and ${lib.wishlist?.length||0} wishlisted read ${short(iso(new Date(lib.at)))}.`:'');
+  $('state').textContent=status||(lib?`${lib.name?lib.name+': ':''}${lib.games?.length||0} games and ${lib.wishlist?.length||0} wishlisted read ${short(iso(new Date(lib.at)))}.`:'');
   $('link').addEventListener('submit',e=>{e.preventDefault();$('who').blur();connect($('who').value)});
   $('more').addEventListener('submit',e=>{e.preventDefault();$('hits').firstElementChild?.click()});
   $('add').addEventListener('focus',()=>loadAtlas().catch(()=>{}));
