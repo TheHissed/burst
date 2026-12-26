@@ -1128,10 +1128,10 @@ function list(){
 }
 
 /* ---------- the reader's own Steam ----------
-   Profile and favorites stay on this device. steam-new.json (new games) and steam-games.json (tags of
+   Profile, favorites and the address of the reader's own helper (/helper, which reads public Steam
+   profiles) stay on this device. The address is pasted into the profile box once. steam-new.json (new games) and steam-games.json (tags of
    well-known games) come from the collecting job, and all matching happens here. */
-const HELPER=''; // address of the small helper in /helper that reads public Steam profiles
-let view='',shown=[],stock=null,atlas=null,me={profile:'',likes:[],lib:null,...recall('burst-steam')};
+let view='',shown=[],stock=null,atlas=null,me={helper:'',profile:'',likes:[],lib:null,...recall('burst-steam')};
 const ownLib=()=>me.lib?.games?.length||me.lib?.wishlist?.length;
 const taste=()=>me.likes.length||ownLib();
 const fetchJson=async f=>{const r=await fetch(f);if(!r.ok)throw{code:'no_connection'};return r.json()};
@@ -1239,18 +1239,20 @@ async function likes(){
 }
 function retaste(){if(genre)genreList();else if(!view)(taste()?shelf():Promise.resolve()).then(list).catch(()=>{})}
 async function connect(text){
+  const helper=text.trim().match(/^(?:https:\/\/)?([\w-]+(?:\.[\w-]+)+\.workers\.dev)\/?$/i);
+  if(helper){me.helper=`https://${helper[1].toLowerCase()}/`;saveMe();status='Helper connected. Now enter your Steam profile.';mine();if(!me.profile)return $('who').focus();text=me.profile}
   const name=profileName(text),tell=x=>{status=x;if($('state'))$('state').textContent=x};
   if(!text.trim()){me.profile='';me.lib=null;saveMe();status='';mine();return retaste()}
   if(!name)return tell('That doesn’t look like a Steam profile. Paste its link, or the ID at the end of it.');
   if(name!==me.profile)me.lib=null;
   me.profile=name;saveMe();
-  if(!HELPER)return tell('Saved on this device. Reading profiles isn’t switched on yet, so add a few games you play below.');
+  if(!me.helper)return tell('Saved on this device. To read it, paste your helper’s address here once (it ends in workers.dev), or add a few games you play below.');
   tell('Reading your profile.');
   try{
-    const r=await fetch(`${HELPER}?profile=${encodeURIComponent(name)}`),d=await r.json().catch(()=>({}));
+    const r=await fetch(`${me.helper}?profile=${encodeURIComponent(name)}`),d=await r.json().catch(()=>({}));
     if(me.profile!==name)return;
     if(r.status===404)return tell('No Steam profile has that name. Check the link.');
-    if(!r.ok)throw 0;
+    if(!r.ok)return tell(`Couldn’t read the profile${d.error?`: ${String(d.error).slice(0,80)}`:''}. Try again later.`);
     me.lib={name:String(d.name||'').slice(0,60),games:d.games||[],wishlist:d.wishlist||[],at:Date.now()};saveMe();
     status=ownLib()?'':'Steam shares no games for this profile. In Steam’s privacy settings, set Game details to Public, then tap Update.';
     mine();retaste();
