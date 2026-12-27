@@ -11,7 +11,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 STEAM = re.compile(r"https://store\.steampowered\.com/app/(\d+)")
-DULL = re.compile(r"logo|placeholder|favicon|default[-_.]|avatar", re.I)
+DULL = re.compile(r"logo|social-share|placeholder|favicon|default[-_.]|avatar", re.I)
 
 
 def fetch(url, size):
@@ -80,4 +80,4 @@ def add(items, seen):
 
 
 def known(*editions):
-    return {i["pic"]["url"]: i["pic"]["src"] for items in editions for i in items if i.get("pic")}
+    return {i["pic"]["url"]: i["pic"]["src"] for items in editions for i in items if i.get("pic") and not DULL.search(i["pic"]["src"].rsplit("/", 1)[-1])}
