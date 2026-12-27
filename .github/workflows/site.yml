@@ -36,6 +36,7 @@ jobs:
         env:
           LIVE: ${{ steps.pages.outputs.url }}
           SHOW: ${{ inputs.show && '1' || '' }}
+          QUICK: ${{ github.event_name == 'push' && '1' || '' }}
         run: python3 collector/collect.py
       - uses: actions/upload-pages-artifact@v3
         with:

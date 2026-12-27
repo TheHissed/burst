@@ -591,7 +591,11 @@
          "label": "Nintendo",
          "url": "https://www.nintendo.com/us/whatsnew/part-2-of-the-pokemon-pokopia-expansion-pass-paid-dlc-is-out-now-its-time-to-get-fancy/"
         }
-       ]
+       ],
+       "review": {
+        "score": 89,
+        "text": "Charming and cozy, with rewarding exploring, building and collecting. Some find the building quests repetitive."
+       }
       },
       {
        "title": "Grand Theft Auto VI: December 8 patch",
@@ -613,7 +617,11 @@
          "label": "Patch notes",
          "url": "https://www.xboxygen.com/en/News-en/377465-gta-6-december-8-2026-update-patch-notes"
         }
-       ]
+       ],
+       "review": {
+        "score": 98,
+        "text": "Praised for its open world, story and characters. Complaints are the 30 fps cap and awkward aiming. Players are cooler, at 6.3 out of 10."
+       }
       },
       {
        "title": "Helldivers 2: Wings of Annihilation",
@@ -657,7 +665,11 @@
          "label": "eXputer",
          "url": "https://exputer.com/news/games/minecraft-deep-freeze-update-december-8/"
         }
-       ]
+       ],
+       "review": {
+        "score": 93,
+        "text": "Praised for its open world, freedom to create and building with friends."
+       }
       },
       {
        "title": "Fortnite: Infinite, Season 1",
@@ -682,7 +694,11 @@
          "label": "Dot Esports",
          "url": "https://dotesports.com/fortnite/news/fortnite-infinite-season-1-release-date"
         }
-       ]
+       ],
+       "review": {
+        "score": 78,
+        "text": "Praised for mixing shooting with building. Criticized for how hard it pushes purchases."
+       }
       },
       {
        "title": "Marvel's Wolverine: December update",
@@ -704,7 +720,11 @@
          "label": "PlayStation Blog",
          "url": "https://blog.playstation.com/2026/12/04/marvels-wolverine-december-update-out-today-brings-expanded-combat-options-permadeath-mode-and-more/"
         }
-       ]
+       ],
+       "review": {
+        "score": 75,
+        "text": "Praised for its dark story, brutal combat and boss fights. Criticized for a linear structure and repetition."
+       }
       },
       {
        "title": "The Outer Worlds 2: Side Effects Guaranteed",
@@ -864,7 +884,11 @@
          "label": "Massively OP",
          "url": "https://massivelyop.com/2026/12/15/world-of-warcraft-slams-on-the-brakes-for-its-next-patch-delaying-it-by-several-weeks/"
         }
-       ]
+       ],
+       "review": {
+        "score": 82,
+        "text": "For Midnight, the current expansion. Praised for housing, delves and redesigned zones. Some find the story uninspired."
+       }
       },
       {
        "title": "Final Fantasy XIV: Evercold",
@@ -1327,7 +1351,8 @@
          "label": "Nintendo",
          "url": "https://www.nintendo.com/us/whatsnew/fromsoftwares-the-duskbloods-launch-date-announced-at-the-game-awards-2026-coming-exclusively-for-nintendo-switch-2-on-march-18-2027/"
         }
-       ]
+       ],
+       "url": "https://www.nintendo.com/us/store/products/the-duskbloods-switch-2/"
       },
       {
        "title": "Metroid Ravenous",
@@ -1343,7 +1368,8 @@
          "label": "Nintendo",
          "url": "https://www.nintendo.com/us/whatsnew/tune-in-to-the-metroid-ravenous-direct-on-jan-7-at-6am-pt/"
         }
-       ]
+       ],
+       "url": "https://www.nintendo.com/us/store/products/metroid-ravenous-switch-2/"
       },
       {
        "title": "Pokémon Pokopia DLC, Part 2",
@@ -1359,7 +1385,12 @@
          "label": "Nintendo",
          "url": "https://www.nintendo.com/us/whatsnew/part-2-of-the-pokemon-pokopia-expansion-pass-paid-dlc-is-out-now-its-time-to-get-fancy/"
         }
-       ]
+       ],
+       "url": "https://www.nintendo.com/us/store/products/pokemon-pokopia-121593/",
+       "review": {
+        "score": 89,
+        "text": "Charming and cozy, with rewarding exploring, building and collecting. Some find the building quests repetitive."
+       }
       }
      ]
     }
@@ -1474,7 +1505,8 @@
          "label": "Game page",
          "url": "https://www.playstation.com/en-us/games/until-dawn-2/"
         }
-       ]
+       ],
+       "url": "https://www.playstation.com/en-us/games/until-dawn-2/"
       },
       {
        "title": "God of War Laufey",
@@ -1494,7 +1526,8 @@
          "label": "Game page",
          "url": "https://www.playstation.com/en-us/games/god-of-war-laufey/"
         }
-       ]
+       ],
+       "url": "https://www.playstation.com/en-us/games/god-of-war-laufey/"
       }
      ]
     },
@@ -1514,7 +1547,12 @@
          "label": "PlayStation Blog",
          "url": "https://blog.playstation.com/2026/12/04/marvels-wolverine-december-update-out-today-brings-expanded-combat-options-permadeath-mode-and-more/"
         }
-       ]
+       ],
+       "url": "https://www.playstation.com/en-us/games/marvels-wolverine/",
+       "review": {
+        "score": 75,
+        "text": "Praised for its dark story, brutal combat and boss fights. Criticized for a linear structure and repetition."
+       }
       }
      ]
     }
@@ -1629,7 +1667,8 @@
          "label": "VGC",
          "url": "https://www.videogameschronicle.com/news/clockwork-revolution-is-confirmed-to-be-an-xbox-console-exclusive-but-still-has-no-release-date/"
         }
-       ]
+       ],
+       "url": "https://store.steampowered.com/app/2439280/"
       }
      ]
     },

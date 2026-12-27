@@ -117,6 +117,8 @@ h3 a{text-decoration-thickness:2px;text-underline-offset:4px}
 .trailer.art{width:100%;max-width:460px;aspect-ratio:460/215;padding:12px;align-items:flex-end;border-radius:24px}
 .trailer.art img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .trailer.art i,.trailer.art span{position:relative}
+.trailer.shot{aspect-ratio:16/9}
+.trailer.shot svg{width:20px;height:20px;margin:0}
 .trailer.art span{background:var(--ink);padding:5px 12px;border-radius:99px;margin-bottom:5px;font-size:15px}
 .outro{margin:26px 0 32px;font-weight:600;max-width:44ch}
 .err{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:30px;font-size:20px}
@@ -812,11 +814,11 @@ function headline(title,q){ // "Hollow Knight: Silksong gets..." needs no "Hollo
   return m&&near(m[1]).every(x=>w.includes(x))&&m[2].split(' ').length>2?m[2][0].toUpperCase()+m[2].slice(1):title;
 }
 async function wikiFor(q){
-  const d=await reads('https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=1&prop=extracts|info&exintro=1&explaintext=1&exsentences=3&inprop=url&format=json&origin=*&gsrsearch='+encodeURIComponent(q));
+  const d=await reads('https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=1&prop=extracts|info|pageimages&pithumbsize=800&exintro=1&explaintext=1&exsentences=3&inprop=url&format=json&origin=*&gsrsearch='+encodeURIComponent(q));
   const p=Object.values(d.query?.pages||{})[0];if(!p?.extract)return[];
   const has=near(p.title+' '+p.extract),first=near(p.title).map(w=>w[0]).join('');
   if(!near(q).some(w=>w.length>2&&(has.includes(w)||first.includes(w))))return[];
-  return[{title:p.title,date:'',text:p.extract.trim(),from:'Wikipedia',links:[{label:'Read on Wikipedia',url:p.fullurl}]}];
+  return[{title:p.title,date:'',text:p.extract.trim(),from:'Wikipedia',links:[{label:'Read on Wikipedia',url:p.fullurl}],...(p.thumbnail?{pic:{src:p.thumbnail.source,url:p.fullurl,label:'Read on Wikipedia'}}:{asked:true})}];
 }
 async function seek(q){
   const me=seeking=Date.now();wake();
@@ -840,7 +842,7 @@ async function seek(q){
 function results(list,q){
   gust();B.forEach(b=>b.el.remove());if(msg){msg.el.remove();msg=null}can.queue=[];can.cur=null;
   B=list.map((i,n)=>{
-    const sub=[i.date?short(i.date):'',i.from].filter(Boolean),t={id:'find-'+n,name:i.title,long:true,groups:[{items:[{bare:true,title:i.title,date:i.date,facts:i.links.length>1?[i.links.length+' sites']:[i.from],text:i.text,links:i.links}]}]};
+    const sub=[i.date?short(i.date):'',i.from].filter(Boolean),t={id:'find-'+n,name:i.title,long:true,groups:[{items:[{bare:true,title:i.title,date:i.date,facts:i.links.length>1?[i.links.length+' sites']:[i.from],text:i.text,links:i.links,pic:i.pic,asked:i.asked}]}]};
     const b=make({t,p:n*1.9+.6,shape:SHAPES[n%SHAPES.length],tint:PALETTE[n%PALETTE.length],full:headline(i.title,q),name:i.title,subs:[[sub[0]]],big0:1.5-n*.07});
     b.el.id='topic-'+t.id;b.el.setAttribute('aria-label',[i.title,...sub].join(', '));holdable(b);stage.append(b.el);return b;
   });
@@ -1091,6 +1093,20 @@ setInterval(()=>{if(!document.hidden&&news&&!open&&!busy&&gathering())load()},45
 /* ---------- reading ---------- */
 const PLAY='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2.6v12.8c0 .9 1 1.5 1.8 1l10.6-6.4c.8-.5.8-1.5 0-2L4.800 1.600C4 1.100 3 1.700 3 2.600z" fill="#0a1650"/></svg>';
 const BACK='<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg>';
+const GO='<svg viewBox="0 0 20 20" fill="none" stroke="#0a1650" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg>';
+// A picture that opens the game's page or the article. Its button already names a site, so that link isn't repeated.
+const shotName=l=>l==='Game page'||/^Read /.test(l)?l:/ [a-z]/.test(l)?'Read the article':'Read on '+l;
+const shot=i=>`<a class="trailer shot art" href="${safe(i.pic.url)}" target="_blank" rel="noopener" aria-label="${esc(i.title)}: ${esc(shotName(i.pic.label))}"><img alt="" loading="lazy" referrerpolicy="no-referrer" src="${safe(i.pic.src)}"><i>${GO}</i><span>${esc(shotName(i.pic.label))}</span></a>`;
+const linksOf=i=>(i.links||[]).filter(l=>l.url!==i.pic?.url||shotName(i.pic.label)==='Read the article');
+async function findPicture(t){ // search results come without pictures, so each is looked up when its bubble opens
+  const i=t.groups[0].items[0];if(i.pic||i.asked||!site)return;i.asked=true;
+  for(const l of i.links.slice(0,2)){
+    try{
+      const r=await fetch(`${HELPER}?picture=${encodeURIComponent(l.url)}`,{signal:AbortSignal.timeout?.(10000)}),d=await r.json();
+      if(d.src){i.pic={src:d.src,url:l.url,label:l.label};if(open?.t===t)list();return}
+    }catch{}
+  }
+}
 function item(i){
   const when=!i.date?'':i.trailer||i.release?(day(i.date)>new Date()?'Due ':'Out ')+short(i.date):short(i.date);
   const name=i.url?`<a href="${safe(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>`:esc(i.title);
@@ -1099,9 +1115,11 @@ function item(i){
   <p>${esc(i.text)}</p>
   ${i.why?`<p class="why">${esc(i.why)}</p>`:''}
   ${i.review?`<p class="record">${i.review.score?`<b class="score" aria-label="${esc(i.review.score)} out of 100 on Metacritic">${esc(i.review.score)}</b>`:''}<span><strong>${i.review.score?"Metacritic":"Reviews"}:</strong> ${esc(i.review.text)}</span></p>`:''}
+  ${i.players?`<p class="record"><span><strong>Steam players:</strong> ${esc(i.players[0])}, ${+i.players[1]}% of ${(+i.players[2]).toLocaleString('en-US')} reviews</span></p>`:''}
   ${i.record?`<p class="record"><strong>Source:</strong> ${esc(i.record)}.</p>`:''}
   ${i.trailer?`<a class="trailer" href="${safe(i.trailer)}" target="_blank" rel="noopener" aria-label="Trailer for ${esc(i.title)}, on Steam">${i.image?`<img alt="" loading="lazy" src="${safe(i.image)}">`:''}<i>${PLAY}</i><span>Trailer on Steam</span></a>`:''}
-  ${i.links?.length?`<p class="links">${i.links.map(l=>`<a href="${safe(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</p>`:''}</li>`;
+  ${i.pic?shot(i):''}
+  ${linksOf(i).length?`<p class="links">${linksOf(i).map(l=>`<a href="${safe(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</p>`:''}</li>`;
 }
 const SPIN='<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 9a6 6 0 1 1-1.900-4.400M15 1.800v3.600h-3.600"/></svg>';
 const indies=t=>t.id==='steam-indies';
@@ -1119,7 +1137,7 @@ function fill(t){
     $('hunt').addEventListener('click',hunt);tools();
     if(site){$('dice').addEventListener('click',roll);$('gear').addEventListener('click',()=>panel(true));mine();if(taste())shelf().then(list).catch(()=>{})}
   }
-  list();
+  list();if(t.id.startsWith('find-'))findPicture(t);
 }
 function tools(){
   if(!$('hunt'))return;
@@ -1136,7 +1154,8 @@ function list(){
   $('list').innerHTML=(own?'<p class="links"><a href="#" id="rec">Back to recommended</a></p>':'')+(groups.map(section).join('')||(own?'':g?`<h2>No ${lower(g)} games yet</h2><p>Tap Refresh to search for new ones.</p>`:'<h2>Nothing new right now</h2>'))
   +(t.outro&&!own?`<p class="outro">${esc(t.outro)}</p>`:'');
   $('rec')?.addEventListener('click',e=>{e.preventDefault();genre=view=told='';tools();list()});
-  read.querySelectorAll('.trailer img').forEach(m=>{
+  read.querySelectorAll('.shot img').forEach(m=>m.addEventListener('error',()=>{m.parentNode.classList.remove('art','shot');m.remove()}));
+  read.querySelectorAll('.trailer:not(.shot) img').forEach(m=>{
     const ok=()=>m.naturalWidth&&m.parentNode.classList.add('art');
     m.loading='eager';m.complete?ok():m.addEventListener('load',ok);
   });

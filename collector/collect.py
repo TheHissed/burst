@@ -18,6 +18,8 @@ import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
+import pictures
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 UTC = dt.timezone.utc
@@ -251,7 +253,9 @@ def main():
     except Exception:
         last = {}
     topics, failed = {}, []
-    jobs = {"steam-indies": lambda: indies(now.date(), known)}
+    # A push publishes a change to the app. Steam is slow to read, so then its last results are used if they are recent.
+    quick = os.environ.get("QUICK") and last.get("steam") and now - dt.datetime.fromisoformat(last["steam"]) < dt.timedelta(hours=8)
+    jobs = {"steam-indies": lambda: [i for i in last["topics"]["steam-indies"] if i["url"] not in known] if quick else indies(now.date(), known)}
     jobs |= {t: (lambda t=t: feed(t, rules, since, known, (last.get("topics") or {}).get(t, []))) for t in ("nintendo", "playstation", "xbox", "big-releases", "updates-dlc")}
     for name, job in jobs.items():
         try:
@@ -260,7 +264,14 @@ def main():
             print(f"::warning::{name} failed: {e}")
             failed.append(name)
             topics[name] = (last.get("topics") or {}).get(name, [])
-    (SITE / "finds.json").write_text(json.dumps({"checked": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "failed": failed, "topics": topics}, ensure_ascii=False, indent=1))
+    try:
+        everything = [i for t in news["topics"] for g in t["groups"] for i in g["items"]] + [i for t in topics.values() for i in t]
+        before = json.loads(get(os.environ["LIVE"] + "news.json", 1)) if os.environ.get("LIVE") else {"topics": []}
+        pictures.add(everything, pictures.known([i for t in before["topics"] for g in t["groups"] for i in g["items"]], [i for t in (last.get("topics") or {}).values() for i in t]))
+        (SITE / "news.json").write_text(json.dumps(news, ensure_ascii=False, indent=1))
+    except Exception as e:
+        print(f"::warning::pictures failed: {e}")
+    (SITE / "finds.json").write_text(json.dumps({"checked": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "steam": last["steam"] if quick else now.isoformat(), "failed": failed, "topics": topics}, ensure_ascii=False, indent=1))
     print({k: len(v) for k, v in topics.items()}, "failed:", failed)
     def live(name):
         return json.loads(get(os.environ["LIVE"] + name, 1)) if os.environ.get("LIVE") else {}
@@ -271,7 +282,7 @@ def main():
             old = {}
         old = old or json.loads((SITE / name).read_text())  # the copy in the repository is only a starting point
         try:
-            old = make(old)
+            old = old if quick else make(old)
         except Exception as e:
             print(f"::warning::{name} failed: {e}")
         (SITE / name).write_text(json.dumps(old, ensure_ascii=False, separators=(",", ":")))
