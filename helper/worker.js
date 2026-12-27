@@ -1,6 +1,6 @@
 // Reads what a public Steam profile shares and hands it to Burst. It keeps nothing.
 // Everyone who uses Burst shares one key, and Steam allows 100,000 calls a day. A reading takes up to 4,
-// so Counter allows 20,000 readings a day, 60 a minute, and 5 a minute for each person.
+// so Counter allows 20,000 readings a day, 20 a minute, and 5 a minute for each person.
 // STEAM_API_KEY is a secret set in Cloudflare. It never belongs in this repository.
 import { DurableObject } from "cloudflare:workers";
 
@@ -14,7 +14,7 @@ export class Counter extends DurableObject {
     const now = Date.now(), minute = Math.floor(now / 6e4), day = Math.floor(now / 864e5);
     if (minute !== this.minute) { this.minute = minute; this.people.clear(); this.total = 0; }
     const mine = this.people.get(who) || 0;
-    if (mine >= 5 || this.total >= 60) return false;
+    if (mine >= 5 || this.total >= 20) return false;
     this.people.set(who, mine + 1);
     this.total++;
     let today = this.ctx.storage.kv.get("today");
@@ -57,7 +57,7 @@ export default {
         wishlist: (wishlist.items || []).map((w) => w.appid).slice(0, 300),
       });
     } catch (e) {
-      return reply(502, { error: e.message });
+      return reply(e.message.endsWith(" 429") ? 429 : 502, { error: e.message });
     }
   },
 };
