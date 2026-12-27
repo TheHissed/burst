@@ -1135,7 +1135,7 @@ function fill(t){
     if(!hunting)told='';genre='';view='';shown=[];
     $('genre').addEventListener('change',e=>{genre=e.target.value;view='';if(!hunting)told='';tools();site&&genre?genreList():list()});
     $('hunt').addEventListener('click',hunt);tools();
-    if(site){$('dice').addEventListener('click',roll);$('gear').addEventListener('click',()=>panel(true));mine();if(taste())shelf().then(list).catch(()=>{})}
+    if(site){$('dice').addEventListener('click',roll);$('gear').addEventListener('click',()=>steamPanel(true));mine();if(taste())shelf().then(list).catch(()=>{})}
   }
   list();if(t.id.startsWith('find-'))findPicture(t);
 }
@@ -1249,11 +1249,11 @@ function mine(){
   $('mine').innerHTML=`<div class="sheet"><div><h2 id="mine-h">Steam settings</h2><button id="done">Done</button></div><label for="who">Your Steam profile</label><form id="link"><input id="who" value="${esc(me.profile)}" placeholder="Profile link or ID" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="200"><button>${me.profile?'Update':'Use'}</button></form><p id="state" role="status"></p><p id="fine">Your games stay on this device. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p></div>`;
   $('state').textContent=status||(lib?`${lib.name?lib.name+': ':''}${lib.games?.length||0} games and ${lib.wishlist?.length||0} wishlisted read ${short(iso(new Date(lib.at)))}.`:'Recommendations will follow what you play.');
   $('link').addEventListener('submit',e=>{e.preventDefault();$('who').blur();connect($('who').value)});
-  $('done').addEventListener('click',()=>panel(false));
-  $('mine').onclick=e=>{if(e.target===$('mine'))panel(false)};
+  $('done').addEventListener('click',()=>steamPanel(false));
+  $('mine').onclick=e=>{if(e.target===$('mine'))steamPanel(false)};
 }
 let swell=null;
-function panel(on){ // the settings bubble swells into its panel, and shrinks back
+function steamPanel(on){ // the settings bubble swells into its panel, and shrinks back
   const m=$('mine'),g=$('gear');if(!m||m.hidden===!on)return;
   const b=g.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2,a=`circle(${b.width/2}px at ${x}px ${y}px)`,z=`circle(${Math.hypot(Math.max(x,W-x),Math.max(y,H-y))+20}px at ${x}px ${y}px)`;
   const end=()=>{swell=null;if(!on){m.hidden=true;g.setAttribute('aria-expanded',false);g.focus({preventScroll:true})}};
@@ -1350,7 +1350,7 @@ async function load(){
   else if(!news){stage.innerHTML='<p class="err">The news didn’t load. Check your connection, then open Burst again.</p>';}
 }
 addEventListener('hashchange',route);
-addEventListener('keydown',e=>{if(e.key!=='Escape'||e.target.tagName==='SELECT')return;if(ask?.stage==='open')shut();else if(open&&$('mine')?.hidden===false)panel(false);else if(open)back()});
+addEventListener('keydown',e=>{if(e.key!=='Escape'||e.target.tagName==='SELECT')return;if(ask?.stage==='open')shut();else if(open&&$('mine')?.hidden===false)steamPanel(false);else if(open)back()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){last=0;wake();load()}});
 const watch=new ResizeObserver(()=>{if(!news||!clock)return;const w=S.w,h=S.h;measure();if(w!==S.w||h!==S.h){placeClock();placeSwap();sizes();B.forEach(b=>{b.x*=S.w/w;b.y*=S.h/h});for(let i=0;i<100;i++)push(1/30,true)}draw(last);wake()});
 watch.observe(stage);
