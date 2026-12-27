@@ -25,6 +25,13 @@ export class Counter extends DurableObject {
   }
 }
 
+// Steam slows down name lookups before anything else. The public profile page holds the same number.
+async function lookup(name) {
+  const r = await fetch(`https://steamcommunity.com/id/${name}/?xml=1`);
+  if (!r.ok) throw new Error(`Steam answered ${r.status}`);
+  return (await r.text()).match(/<steamID64>(\d{17})</)?.[1];
+}
+
 export default {
   async fetch(request, env) {
     const headers = { "Access-Control-Allow-Origin": APP, Vary: "Origin", "Content-Type": "application/json", "Cache-Control": "no-store" };
@@ -42,7 +49,7 @@ export default {
     };
     try {
       let id = name;
-      if (!/^7656119\d{10}$/.test(name)) id = (await steam("ISteamUser/ResolveVanityURL/v1", { vanityurl: name })).steamid;
+      if (!/^7656119\d{10}$/.test(name)) id = await steam("ISteamUser/ResolveVanityURL/v1", { vanityurl: name }).then((r) => r.steamid, () => lookup(name));
       if (!id) return reply(404, { error: "no such profile" });
       const [people, owned, wishlist] = await Promise.all([
         steam("ISteamUser/GetPlayerSummaries/v2", { steamids: id }),
