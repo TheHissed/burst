@@ -147,6 +147,44 @@ def indies(today, known):
     return found
 
 
+def describe(ids):
+    """[description, picture] for up to 100 games at once, or [] for one that shouldn't be shown."""
+    ask = {"ids": [{"appid": int(i)} for i in ids], "context": {"language": "english", "country_code": "US"},
+           "data_request": {"include_basic_info": True, "include_assets": True}}
+    url = "https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?" + urllib.parse.urlencode({"input_json": json.dumps(ask, separators=(",", ":"))})
+    out = {}
+    for d in json.loads(get(url))["response"].get("store_items", []):
+        if d.get("success") != 1 or not d.get("name"):
+            continue
+        a = d.get("assets") or {}
+        file = a.get("header") or a.get("main_capsule") or a.get("small_capsule")
+        image = "https://shared.akamai.steamstatic.com/store_item_assets/" + a["asset_url_format"].replace("${FILENAME}", file) if file and a.get("asset_url_format") else ""
+        blocked = d.get("type", 0) != 0 or {3, 4} & set(d.get("content_descriptorids") or [])
+        out[str(d["appid"])] = [] if blocked else [clean((d.get("basic_info") or {}).get("short_description"), 260), image]
+    return out
+
+
+def fill_in(games):
+    """Adds the description and picture to every game without one."""
+    missing = [g for g in games if g.get("name") and (not g.get("about") or not all(g["about"]))]
+    before = len(missing)
+    for n in range(0, before, 100):
+        try:
+            found = describe([g["id"] for g in missing[n:n + 100]])
+        except Exception as e:
+            print(f"::warning::Steam descriptions failed: {e}")
+            break
+        for g in missing[n:n + 100]:
+            if g["id"] in found:
+                old = g.get("about") or ["", ""]
+                g["about"] = found[g["id"]] and [old[0] or found[g["id"]][0], old[1] or found[g["id"]][1]]
+        time.sleep(1)
+    games = [g if g.get("about") != [] else {"id": g["id"], "about": []} for g in games]
+    left = [g["name"] for g in games if g.get("name") and (not g.get("about") or not all(g["about"]))]
+    print(f"Steam: {before} games lacked a description or picture, {len(left)} still do {left[:8]}")
+    return games
+
+
 def new_games(today, last):
     """Every game Steam released in the last 3 weeks, plus the most wishlisted indies due within 2.
     The app builds genre lists, random picks and recommendations from this, on the reader's own device."""
@@ -170,24 +208,13 @@ def new_games(today, last):
     ids = {n: i for i, n in names.items()}
     adult_tags = {ids[n] for n in ("Sexual Content", "Nudity", "NSFW", "Hentai") if n in ids}
     pool = {i: r for i, r in pool.items() if not r["warnings"] & {3, 4} and not adult_tags & set(r["tags"])}
-    # Descriptions come one game at a time and Steam limits them, so each run adds some and keeps the earlier ones.
     details = {g["id"]: g["about"] for g in last.get("games", []) if g.get("about") is not None}
-    wanted = sorted((r for i, r in pool.items() if i not in details), key=lambda r: (r["date"] <= today and not r["review"], today - r["date"]))
-    for r in wanted[:170]:
-        try:
-            d = json.loads(get(f"{STORE}/api/appdetails?appids={r['id']}&cc=us&l=english", 1))[r["id"]]
-        except Exception as e:
-            print(f"::warning::Steam descriptions stopped early: {e}")
-            break
-        time.sleep(1.6)
-        d = d.get("data") or {}
-        blocked = d.get("type", "game") != "game" or {3, 4} & set((d.get("content_descriptors") or {}).get("ids") or [])
-        details[r["id"]] = [] if blocked else [clean(d.get("short_description"), 260), d.get("header_image", "")]
     games = [{"id": i, "name": r["name"], "date": r["date"].isoformat(), "price": r["price"], "tags": r["tags"], "indie": i in indie,
               "rating": r["rating"], "about": details.get(i)} for i, r in pool.items() if details.get(i) != []]
     # Keep blocked ones on the list too, unnamed, so later runs don't look them up again.
     games += [{"id": i, "about": []} for i in pool if details.get(i) == []]
-    print(f"Steam: {len(games)} new or due, {sum(1 for g in games if g['about'])} described")
+    games = fill_in(games)
+    print(f"Steam: {len(games)} new or due")
     return {"tags": names, "genres": {g: [ids[n] for n in ns if n in ids] for g, ns in GENRES.items()}, "games": games}
 
 
@@ -282,7 +309,7 @@ def main():
             old = {}
         old = old or json.loads((SITE / name).read_text())  # the copy in the repository is only a starting point
         try:
-            old = old if quick else make(old)
+            old = make(old) if not quick else {**old, "games": fill_in(old["games"])} if name == "steam-new.json" else old
         except Exception as e:
             print(f"::warning::{name} failed: {e}")
         (SITE / name).write_text(json.dumps(old, ensure_ascii=False, separators=(",", ":")))
