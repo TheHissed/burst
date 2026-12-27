@@ -84,6 +84,8 @@ h1,h2,h3,p,ul{margin:0;padding:0}
 #mine input{flex:1;min-width:0;height:46px;padding:0 16px;border:2px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);font:500 16px Figtree,system-ui,sans-serif}
 #mine button{min-height:44px;padding:2px 18px 0;border:2px solid var(--ink);border-radius:99px;background:var(--ink);color:#fff;font:700 16px/1.2 "Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif;cursor:pointer}
 #mine p{font-size:15px}
+#mine #fine{margin-top:12px;font-size:13px}
+#mine #fine a{color:inherit}
 .why{font-size:15px;font-weight:600;margin-top:6px}
 #list{scroll-margin-top:calc(var(--t) + 64px)}
 #told{font-weight:600;min-height:1.5em}
@@ -1141,10 +1143,11 @@ function list(){
 }
 
 /* ---------- the reader's own Steam ----------
-   The profile and the address of the reader's own helper (/helper, which reads public Steam
-   profiles) stay on this device. The address is pasted into the profile box once. steam-new.json (new games) and steam-games.json (tags of
+   The profile stays on this device. HELPER (/helper) reads public Steam profiles for everyone who
+   uses Burst; it holds the Steam key and limits readings. steam-new.json (new games) and steam-games.json (tags of
    well-known games) come from the collecting job, and all matching happens here. */
-let view='',shown=[],stock=null,atlas=null,me={helper:'',profile:'',lib:null,...recall('burst-steam')};delete me.likes;
+const HELPER='https://burst-steam.thehiss.workers.dev/';
+let view='',shown=[],stock=null,atlas=null,me={profile:'',lib:null,...recall('burst-steam')};delete me.likes;delete me.helper;
 const ownLib=()=>me.lib?.games?.length||me.lib?.wishlist?.length;
 const taste=()=>ownLib();
 const fetchJson=async f=>{const r=await fetch(f);if(!r.ok)throw{code:'no_connection'};return r.json()};
@@ -1224,7 +1227,7 @@ const profileName=x=>{x=x.trim();const m=x.match(/steamcommunity\.com\/(?:id|pro
 let status='';
 function mine(){
   const lib=me.lib;
-  $('mine').innerHTML=`<div class="sheet"><div><h2 id="mine-h">Steam settings</h2><button id="done">Done</button></div><label for="who">Your Steam profile</label><form id="link"><input id="who" value="${esc(me.profile)}" placeholder="Profile link or ID" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="200"><button>${me.profile?'Update':'Use'}</button></form><p id="state" role="status"></p></div>`;
+  $('mine').innerHTML=`<div class="sheet"><div><h2 id="mine-h">Steam settings</h2><button id="done">Done</button></div><label for="who">Your Steam profile</label><form id="link"><input id="who" value="${esc(me.profile)}" placeholder="Profile link or ID" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="200"><button>${me.profile?'Update':'Use'}</button></form><p id="state" role="status"></p><p id="fine">Your games stay on this device. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p></div>`;
   $('state').textContent=status||(lib?`${lib.name?lib.name+': ':''}${lib.games?.length||0} games and ${lib.wishlist?.length||0} wishlisted read ${short(iso(new Date(lib.at)))}.`:'Recommendations will follow what you play.');
   $('link').addEventListener('submit',e=>{e.preventDefault();$('who').blur();connect($('who').value)});
   $('done').addEventListener('click',()=>panel(false));
@@ -1241,18 +1244,16 @@ function panel(on){ // the settings bubble swells into its panel, and shrinks ba
 }
 function retaste(){if(genre)genreList();else if(!view)(taste()?shelf():Promise.resolve()).then(list).catch(()=>{})}
 async function connect(text){
-  const helper=text.trim().match(/^(?:https:\/\/)?([\w-]+(?:\.[\w-]+)+\.workers\.dev)\/?$/i);
-  if(helper){me.helper=`https://${helper[1].toLowerCase()}/`;saveMe();status='Helper connected. Now enter your Steam profile.';mine();if(!me.profile)return $('who').focus();text=me.profile}
   const name=profileName(text),tell=x=>{status=x;if($('state'))$('state').textContent=x};
   if(!text.trim()){me.profile='';me.lib=null;saveMe();status='';mine();return retaste()}
   if(!name)return tell('That doesn’t look like a Steam profile. Paste its link, or the ID at the end of it.');
   if(name!==me.profile)me.lib=null;
   me.profile=name;saveMe();
-  if(!me.helper)return tell('Saved on this device. To read it, paste your helper’s address here once (it ends in workers.dev).');
   tell('Reading your profile.');
   try{
-    const r=await fetch(`${me.helper}?profile=${encodeURIComponent(name)}`),d=await r.json().catch(()=>({}));
+    const r=await fetch(`${HELPER}?profile=${encodeURIComponent(name)}`),d=await r.json().catch(()=>({}));
     if(me.profile!==name)return;
+    if(r.status===429)return tell('Too many profiles are being read right now. Try again in a minute.');
     if(r.status===404)return tell('No Steam profile has that name. Check the link.');
     if(!r.ok)return tell(`Couldn’t read the profile${d.error?`: ${String(d.error).slice(0,80)}`:''}. Try again later.`);
     me.lib={name:String(d.name||'').slice(0,60),games:d.games||[],wishlist:d.wishlist||[],at:Date.now()};saveMe();

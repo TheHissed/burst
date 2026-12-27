@@ -1,4 +1,6 @@
 // Reads what a public Steam profile shares and hands it to Burst. It keeps nothing.
+// Everyone who uses Burst shares one key, and Steam allows 100,000 calls a day. A reading takes up to 4,
+// so wrangler.toml limits readings per minute for each person and for everyone together.
 // STEAM_API_KEY is a secret set in Cloudflare. It never belongs in this repository.
 const APP = "https://thehissed.github.io";
 
@@ -9,6 +11,8 @@ export default {
     if (request.method !== "GET" || request.headers.get("Origin") !== APP) return reply(403, { error: "only Burst can use this" });
     const name = new URL(request.url).searchParams.get("profile") || "";
     if (!/^[\w-]{2,64}$/.test(name)) return reply(400, { error: "not a profile" });
+    const who = request.headers.get("CF-Connecting-IP") || "unknown";
+    if (!(await env.PERSON.limit({ key: who })).success || !(await env.EVERYONE.limit({ key: "all" })).success) return reply(429, { error: "too many readings" });
     const steam = async (path, query) => {
       const r = await fetch(`https://api.steampowered.com/${path}/?${new URLSearchParams({ ...query, key: env.STEAM_API_KEY })}`);
       if (!r.ok) throw new Error(`Steam answered ${r.status}`); // the address holds the key, so it stays out of the message
