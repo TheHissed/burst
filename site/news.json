@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T15:44:37Z",
+ "updated": "2026-12-28T11:45:11Z",
  "firstEdition": "2026-12-25",
  "topics": [
   {
@@ -180,6 +180,24 @@
     {
      "name": "Coming up",
      "items": [
+      {
+       "title": "Danganronpa 2x2",
+       "date": "2027-01-14",
+       "added": "2026-12-28",
+       "release": true,
+       "facts": [
+        "PS5, Xbox, Switch, Switch 2, PC",
+        "$59.99"
+       ],
+       "text": "An enhanced version of Danganronpa 2, the murder mystery on a school trip, plus a whole new scenario based on it.",
+       "url": "https://store.steampowered.com/app/3751230/",
+       "links": [
+        {
+         "label": "Game page",
+         "url": "https://store.steampowered.com/app/3751230/"
+        }
+       ]
+      },
       {
        "title": "Stranger Than Heaven",
        "date": "2027-01-15",
@@ -382,6 +400,28 @@
        "url": "https://store.steampowered.com/app/2769570/"
       },
       {
+       "title": "State of Decay 3",
+       "date": "2027-03-02",
+       "added": "2026-12-28",
+       "release": true,
+       "facts": [
+        "PC",
+        "Early Access"
+       ],
+       "text": "Zombie survival for up to four players, starting on PC. The studio has left Xbox and has a new publisher, Secret Mode.",
+       "url": "https://store.steampowered.com/app/1340720/",
+       "links": [
+        {
+         "label": "Game page",
+         "url": "https://store.steampowered.com/app/1340720/"
+        },
+        {
+         "label": "Gematsu",
+         "url": "https://gematsu.com/2026/12/state-of-decay-3-launches-in-early-access-for-pc-on-march-2-2027"
+        }
+       ]
+      },
+      {
        "title": "Kirby and the World Beyond",
        "date": "2027-03-04",
        "added": "2026-12-25",
@@ -429,6 +469,43 @@
     {
      "name": "Newly announced",
      "items": [
+      {
+       "title": "007 First Light sequel",
+       "date": "2026-12-18",
+       "added": "2026-12-28",
+       "facts": [
+        "No date yet"
+       ],
+       "text": "IO Interactive and Amazon MGM Studios confirmed a second Bond game. The first has sold over 5 million copies.",
+       "links": [
+        {
+         "label": "VGC",
+         "url": "https://www.videogameschronicle.com/news/007-first-light-is-officially-getting-a-sequel/"
+        }
+       ]
+      },
+      {
+       "title": "Mega Man: Dual Override",
+       "date": "2026-12-16",
+       "added": "2026-12-28",
+       "facts": [
+        "Out Apr 23, 2027",
+        "PlayStation, Xbox, Switch, Switch 2, PC",
+        "$39.99"
+       ],
+       "text": "The new Mega Man has its date. Both Mega Man and Proto Man are playable, each with his own style.",
+       "url": "https://store.steampowered.com/app/4223290/",
+       "links": [
+        {
+         "label": "Game page",
+         "url": "https://store.steampowered.com/app/4223290/"
+        },
+        {
+         "label": "Gematsu",
+         "url": "https://www.gematsu.com/2026/12/mega-man-dual-override-launches-april-23-2027"
+        }
+       ]
+      },
       {
        "title": "Spyro: A Realm Beyond",
        "date": "2026-12-10",
@@ -822,6 +899,23 @@
      "name": "Coming up",
      "items": [
       {
+       "title": "Fortnite: The Lord of the Rings",
+       "date": "2026-12-31",
+       "added": "2026-12-28",
+       "release": true,
+       "facts": [
+        "Free",
+        "Outfits sold separately"
+       ],
+       "text": "Sauron arrives as a boss, and whoever beats him earns the One Ring. Gandalf and others join the shop.",
+       "links": [
+        {
+         "label": "Nintendo Life",
+         "url": "https://www.nintendolife.com/news/2026/12/the-lord-of-the-rings-journeys-into-fortnites-next-update"
+        }
+       ]
+      },
+      {
        "title": "Marvel Rivals: Season 12",
        "date": "2027-01-08",
        "added": "2026-12-25",
@@ -900,7 +994,8 @@
        "added": "2026-12-25",
        "release": true,
        "facts": [
-        "PlayStation, Xbox, Switch 2, PC"
+        "PlayStation, Xbox, Switch 2, PC",
+        "$44.99"
        ],
        "text": "The next full expansion adds a crossbow job called Zephyr, new regions and a raid series tied to Final Fantasy VII Remake. Early access starts February 19.",
        "url": "https://store.steampowered.com/app/4634220/",
@@ -921,9 +1016,10 @@
        "added": "2026-12-25",
        "release": true,
        "facts": [
-        "PS5, Xbox, Switch 2, PC"
+        "PS5, Xbox, Switch 2, PC",
+        "$9.99"
        ],
-       "text": "A story expansion set before the main game. A young Hound Wolf soldier hunts for Umbrella's founder in the ruins of Raccoon City.",
+       "text": "A story expansion set before the main game. A young Hound Wolf soldier hunts for Umbrella's founder in the ruins of Raccoon City. Pre-orders are open.",
        "url": "https://store.steampowered.com/app/5857750/",
        "links": [
         {
@@ -933,6 +1029,10 @@
         {
          "label": "Gematsu",
          "url": "https://www.gematsu.com/2026/12/resident-evil-requiem-dlc-echoes-of-spencer-announced"
+        },
+        {
+         "label": "PlayStation Blog",
+         "url": "https://blog.playstation.com/2026/12/22/inside-echoes-of-spencer-with-resident-evil-requiems-producer-pre-orders-live-today/"
         }
        ]
       }
@@ -1016,7 +1116,7 @@
     "game",
     "games"
    ],
-   "intro": "Well-reviewed games from about the past week, and notable ones due by January 8.",
+   "intro": "Well-reviewed games from about the past week, and notable ones due by January 11.",
    "groups": [
     {
      "name": "Out now, with great reviews",
@@ -1028,7 +1128,7 @@
        "added": "2026-12-25",
        "facts": [
         "Free",
-        "Overwhelmingly Positive, 99% of 691 reviews"
+        "Overwhelmingly Positive, 99% of 850 reviews"
        ],
        "text": "A short, interactive cooking lesson set in a cosy café version of the OneShot world.",
        "trailer": "https://store.steampowered.com/app/5628110/",
@@ -1041,58 +1141,36 @@
        ]
       },
       {
-       "title": "Fakutori",
-       "url": "https://store.steampowered.com/app/1459800/",
-       "date": "2026-12-16",
+       "title": "Cinder Vigil",
+       "url": "https://store.steampowered.com/app/5659500/",
+       "date": "2026-12-22",
        "added": "2026-12-25",
        "facts": [
-        "$11.99",
-        "Very Positive, 98% of 194 reviews"
+        "$4.49",
+        "Very Positive, 86% of 395 reviews"
        ],
-       "text": "A cosy automation game where you combine elements to discover over 100 new ones.",
-       "trailer": "https://store.steampowered.com/app/1459800/",
-       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1459800/3a1453dd76373b162be19af64150865c3c7dfc27/header_alt_assets_1.jpg?t=1797596147",
+       "text": "A dark-fantasy pixel action RPG with seven classes and twenty bosses, solo or up to 4 players.",
+       "trailer": "https://store.steampowered.com/app/5659500/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5659500/0e80db1a9a02669648bd62d5d899b7e87ede4881/header.jpg?t=1798163593",
        "genres": [
-        "Cozy",
-        "Idle",
-        "Simulation",
-        "Strategy"
+        "Action",
+        "RPG"
        ]
       },
       {
-       "title": "Gamble Taker",
-       "url": "https://store.steampowered.com/app/5709890/",
-       "date": "2026-12-18",
-       "added": "2026-12-25",
+       "title": "Subtransit Drive",
+       "url": "https://store.steampowered.com/app/720830/",
+       "date": "2026-12-22",
+       "added": "2026-12-28",
        "facts": [
-        "$5.59",
-        "Very Positive, 96% of 53 reviews"
+        "$26.99",
+        "Very Positive, 80% of 244 reviews"
        ],
-       "text": "Collect a billion casino chips by upgrading tools and drones, solo or with up to 8 players.",
-       "trailer": "https://store.steampowered.com/app/5709890/",
-       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5709890/31a79a5836078f6d04a9069ff42437805c671462/header.jpg?t=1798160770",
+       "text": "Drive trains on real-world subway routes in a detailed simulator, alone or online.",
+       "trailer": "https://store.steampowered.com/app/720830/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/720830/206aae57a5e11fe2bfc4bfbbc7d8f3d3a74d1b8e/header.jpg?t=1797990942",
        "genres": [
         "Co-op",
-        "Cozy",
-        "Idle",
-        "Simulation"
-       ]
-      },
-      {
-       "title": "Todo Crew",
-       "url": "https://store.steampowered.com/app/5641690/",
-       "date": "2026-12-17",
-       "added": "2026-12-25",
-       "facts": [
-        "Free",
-        "Very Positive, 93% of 132 reviews"
-       ],
-       "text": "Build a whole skyscraper, from foundations to paint, alone or in 4-player co-op.",
-       "trailer": "https://store.steampowered.com/app/5641690/",
-       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5641690/63e887c3083f88f1a2d912d9555fe0b8fc6f9916/header.jpg?t=1797573125",
-       "genres": [
-        "Co-op",
-        "Cozy",
         "Simulation"
        ]
       },
@@ -1103,7 +1181,7 @@
        "added": "2026-12-25",
        "facts": [
         "$2.99",
-        "Very Positive, 91% of 57 reviews"
+        "Very Positive, 88% of 116 reviews"
        ],
        "text": "Empty your grandpa's enormous pool, starting with a spoon, and find what's at the bottom.",
        "trailer": "https://store.steampowered.com/app/5770790/",
@@ -1115,40 +1193,73 @@
        ]
       },
       {
-       "title": "The Backrooms : Threshold",
-       "url": "https://store.steampowered.com/app/4935330/",
-       "date": "2026-12-18",
-       "added": "2026-12-25",
+       "title": "KYIV 2027",
+       "url": "https://store.steampowered.com/app/5660000/",
+       "date": "2026-12-24",
+       "added": "2026-12-28",
        "facts": [
         "$14.99",
         "Early Access",
-        "Very Positive, 88% of 204 reviews"
+        "Very Positive, 95% of 72 reviews"
        ],
-       "text": "Co-op horror for 1 to 4 players, investigating anomalies in ever-changing rooms.",
-       "trailer": "https://store.steampowered.com/app/4935330/",
-       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4935330/210182c756a0ba4e3dd66540b5bd385accfe7734/header.jpg?t=1798008010",
+       "text": "Place air-defence units, resupply crews and save people as drones and missiles attack Kyiv.",
+       "trailer": "https://store.steampowered.com/app/5660000/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5660000/a35f46eb52f64325864f2d3f0465433df538fd83/header.jpg?t=1798314132",
        "genres": [
-        "Adventure",
         "Co-op",
-        "Horror",
-        "Survival"
+        "Simulation",
+        "Strategy"
        ]
       },
       {
-       "title": "Cinder Vigil",
-       "url": "https://store.steampowered.com/app/5659500/",
-       "date": "2026-12-22",
-       "added": "2026-12-25",
+       "title": "Grape Stomper",
+       "url": "https://store.steampowered.com/app/4634150/",
+       "date": "2026-12-21",
+       "added": "2026-12-28",
        "facts": [
-        "$4.49",
-        "Very Positive, 87% of 377 reviews"
+        "$5.09",
+        "Very Positive, 82% of 70 reviews"
        ],
-       "text": "A dark-fantasy pixel action RPG with seven classes and twenty bosses, solo or up to 4 players.",
-       "trailer": "https://store.steampowered.com/app/5659500/",
-       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5659500/0e80db1a9a02669648bd62d5d899b7e87ede4881/header.jpg?t=1798163593",
+       "text": "Stomp grapes barefoot, sell the wine and automate your winery.",
+       "trailer": "https://store.steampowered.com/app/4634150/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4634150/4fd259b12b7445cf174fc484d697501273d227ea/header.jpg?t=1797890831",
+       "genres": [
+        "Idle",
+        "Simulation"
+       ]
+      },
+      {
+       "title": "Bow Before the Horde",
+       "url": "https://store.steampowered.com/app/5608670/",
+       "date": "2026-12-22",
+       "added": "2026-12-28",
+       "facts": [
+        "$4.92",
+        "Very Positive, 89% of 64 reviews"
+       ],
+       "text": "Grow a horde of monsters big enough to wipe out humanity in this incremental game.",
+       "trailer": "https://store.steampowered.com/app/5608670/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5608670/aa055c05b14532d64aec82b8823d4be10b187ace/header.jpg?t=1798016409",
        "genres": [
         "Action",
-        "RPG"
+        "Idle"
+       ]
+      },
+      {
+       "title": "ORION",
+       "url": "https://store.steampowered.com/app/4914960/",
+       "date": "2026-12-21",
+       "added": "2026-12-28",
+       "facts": [
+        "$8.99",
+        "Early Access",
+        "Very Positive, 81% of 60 reviews"
+       ],
+       "text": "Build a star empire in a real-time strategy game set in a generated galaxy.",
+       "trailer": "https://store.steampowered.com/app/4914960/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4914960/a7635da409ae06e4252bb1ca905513607524bd92/header.jpg?t=1798221233",
+       "genres": [
+        "Strategy"
        ]
       }
      ]
@@ -1158,22 +1269,39 @@
      "note": "Their ratings include older reviews.",
      "items": [
       {
-       "title": "Queen of treasure isle",
-       "url": "https://store.steampowered.com/app/3382070/",
-       "date": "2026-12-24",
-       "added": "2026-12-25",
+       "title": "Mud and Blood",
+       "url": "https://store.steampowered.com/app/1391530/",
+       "date": "2026-12-21",
+       "added": "2026-12-28",
        "facts": [
-        "$9.00",
-        "Very Positive, 95% of 113 reviews"
+        "$12.99",
+        "Very Positive, 87% of 887 reviews"
        ],
-       "text": "Hunt for treasure on an island guarded by queens in a bomb-throwing exploration platformer.",
-       "trailer": "https://store.steampowered.com/app/3382070/",
-       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3382070/header.jpg?t=1798114154",
+       "text": "Command a small squad through brutal battles in this return of the classic browser strategy game.",
+       "trailer": "https://store.steampowered.com/app/1391530/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1391530/header.jpg?t=1797950088",
        "genres": [
         "Action",
         "Adventure",
-        "Metroidvania",
-        "Platformer"
+        "Strategy"
+       ]
+      },
+      {
+       "title": "Rolled Out!",
+       "url": "https://store.steampowered.com/app/873270/",
+       "date": "2026-12-21",
+       "added": "2026-12-28",
+       "facts": [
+        "$14.99",
+        "Very Positive, 85% of 310 reviews"
+       ],
+       "text": "Tilt the stage and roll a ball through tricky courses with a cast of cute characters.",
+       "trailer": "https://store.steampowered.com/app/873270/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/873270/604536444f47882e62d2c9dd987613cd3bfc08d7/header.jpg?t=1798139634",
+       "genres": [
+        "Action",
+        "Platformer",
+        "Puzzle"
        ]
       },
       {
@@ -1194,6 +1322,25 @@
         "RPG",
         "Strategy"
        ]
+      },
+      {
+       "title": "Queen of treasure isle",
+       "url": "https://store.steampowered.com/app/3382070/",
+       "date": "2026-12-24",
+       "added": "2026-12-25",
+       "facts": [
+        "$9.00",
+        "Very Positive, 95% of 116 reviews"
+       ],
+       "text": "Hunt for treasure on an island guarded by queens in a bomb-throwing exploration platformer.",
+       "trailer": "https://store.steampowered.com/app/3382070/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3382070/header.jpg?t=1798114154",
+       "genres": [
+        "Action",
+        "Adventure",
+        "Metroidvania",
+        "Platformer"
+       ]
       }
      ]
     },
@@ -1201,22 +1348,6 @@
      "name": "Coming soon",
      "note": "Dates can still slip.",
      "items": [
-      {
-       "title": "Lumi: A Cat in the Mist",
-       "url": "https://store.steampowered.com/app/5288740/",
-       "date": "2026-12-25",
-       "added": "2026-12-25",
-       "facts": [],
-       "text": "Sneak and solve puzzles as a cat whose village is lost in mist and full of ghosts.",
-       "trailer": "https://store.steampowered.com/app/5288740/",
-       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5288740/d3a7bf672debb52966702a773d1bafe830567f5b/header.jpg?t=1795798833",
-       "genres": [
-        "Adventure",
-        "Platformer",
-        "Puzzle",
-        "Story-rich"
-       ]
-      },
       {
        "title": "Papa's Paleteria Deluxe",
        "url": "https://store.steampowered.com/app/5529380/",
@@ -1296,6 +1427,59 @@
         "Co-op",
         "Idle",
         "Simulation"
+       ]
+      },
+      {
+       "title": "Idlescape",
+       "url": "https://store.steampowered.com/app/2692420/",
+       "date": "2027-01-08",
+       "added": "2026-12-28",
+       "facts": [
+        "Free"
+       ],
+       "text": "An idle MMORPG: your character keeps training and fighting while you are away.",
+       "trailer": "https://store.steampowered.com/app/2692420/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2692420/bd6d6206d635ce1be7c0b142ae715e094f40d420/header.jpg?t=1797943249",
+       "genres": [
+        "Adventure",
+        "Idle",
+        "RPG"
+       ]
+      },
+      {
+       "title": "BLIGHTEN",
+       "url": "https://store.steampowered.com/app/4462580/",
+       "date": "2027-01-11",
+       "added": "2026-12-28",
+       "facts": [
+        "Early Access"
+       ],
+       "text": "A survival horror shooter set in an abandoned facility full of infected creatures.",
+       "trailer": "https://store.steampowered.com/app/4462580/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4462580/7d86417ed95ebce422c69c70aa7890e98a57ae56/header.jpg?t=1798078135",
+       "genres": [
+        "Action",
+        "Horror",
+        "Shooter",
+        "Story-rich",
+        "Survival"
+       ]
+      },
+      {
+       "title": "Cult Of Echoes",
+       "url": "https://store.steampowered.com/app/4936650/",
+       "date": "2027-01-11",
+       "added": "2026-12-28",
+       "facts": [],
+       "text": "Up to eight survivors stay quiet, solve puzzles and gather gears to banish a killer who hunts by sound.",
+       "trailer": "https://store.steampowered.com/app/4936650/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4936650/b6e6a5e6cf53f6763270878a9f10056b55c6c8f1/header.jpg?t=1796432279",
+       "genres": [
+        "Action",
+        "Co-op",
+        "Horror",
+        "Strategy",
+        "Survival"
        ]
       }
      ]
@@ -1473,22 +1657,6 @@
          "url": "https://screenrant.com/playstation-hardware-new-controller-december-10/"
         }
        ]
-      },
-      {
-       "title": "Refurbished PS5",
-       "date": "2026-12-04",
-       "added": "2026-12-25",
-       "facts": [
-        "$499 without a disc drive",
-        "$549 with one"
-       ],
-       "text": "Sony is selling refurbished consoles in the US. Shipping was estimated for December 18.",
-       "links": [
-        {
-         "label": "Push Square",
-         "url": "https://www.pushsquare.com/news/2026/12/ps5-stock-is-so-scarce-sonys-now-taking-pre-orders-for-refurbished-units"
-        }
-       ]
       }
      ]
     },
@@ -1536,31 +1704,6 @@
         }
        ],
        "url": "https://www.playstation.com/en-us/games/god-of-war-laufey/"
-      }
-     ]
-    },
-    {
-     "name": "Updates to exclusives",
-     "items": [
-      {
-       "title": "Marvel's Wolverine",
-       "date": "2026-12-04",
-       "added": "2026-12-25",
-       "facts": [
-        "Free update"
-       ],
-       "text": "A free update adds a mode where dying restarts the story, four combat trials and a new suit.",
-       "links": [
-        {
-         "label": "PlayStation Blog",
-         "url": "https://blog.playstation.com/2026/12/04/marvels-wolverine-december-update-out-today-brings-expanded-combat-options-permadeath-mode-and-more/"
-        }
-       ],
-       "url": "https://www.playstation.com/en-us/games/marvels-wolverine/",
-       "review": {
-        "score": 75,
-        "text": "Praised for its dark story, brutal combat and boss fights. Criticized for a linear structure and repetition."
-       }
       }
      ]
     }
@@ -1684,6 +1827,21 @@
      "name": "Game Pass",
      "items": [
       {
+       "title": "Three EA games leave in early 2027",
+       "date": "2026-12-28",
+       "added": "2026-12-28",
+       "facts": [
+        "Ultimate"
+       ],
+       "text": "Sea of Solitude goes on February 15 and Madden NFL 25 on March 16. EA lists both January 14 and May 5 for College Football 25, so count on January.",
+       "links": [
+        {
+         "label": "Pure Xbox",
+         "url": "https://www.purexbox.com/news/2026/12/three-ea-games-are-leaving-xbox-game-pass-ultimate-in-early-2027"
+        }
+       ]
+      },
+      {
        "title": "Eight games leave on December 31",
        "date": "2026-12-20",
        "added": "2026-12-25",
@@ -1744,55 +1902,6 @@
          "url": "https://news.xbox.com/en-us/2026/12/18/expanding-the-worlds-of-halo-and-warcraft-with-skydance/"
         }
        ]
-      },
-      {
-       "title": "New studio bought to make the next Halo",
-       "date": "2026-12-03",
-       "added": "2026-12-25",
-       "facts": [],
-       "text": "Methodical Games, whose team has worked on Halo, Titanfall and Call of Duty, joins Activision and will focus on Halo.",
-       "links": [
-        {
-         "label": "Activision",
-         "url": "https://blog.activision.com/activision/2026/methodical-games-joins-activision-to-lead-development-of-the-next-halo"
-        },
-        {
-         "label": "Pure Xbox",
-         "url": "https://www.purexbox.com/news/2026/12/xbox-officially-acquires-new-studio-to-develop-the-next-halo-game"
-        }
-       ]
-      },
-      {
-       "title": "Arkane Lyon sale said to be close",
-       "date": "2026-12-02",
-       "added": "2026-12-25",
-       "facts": [
-        "Reported, not official"
-       ],
-       "text": "The Verge reports that Xbox is near a deal to sell the studio making Marvel's Blade, now aimed at 2028. It could still fall through, and nothing official is expected before the end of December.",
-       "links": [
-        {
-         "label": "Pure Xbox",
-         "url": "https://www.purexbox.com/news/2026/12/report-xbox-close-to-finalising-deal-over-arkane-studios-marvels-blade-pushed-to-2028"
-        },
-        {
-         "label": "Gamereactor",
-         "url": "https://www.gamereactor.eu/xbox-arkane-lyon-sale-deal-blade-2028/"
-        }
-       ]
-      },
-      {
-       "title": "Easier for developers to make Xbox games",
-       "date": "2026-12-02",
-       "added": "2026-12-25",
-       "facts": [],
-       "text": "Xbox dropped the up-front approval step for new game ideas. Small studios in its indie program can now use a regular Xbox as a development kit.",
-       "links": [
-        {
-         "label": "Xbox Wire",
-         "url": "https://news.xbox.com/en-us/2026/12/02/making-easier-build-and-ship-games-xbox/"
-        }
-       ]
       }
      ]
     }
@@ -1809,43 +1918,25 @@
    "intro": "Credible reports only. None of these is confirmed by the publisher.",
    "groups": [
     {
-     "name": "Reporters citing sources",
+     "name": "Reporters and named insiders",
      "items": [
       {
-       "title": "The Elder Scrolls VI",
-       "date": "2026-12-03",
-       "added": "2026-12-25",
+       "title": "Canceled Mass Effect game",
+       "date": "2026-12-22",
+       "added": "2026-12-28",
        "facts": [],
-       "text": "Jason Schreier wrote on Discord that Xbox “wishes” it could make 2028. Outlets read that as 2029, but he did not give that date.",
+       "text": "Prototype clips show a biotic grenade that players could throw and teleport to. EA has not confirmed them, and they were taken down.",
        "links": [
         {
-         "label": "Wccftech",
-         "url": "https://wccftech.com/jason-schreier-the-elder-scrolls-vi-sentinel-2028/"
+         "label": "VGC",
+         "url": "https://www.videogameschronicle.com/news/mass-effect-5-footage-appears-online-showing-planned-features/"
         },
         {
-         "label": "Notebookcheck",
-         "url": "https://www.notebookcheck.net/Leaked-Elder-Scrolls-6-Sentinel-release-date-projects-it-as-Project-Helix-launch-title.1485450.0.html"
+         "label": "Gematsu",
+         "url": "https://www.gematsu.com/2026/10/rumor-canceled-mass-effect-universe-trailer-leaked"
         }
        ],
-       "record": "Jason Schreier, Bloomberg reporter"
-      },
-      {
-       "title": "Assassin's Creed",
-       "date": "2026-11-30",
-       "added": "2026-12-25",
-       "facts": [],
-       "text": "An unannounced remake, reportedly of the 2007 original, was cancelled. Assassin's Creed Hexe isn't expected before 2028.",
-       "links": [
-        {
-         "label": "GameRant",
-         "url": "https://gamerant.com/assassins-creed-remake-canceled-rumor/"
-        },
-        {
-         "label": "Insider Gaming on Hexe",
-         "url": "https://insider-gaming.com/assassins-creed-rome-game/"
-        }
-       ],
-       "record": "Tom Henderson, Insider Gaming"
+       "record": "Charles Icay, former senior animator at BioWare, who posted the clips himself"
       },
       {
        "title": "Valorant extraction shooter",
@@ -1907,5 +1998,8 @@
    ],
    "brief": "Credible new rumors and leaks about any high-profile games, on any platform, from the last 3 weeks. Search broadly across big upcoming games rather than checking the same titles each time, and never report that a game has no news. Keep only reports from established journalists or outlets with sources, or from one leaker with a record of being right. No speculation, no guesses from job ads or patents, no anonymous posts, nothing since disproved. \"record\" must name the source and their past hits."
   }
+ ],
+ "skip": [
+  "https://www.nintendolife.com/news/2026/12/zelda-producer-eiji-aonuma-says-switch-2-still-has-a-lot-of-untapped-potential"
  ]
 }
