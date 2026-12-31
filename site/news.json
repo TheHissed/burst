@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T11:45:11Z",
+ "updated": "2026-12-31T11:44:35Z",
  "firstEdition": "2026-12-25",
  "topics": [
   {
@@ -27,8 +27,8 @@
        ],
        "text": "The dark action RPG left Early Access with version 1.0.",
        "review": {
-        "score": null,
-        "text": "Too few reviews of the full version for a Metacritic score yet. IGN France gave it 90. Critics like the combat and character building, less so the endgame grind."
+        "score": 89,
+        "text": "Praised for its weighty combat and its many ways to build a character. Newcomers may find it daunting, and the endgame can turn into a grind."
        },
        "links": [
         {
@@ -56,8 +56,8 @@
        ],
        "text": "The puzzle series returns with a new mystery.",
        "review": {
-        "score": 73,
-        "text": "Praised for its puzzles, art and music. The story is called weak. Only 9 reviews so far."
+        "score": 74,
+        "text": "Praised for its puzzles, art and music. The story is called weak. Only 10 reviews so far."
        },
        "links": [
         {
@@ -400,6 +400,28 @@
        "url": "https://store.steampowered.com/app/2769570/"
       },
       {
+       "title": "Warhammer 40,000: Dark Heresy",
+       "date": "2027-02-25",
+       "added": "2026-12-31",
+       "release": true,
+       "facts": [
+        "PS5, Xbox, PC",
+        "Switch 2 later"
+       ],
+       "text": "A story-driven role-playing game about hunting heretics. It was delayed by four weeks from January 28 for more polish.",
+       "url": "https://store.steampowered.com/app/3710600/",
+       "links": [
+        {
+         "label": "Game page",
+         "url": "https://store.steampowered.com/app/3710600/"
+        },
+        {
+         "label": "Gematsu",
+         "url": "https://www.gematsu.com/2026/12/warhammer-40000-dark-heresy-delayed-to-february-25-2027"
+        }
+       ]
+      },
+      {
        "title": "State of Decay 3",
        "date": "2027-03-02",
        "added": "2026-12-28",
@@ -649,6 +671,23 @@
      "name": "Out now",
      "items": [
       {
+       "title": "Fortnite: The Lord of the Rings",
+       "date": "2026-12-31",
+       "added": "2026-12-28",
+       "release": true,
+       "facts": [
+        "Free",
+        "Outfits sold separately"
+       ],
+       "text": "Sauron arrives as a boss on December 31, and whoever beats him earns the One Ring. Gandalf and others are in the shop.",
+       "links": [
+        {
+         "label": "Nintendo Life",
+         "url": "https://www.nintendolife.com/news/2026/12/the-lord-of-the-rings-journeys-into-fortnites-next-update"
+        }
+       ]
+      },
+      {
        "title": "Pokémon Pokopia: Expansion Pass, Part 2",
        "date": "2026-12-09",
        "added": "2026-12-25",
@@ -806,115 +845,12 @@
         "score": 75,
         "text": "Praised for its dark story, brutal combat and boss fights. Criticized for a linear structure and repetition."
        }
-      },
-      {
-       "title": "The Outer Worlds 2: Side Effects Guaranteed",
-       "date": "2026-12-02",
-       "added": "2026-12-25",
-       "release": true,
-       "facts": [
-        "PS5, Xbox, PC",
-        "$14.99"
-       ],
-       "text": "The first of two story expansions adds a new region and raises the level cap from 30 to 36. A free update lets everyone reset their skills at any time.",
-       "url": "https://store.steampowered.com/app/4465910/",
-       "links": [
-        {
-         "label": "Game page",
-         "url": "https://store.steampowered.com/app/4465910/"
-        },
-        {
-         "label": "RPG Site",
-         "url": "https://www.rpgsite.net/news/21859-the-outer-worlds-2-side-effects-guaranteed-dlc-now-available-alongside-free-update"
-        }
-       ]
-      },
-      {
-       "title": "Call of Duty: Modern Warfare 4, Season 1 Reloaded",
-       "date": "2026-12-02",
-       "added": "2026-12-25",
-       "release": true,
-       "facts": [
-        "Free"
-       ],
-       "text": "Adds a way to play DMZ without fighting other players, two multiplayer maps and the Specialist perk system.",
-       "url": "https://store.steampowered.com/app/4435490/",
-       "links": [
-        {
-         "label": "Game page",
-         "url": "https://store.steampowered.com/app/4435490/"
-        },
-        {
-         "label": "The Click",
-         "url": "https://www.theclick.gg/modern-warfare-4-season-1-reloaded-patch-notes/"
-        }
-       ]
-      },
-      {
-       "title": "Diablo IV: Season of Tyrael's Gambit",
-       "date": "2026-12-01",
-       "added": "2026-12-25",
-       "release": true,
-       "facts": [
-        "PlayStation, Xbox, Switch, PC"
-       ],
-       "text": "Two Reapers now attack together, War Plans let you tune activities and rewards, and a new Legendary item type boosts Talisman sets.",
-       "url": "https://store.steampowered.com/app/2344520/",
-       "links": [
-        {
-         "label": "Game page",
-         "url": "https://store.steampowered.com/app/2344520/"
-        },
-        {
-         "label": "RPG Site",
-         "url": "https://www.rpgsite.net/news/21816-diablo-iv-season-of-tyraels-gambit-release-date-early-download-new-features-endgame"
-        }
-       ]
-      },
-      {
-       "title": "Subnautica 2: Tar Trek",
-       "date": "2026-12-01",
-       "added": "2026-12-25",
-       "release": true,
-       "facts": [
-        "Xbox, PC",
-        "Early Access"
-       ],
-       "text": "A new region, a new story chapter and a climbing FROG body for the Tadpole vehicle.",
-       "url": "https://store.steampowered.com/app/1962700/",
-       "links": [
-        {
-         "label": "Game page",
-         "url": "https://store.steampowered.com/app/1962700/"
-        },
-        {
-         "label": "God is a Geek",
-         "url": "https://godisageek.com/2026/12/subnautica-2-tar-trek-update-frog-chassis/"
-        }
-       ]
       }
      ]
     },
     {
      "name": "Coming up",
      "items": [
-      {
-       "title": "Fortnite: The Lord of the Rings",
-       "date": "2026-12-31",
-       "added": "2026-12-28",
-       "release": true,
-       "facts": [
-        "Free",
-        "Outfits sold separately"
-       ],
-       "text": "Sauron arrives as a boss, and whoever beats him earns the One Ring. Gandalf and others join the shop.",
-       "links": [
-        {
-         "label": "Nintendo Life",
-         "url": "https://www.nintendolife.com/news/2026/12/the-lord-of-the-rings-journeys-into-fortnites-next-update"
-        }
-       ]
-      },
       {
        "title": "Marvel Rivals: Season 12",
        "date": "2027-01-08",
@@ -1042,6 +978,27 @@
      "name": "Newly announced",
      "items": [
       {
+       "title": "S.T.A.L.K.E.R. 2: second expansion",
+       "date": "2026-12-30",
+       "added": "2026-12-31",
+       "facts": [
+        "Expected in 2027",
+        "PS5, Xbox, PC"
+       ],
+       "text": "A five-minute New Year video gives a first glimpse of the next chapter. It has no title or release date yet.",
+       "url": "https://store.steampowered.com/app/1643320/",
+       "links": [
+        {
+         "label": "Game page",
+         "url": "https://store.steampowered.com/app/1643320/"
+        },
+        {
+         "label": "Pure Xbox",
+         "url": "https://www.purexbox.com/news/2026/12/stalker-2-team-teases-its-next-chapter-coming-in-2027"
+        }
+       ]
+      },
+      {
        "title": "Hollow Knight: Silksong, Steelslayer",
        "date": "2026-12-23",
        "added": "2026-12-25",
@@ -1116,7 +1073,7 @@
     "game",
     "games"
    ],
-   "intro": "Well-reviewed games from about the past week, and notable ones due by January 11.",
+   "intro": "Well-reviewed games from about the past week, and notable ones due by January 14.",
    "groups": [
     {
      "name": "Out now, with great reviews",
@@ -1128,7 +1085,7 @@
        "added": "2026-12-25",
        "facts": [
         "Free",
-        "Overwhelmingly Positive, 99% of 850 reviews"
+        "Overwhelmingly Positive, 99% of 945 reviews"
        ],
        "text": "A short, interactive cooking lesson set in a cosy café version of the OneShot world.",
        "trailer": "https://store.steampowered.com/app/5628110/",
@@ -1147,7 +1104,7 @@
        "added": "2026-12-25",
        "facts": [
         "$4.49",
-        "Very Positive, 86% of 395 reviews"
+        "Very Positive, 83% of 418 reviews"
        ],
        "text": "A dark-fantasy pixel action RPG with seven classes and twenty bosses, solo or up to 4 players.",
        "trailer": "https://store.steampowered.com/app/5659500/",
@@ -1163,8 +1120,8 @@
        "date": "2026-12-22",
        "added": "2026-12-28",
        "facts": [
-        "$26.99",
-        "Very Positive, 80% of 244 reviews"
+        "$29.99",
+        "Very Positive, 81% of 285 reviews"
        ],
        "text": "Drive trains on real-world subway routes in a detailed simulator, alone or online.",
        "trailer": "https://store.steampowered.com/app/720830/",
@@ -1181,7 +1138,7 @@
        "added": "2026-12-25",
        "facts": [
         "$2.99",
-        "Very Positive, 88% of 116 reviews"
+        "Very Positive, 86% of 156 reviews"
        ],
        "text": "Empty your grandpa's enormous pool, starting with a spoon, and find what's at the bottom.",
        "trailer": "https://store.steampowered.com/app/5770790/",
@@ -1200,7 +1157,7 @@
        "facts": [
         "$14.99",
         "Early Access",
-        "Very Positive, 95% of 72 reviews"
+        "Very Positive, 96% of 106 reviews"
        ],
        "text": "Place air-defence units, resupply crews and save people as drones and missiles attack Kyiv.",
        "trailer": "https://store.steampowered.com/app/5660000/",
@@ -1212,30 +1169,13 @@
        ]
       },
       {
-       "title": "Grape Stomper",
-       "url": "https://store.steampowered.com/app/4634150/",
-       "date": "2026-12-21",
-       "added": "2026-12-28",
-       "facts": [
-        "$5.09",
-        "Very Positive, 82% of 70 reviews"
-       ],
-       "text": "Stomp grapes barefoot, sell the wine and automate your winery.",
-       "trailer": "https://store.steampowered.com/app/4634150/",
-       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4634150/4fd259b12b7445cf174fc484d697501273d227ea/header.jpg?t=1797890831",
-       "genres": [
-        "Idle",
-        "Simulation"
-       ]
-      },
-      {
        "title": "Bow Before the Horde",
        "url": "https://store.steampowered.com/app/5608670/",
        "date": "2026-12-22",
        "added": "2026-12-28",
        "facts": [
         "$4.92",
-        "Very Positive, 89% of 64 reviews"
+        "Very Positive, 90% of 105 reviews"
        ],
        "text": "Grow a horde of monsters big enough to wipe out humanity in this incremental game.",
        "trailer": "https://store.steampowered.com/app/5608670/",
@@ -1246,19 +1186,20 @@
        ]
       },
       {
-       "title": "ORION",
-       "url": "https://store.steampowered.com/app/4914960/",
-       "date": "2026-12-21",
-       "added": "2026-12-28",
+       "title": "Ballpark Champions",
+       "url": "https://store.steampowered.com/app/5274480/",
+       "date": "2026-12-23",
+       "added": "2026-12-31",
        "facts": [
-        "$8.99",
+        "$15.29",
         "Early Access",
-        "Very Positive, 81% of 60 reviews"
+        "Very Positive, 88% of 62 reviews"
        ],
-       "text": "Build a star empire in a real-time strategy game set in a generated galaxy.",
-       "trailer": "https://store.steampowered.com/app/4914960/",
-       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4914960/a7635da409ae06e4252bb1ca905513607524bd92/header.jpg?t=1798221233",
+       "text": "Run a Japanese baseball club: draft players, make trades and manage the stadium.",
+       "trailer": "https://store.steampowered.com/app/5274480/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5274480/fbcc34d5b54ea065d9028be9e53911005ae5fd02/header.jpg?t=1798038022",
        "genres": [
+        "Simulation",
         "Strategy"
        ]
       }
@@ -1268,42 +1209,6 @@
      "name": "Just left Early Access",
      "note": "Their ratings include older reviews.",
      "items": [
-      {
-       "title": "Mud and Blood",
-       "url": "https://store.steampowered.com/app/1391530/",
-       "date": "2026-12-21",
-       "added": "2026-12-28",
-       "facts": [
-        "$12.99",
-        "Very Positive, 87% of 887 reviews"
-       ],
-       "text": "Command a small squad through brutal battles in this return of the classic browser strategy game.",
-       "trailer": "https://store.steampowered.com/app/1391530/",
-       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1391530/header.jpg?t=1797950088",
-       "genres": [
-        "Action",
-        "Adventure",
-        "Strategy"
-       ]
-      },
-      {
-       "title": "Rolled Out!",
-       "url": "https://store.steampowered.com/app/873270/",
-       "date": "2026-12-21",
-       "added": "2026-12-28",
-       "facts": [
-        "$14.99",
-        "Very Positive, 85% of 310 reviews"
-       ],
-       "text": "Tilt the stage and roll a ball through tricky courses with a cast of cute characters.",
-       "trailer": "https://store.steampowered.com/app/873270/",
-       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/873270/604536444f47882e62d2c9dd987613cd3bfc08d7/header.jpg?t=1798139634",
-       "genres": [
-        "Action",
-        "Platformer",
-        "Puzzle"
-       ]
-      },
       {
        "title": "DUNGEON ARTIFACT",
        "url": "https://store.steampowered.com/app/2144220/",
@@ -1330,7 +1235,7 @@
        "added": "2026-12-25",
        "facts": [
         "$9.00",
-        "Very Positive, 95% of 116 reviews"
+        "Very Positive, 96% of 126 reviews"
        ],
        "text": "Hunt for treasure on an island guarded by queens in a bomb-throwing exploration platformer.",
        "trailer": "https://store.steampowered.com/app/3382070/",
@@ -1415,6 +1320,21 @@
        ]
       },
       {
+       "title": "Cozy Banker",
+       "url": "https://store.steampowered.com/app/5010440/",
+       "date": "2027-01-07",
+       "added": "2026-12-31",
+       "facts": [],
+       "text": "Sort over 30,000 banknotes in eight currencies and bring order to a messy bank.",
+       "trailer": "https://store.steampowered.com/app/5010440/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5010440/1f401019f2037c451b8fd004aca4cf0ba1371dfc/header.jpg?t=1798626398",
+       "genres": [
+        "Cozy",
+        "Puzzle",
+        "Simulation"
+       ]
+      },
+      {
        "title": "EATER OF WORLDS",
        "url": "https://store.steampowered.com/app/5557960/",
        "date": "2027-01-08",
@@ -1480,6 +1400,75 @@
         "Horror",
         "Strategy",
         "Survival"
+       ]
+      },
+      {
+       "title": "Maximum Thunderness",
+       "url": "https://store.steampowered.com/app/1037170/",
+       "date": "2027-01-12",
+       "added": "2026-12-31",
+       "facts": [],
+       "text": "A silly co-op action roguelike about stopping alien criminals and their very petty crimes.",
+       "trailer": "https://store.steampowered.com/app/1037170/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1037170/f884a27039dd9ccb08a6762d01df772054e84069/header.jpg?t=1797542993",
+       "genres": [
+        "Action",
+        "Co-op",
+        "Deckbuilder",
+        "Roguelike"
+       ]
+      },
+      {
+       "title": "Steel Bounty",
+       "url": "https://store.steampowered.com/app/1574290/",
+       "date": "2027-01-12",
+       "added": "2026-12-31",
+       "facts": [
+        "Early Access"
+       ],
+       "text": "Pilot customizable mechs in first person and run your own mercenary company.",
+       "trailer": "https://store.steampowered.com/app/1574290/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1574290/467ef103d4047e1acdf28c837956cf36c29e23f5/header.jpg?t=1797505054",
+       "genres": [
+        "Action",
+        "RPG",
+        "Shooter",
+        "Simulation",
+        "Strategy"
+       ]
+      },
+      {
+       "title": "BLIGHTFALL",
+       "url": "https://store.steampowered.com/app/3839680/",
+       "date": "2027-01-14",
+       "added": "2026-12-31",
+       "facts": [],
+       "text": "A fast roguelike shooter where you slide, bunny-hop and dash through hordes, alone or in co-op.",
+       "trailer": "https://store.steampowered.com/app/3839680/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3839680/f94ecaf388065870712335c5bcaa1a4a964b8d67/header.jpg?t=1798064712",
+       "genres": [
+        "Action",
+        "Co-op",
+        "Roguelike",
+        "Shooter"
+       ]
+      },
+      {
+       "title": "Half Grip",
+       "url": "https://store.steampowered.com/app/4163270/",
+       "date": "2027-01-14",
+       "added": "2026-12-31",
+       "facts": [
+        "Early Access"
+       ],
+       "text": "A brutal combat racing roguelike where you steer, shoot and reload with one hand.",
+       "trailer": "https://store.steampowered.com/app/4163270/",
+       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4163270/685a8d0b597f94086c47ae232ddac87e6d12d2fc/header.jpg?t=1797345633",
+       "genres": [
+        "Action",
+        "Co-op",
+        "Roguelike",
+        "Simulation"
        ]
       }
      ]
@@ -1562,27 +1551,6 @@
         }
        ],
        "url": "https://www.nintendo.com/us/store/products/metroid-ravenous-switch-2/"
-      },
-      {
-       "title": "Pokémon Pokopia DLC, Part 2",
-       "date": "2026-12-09",
-       "added": "2026-12-25",
-       "facts": [
-        "Out now",
-        "In the $34.99 Expansion Pass"
-       ],
-       "text": "Outfits for Pokémon and a new island. Part 3 has no date yet.",
-       "links": [
-        {
-         "label": "Nintendo",
-         "url": "https://www.nintendo.com/us/whatsnew/part-2-of-the-pokemon-pokopia-expansion-pass-paid-dlc-is-out-now-its-time-to-get-fancy/"
-        }
-       ],
-       "url": "https://www.nintendo.com/us/store/products/pokemon-pokopia-121593/",
-       "review": {
-        "score": 89,
-        "text": "Charming and cozy, with rewarding exploring, building and collecting. Some find the building quests repetitive."
-       }
       }
      ]
     }
@@ -1706,6 +1674,36 @@
        "url": "https://www.playstation.com/en-us/games/god-of-war-laufey/"
       }
      ]
+    },
+    {
+     "name": "Updates to exclusives",
+     "items": [
+      {
+       "title": "Ghost of Yōtei: Legends",
+       "date": "2026-12-30",
+       "added": "2026-12-31",
+       "facts": [
+        "Standalone from Jan 5",
+        "On PS Plus until Feb 1"
+       ],
+       "text": "The online co-op mode becomes its own download, so PS Plus members can play it without owning the main game. It has story missions for two, a survival mode for four and a raid.",
+       "url": "https://www.playstation.com/en-us/games/ghost-of-yotei/",
+       "links": [
+        {
+         "label": "PlayStation Blog",
+         "url": "https://blog.playstation.com/2026/12/30/playstation-plus-monthly-games-for-january-ghost-of-yotei-legends-kena-bridge-of-spirits-party-animals-tails-of-iron-2-whiskers-of-winter/"
+        },
+        {
+         "label": "Push Square",
+         "url": "https://www.pushsquare.com/news/2026/12/ghost-of-yotei-legends-getting-standalone-ps5-release-for-ps-plus"
+        }
+       ],
+       "review": {
+        "score": 86,
+        "text": "The score is for the full game, praised for its looks and varied combat. Some find its revenge story familiar."
+       }
+      }
+     ]
     }
    ],
    "brief": "PlayStation news from the last 3 weeks: hardware, and announcements or updates for games that can be played ONLY on PS5. Leave out any game that is also on PC, PS4, mobile, Xbox or Nintendo. Prefer PlayStation Blog and Push Square as sources."
@@ -1725,6 +1723,22 @@
      "name": "Hardware",
      "items": [
       {
+       "title": "Lunar New Year controller",
+       "date": "2026-12-29",
+       "added": "2026-12-31",
+       "facts": [
+        "Out Jan 26, 2027",
+        "$79.99"
+       ],
+       "text": "A red special edition with gold accents, the last in the Breaker series. Pre-orders are due to open next week.",
+       "links": [
+        {
+         "label": "Pure Xbox",
+         "url": "https://www.purexbox.com/news/2026/12/xbox-unveils-lunar-new-year-special-edition-controller"
+        }
+       ]
+      },
+      {
        "title": "Xbox Nano Controller",
        "date": "2026-12-18",
        "added": "2026-12-25",
@@ -1741,41 +1755,6 @@
         {
          "label": "Price and details",
          "url": "https://news.xbox.com/en-us/2026/10/14/xbox-nano-controller/"
-        }
-       ]
-      },
-      {
-       "title": "Doctor Doom Xbox Series X",
-       "date": "2026-12-10",
-       "added": "2026-12-25",
-       "facts": [
-        "Not for sale",
-        "Entries close Dec 31"
-       ],
-       "text": "A one-of-a-kind “Doombox” console for Avengers: Doomsday, given away in an Instagram sweepstakes. A matching Nacon controller is on sale for $159.99.",
-       "links": [
-        {
-         "label": "Xbox Wire",
-         "url": "https://news.xbox.com/en-us/2026/12/10/xbox-avengers-doomsday-doombox-controller/"
-        }
-       ]
-      },
-      {
-       "title": "New console features in testing",
-       "date": "2026-12-09",
-       "added": "2026-12-25",
-       "facts": [
-        "Xbox Insiders first"
-       ],
-       "text": "Testers can make their own moving Home screen backgrounds and choose what the achievement tracker shows. There is no public date yet.",
-       "links": [
-        {
-         "label": "Xbox Wire",
-         "url": "https://news.xbox.com/en-us/2026/12/09/xbox-insiders-february-2027-console-features-2/"
-        },
-        {
-         "label": "Pure Xbox",
-         "url": "https://www.purexbox.com/news/2026/12/four-new-console-features-begin-rolling-out-today-for-xbox-insiders-december-9"
         }
        ]
       }
@@ -2000,6 +1979,10 @@
   }
  ],
  "skip": [
-  "https://www.nintendolife.com/news/2026/12/zelda-producer-eiji-aonuma-says-switch-2-still-has-a-lot-of-untapped-potential"
+  "https://www.nintendolife.com/news/2026/12/zelda-producer-eiji-aonuma-says-switch-2-still-has-a-lot-of-untapped-potential",
+  "https://www.nintendolife.com/news/2026/12/nintendo-reveals-japans-most-downloaded-switch-2-games-in-2026",
+  "https://www.nintendolife.com/news/2026/12/metroid-ravenous-switch-2-eshop-download-card-includes-lenticular-art",
+  "https://news.xbox.com/en-us/2026/12/30/blizzard-historian-interview-xbox/",
+  "https://www.purexbox.com/news/2026/12/someone-built-a-handheld-xbox-series-s-and-its-an-absolute-beast"
  ]
 }
